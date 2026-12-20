@@ -147,8 +147,7 @@ medians. To combine runs, for example a run of one GPU with an earlier run of th
 `python case_study/merge_results.py OUT_DIR RESULTS_DIR [RESULTS_DIR ...]`.
 
 Each experiment keeps going if another fails and records the error in the JSON, so it can be
-run again on its own. For an edition release, copy the versions recorded under `env` into
-`PIP_PACKAGES` so that the edition's numbers can be reproduced ([`RELEASING.md`](../RELEASING.md)).
+run again on its own.
 
 ## Online resources
 

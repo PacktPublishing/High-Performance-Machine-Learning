@@ -47,7 +47,7 @@ Each chapter folder is a lab with a README in one structure: what the lab shows 
 
 ### Option 1: Google Colab
 
-1. Open the notebook on GitHub and click **Open in Colab**.
+1. Click the notebook's **Open in Colab** badge in the [Notebooks](#notebooks) table below.
 2. *Runtime → Change runtime type → Hardware accelerator*: a T4 works for Chapters 1 to 5 and 7; Chapter 6 needs a GPU of compute capability 8.0 or newer (Triton lists compute capability 8.0 and newer as supported, and the Chapter 6 notebook is tested only there), and an A100 or H100 matches the book's reference numbers.
 3. Run the cells top to bottom.
 
@@ -64,6 +64,25 @@ jupyter lab
 ```
 
 Install PyTorch for your CUDA version first (https://pytorch.org/get-started/locally/); each notebook then installs the libraries it needs. Without a CUDA GPU the timings are not comparable with the book's.
+
+## Notebooks
+
+Click a badge to open the notebook in Google Colab, then set *Runtime → Change runtime type* to the hardware in the last column. Chapters 9, 10 and 12 run vLLM servers and multi-GPU jobs, so they use Python scripts; each chapter README gives the commands.
+
+| Chapter | Notebook | What it covers | Colab runtime |
+|---|---|---|---|
+| 1 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter01/chapter01_lab.ipynb) [`chapter01_lab.ipynb`](chapter01/chapter01_lab.ipynb) | Lab: the four factors, hardware tiers, latency-throughput curve | T4 |
+| 2 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter02/chapter02_lab.ipynb) [`chapter02_lab.ipynb`](chapter02/chapter02_lab.ipynb) | Lab: baseline, profiling, Roofline, performance specification, regression test | T4 |
+| 3 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter03/chapter03_exercises.ipynb) [`chapter03_exercises.ipynb`](chapter03/chapter03_exercises.ipynb) | Exercises: interpreter cost, dispatch, autograd, DataLoader | T4 |
+| 3 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter03/chapter03_solutions.ipynb) [`chapter03_solutions.ipynb`](chapter03/chapter03_solutions.ipynb) | Solutions to the exercises | T4 |
+| 4 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter04/chapter04_companion.ipynb) [`chapter04_companion.ipynb`](chapter04/chapter04_companion.ipynb) | torch.compile, graph breaks, fusion | T4 or newer |
+| 5 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter05/chapter05_companion.ipynb) [`chapter05_companion.ipynb`](chapter05/chapter05_companion.ipynb) | GPU architecture, Roofline, Tensor Cores | T4 or newer |
+| 6 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter06/chapter06_companion_2p14.ipynb) [`chapter06_companion_2p14.ipynb`](chapter06/chapter06_companion_2p14.ipynb) | Triton kernels: fused softmax, RMSNorm, tiled matmul, autotuning | Compute capability 8.0 or newer (L4, A100) |
+| 7 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter07/chapter07_companion.ipynb) [`chapter07_companion.ipynb`](chapter07/chapter07_companion.ipynb) | Distributed training: memory, communication cost, DDP and FSDP results | Any runtime; multi-GPU results are read from results/ |
+| 8 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter08/chapter08_companion.ipynb) [`chapter08_companion.ipynb`](chapter08/chapter08_companion.ipynb) | Serving: KV cache sizing, load sweeps, goodput | Any runtime; serving results are read from results/ |
+| 11 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter11/colab/HPML_Ch11_GPU_case_study.ipynb) [`HPML_Ch11_GPU_case_study.ipynb`](chapter11/colab/HPML_Ch11_GPU_case_study.ipynb) | Case study on NVIDIA GPUs | A100 (T4, L4 for the agreement table) |
+| 11 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter11/colab/HPML_Ch11_TPU_case_study.ipynb) [`HPML_Ch11_TPU_case_study.ipynb`](chapter11/colab/HPML_Ch11_TPU_case_study.ipynb) | Case study on a TPU | TPU v6e-1 or v5e-1 |
+| 11 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/PacktPublishing/High-Performance-Machine-Learning/blob/main/chapter11/tpu/ch11_tpu_colab.ipynb) [`ch11_tpu_colab.ipynb`](chapter11/tpu/ch11_tpu_colab.ipynb) | Gemma-2B-IT on a Colab TPU | TPU |
 
 ## Chapter map
 
@@ -92,7 +111,7 @@ git fetch --tags
 git checkout edition-1
 ```
 
-The default branch keeps moving with PyTorch, Triton and new GPUs. [`CHANGES.md`](CHANGES.md) lists the changes to the code and results while the book was written, [`CHANGES_SINCE_PUBLICATION.md`](CHANGES_SINCE_PUBLICATION.md) records behaviour that changed after an edition went to print, and [`RELEASING.md`](RELEASING.md) describes how an edition is cut.
+The default branch keeps moving with PyTorch, Triton and new GPUs. [`CHANGES.md`](CHANGES.md) lists the changes to the code and results while the book was written, and [`CHANGES_SINCE_PUBLICATION.md`](CHANGES_SINCE_PUBLICATION.md) records behaviour that changed after an edition went to print.
 
 ## Not in this repository
 
