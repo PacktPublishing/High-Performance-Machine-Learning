@@ -1,7 +1,7 @@
 {
  "source": "Colab Pro, TPU v6e-1 (44 vCPU host, 185.7 GB RAM), 2026-11-15 05:20-05:52 UTC; full zip on Drive MyDrive/HPML_ch11/results/ch11_tpu_v6e-1_20261115_0552.zip",
  "software": {"torch": "2.14.1+cpu with torch_tpu (no __version__ attribute)", "transformers": "5.23.0", "jax": "0.11.2", "libtpu": "0.0.50", "python": "3.13.18"},
- "prompts": "32 RAG prompts from SQuAD validation contexts, 512-token padded prompt, 128 new tokens, batch 1",
+ "prompts": "22 RAG prompts from SQuAD validation contexts, 512-token padded prompt, 128 new tokens, batch 1",
  "tpu_torchtpu_gemma2b_default": {"dtype": "bf16", "compile_s": 12.8, "ttft_ms": 7.1, "tpot_b1_ms": 6.4},
  "tpu_torchtpu_gemma2b_highest": {"dtype": "fp32", "ttft_ms": 51.1, "tpot_b1_ms": 39.36},
  "tpu_torchtpu_llama8b_default": {"dtype": "bf16", "compile_s": 13.8, "ttft_ms": 16.9, "tpot_b1_ms": 14.88},

@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 app = modal.App("hpml-ch11-onnx")
 hf = modal.Volume.from_name("hf-cache", create_if_missing=True)
 img = (modal.Image.from_registry("nvidia/cuda:12.8.1-cudnn-runtime-ubuntu22.04", add_python="3.11")
-       .pip_install("torch==2.14.1", "transformers>=5.16,<5.20", "onnx", "onnxscript", "onnxruntime-gpu==1.31.*",
+       .pip_install("torch==2.14.1", "transformers>=5.16,<5.20", "onnx", "onnxscript", "onnxruntime-gpu==1.32.*",
                     "datasets", "numpy")
        .add_local_file(os.path.join(HERE, "..", "common.py"), "/root/common.py"))
 
@@ -25,7 +25,7 @@ def run(ref_ids_json: str = ""):
     from common import MODEL, MAX_PROMPT, PARITY_POSITIONS, load_prompts, chat, environment
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(MODEL)
-    model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=torch.float16).cuda().eval()
+    model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16).cuda().eval()
     model.config.use_cache = False
     prompts = [chat(tok, p) for p in load_prompts()]
     ids = tok(prompts[0], return_tensors="pt", padding="max_length", max_length=MAX_PROMPT, truncation=True).input_ids

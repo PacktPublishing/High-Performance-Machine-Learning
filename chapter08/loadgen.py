@@ -34,14 +34,14 @@ def pct(xs, q):
     return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
 
 
-async def one_request(session, url, model, prompt, max_tokens):
+async def one_request(session, url, model, prompt, max_tokens, honor_eos=False):
     try:
-        return await _one_request(session, url, model, prompt, max_tokens)
+        return await _one_request(session, url, model, prompt, max_tokens, honor_eos)
     except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, KeyError, UnicodeDecodeError):
         return {"failed": True}                    # ValueError covers JSONDecodeError and over-long lines
 
 
-async def _one_request(session, url, model, prompt, max_tokens):
+async def _one_request(session, url, model, prompt, max_tokens, honor_eos=False):
     # ignore_eos makes every request produce max_tokens tokens. After the model's natural end, those tokens are
     # mostly special tokens (<eos>, <end_of_turn>, <|eot_id|>), which detokenize to empty text unless
     # skip_special_tokens is off. Without this, the tail of each answer streams no text, the last text chunk
@@ -49,6 +49,10 @@ async def _one_request(session, url, model, prompt, max_tokens):
     body = {"model": model, "prompt": prompt, "max_tokens": max_tokens, "temperature": 0.0,
             "stream": True, "ignore_eos": True, "skip_special_tokens": False,
             "stream_options": {"include_usage": True}}
+    if honor_eos:
+        # --honor-eos: the answer ends at the model's end-of-sequence token, as a production service would stop it.
+        # TPOT is then taken over the tokens of the answer itself, and requests produce different numbers of tokens.
+        body["ignore_eos"] = False
     t0 = time.perf_counter()
     stamps, n_tokens, t_end = [], 0, None
     async with session.post(f"{url}/v1/completions", json=body) as resp:
@@ -100,7 +104,8 @@ async def run(args):
             sched.append(t_next)
             sent.append(time.perf_counter() - start)
             tasks.append(asyncio.create_task(
-                one_request(session, args.url, args.model, prompts[i % len(prompts)], args.max_tokens)))
+                one_request(session, args.url, args.model, prompts[i % len(prompts)], args.max_tokens,
+                            args.honor_eos)))
             await asyncio.sleep(0)                 # let the new request start now, even when behind schedule
         failed = 0
         for t in tasks:
@@ -126,6 +131,7 @@ def summarize(rs, duration, args, failed=0):
     out = {"rate": args.rate, "completed": len(rs), "duration_s": duration,
            "request_throughput": len(rs) / duration,
            "output_token_throughput": sum(r["out_tokens"] for r in rs) / duration,
+           "out_tokens_mean": sum(r["out_tokens"] for r in rs) / max(1, len(rs)),
            "goodput_req_s": len(ok) / duration, "slo_attainment": len(ok) / max(1, len(rs) + failed),     # failed requests count as missed
            "failed": failed,
            "slo": {"ttft_ms": args.slo_ttft_ms, "tpot_ms": args.slo_tpot_ms},
@@ -149,5 +155,6 @@ if __name__ == "__main__":
     ap.add_argument("--slo-tpot-ms", type=float, default=50)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--offset", type=int, default=0, help="start at this prompt (keeps runs on distinct prompts)")
+    ap.add_argument("--honor-eos", action="store_true", help="stop each answer at end-of-sequence (default: ignore_eos)")
     a = ap.parse_args()
     print(json.dumps(asyncio.run(run(a)), indent=2))

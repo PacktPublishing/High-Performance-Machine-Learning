@@ -1,0 +1,898 @@
+{
+ "title": "Chapter 8: speculative decoding with a draft model against the expected-tokens formula",
+ "date": "2026-11-29",
+ "script": "chapter08/draft_speculation.py",
+ "environment": {
+  "gpu": "1 x NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "cuda_runtime_torch": "13.0",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "python": "3.11.18",
+  "torch": "2.14.0",
+  "vllm": "0.33.0",
+  "transformers": "5.20.2",
+  "aiohttp": "3.14.5",
+  "pip_freeze": "draft_speculation_h100_2026-11-29_pip_freeze.txt",
+  "gpu_state_start": [
+   "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 71.81 W, 700.00 W, 32, 0x0000000000000001",
+   "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 73.59 W, 700.00 W, 30, 0x0000000000000001"
+  ],
+  "gpu_state_end": [
+   "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 124.76 W, 700.00 W, 37, 0x0000000000000001",
+   "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 77.06 W, 700.00 W, 39, 0x0000000000000001"
+  ],
+  "gpu_state_fields": "name, driver, clocks.sm, clocks.max.sm, clocks.mem, power.draw, power.limit, temperature, clock event reasons"
+ },
+ "target": {
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+ },
+ "draft": {
+  "model": "meta-llama/Llama-3.2-1B-Instruct",
+  "revision": "9213176726f574b556790deb65791e0c5aa438b6"
+ },
+ "settings": {
+  "max_tokens": 128,
+  "honor_eos": true,
+  "temperature": 0,
+  "prompts": "prompts_single.jsonl",
+  "batch1_requests": 30,
+  "load_rate_req_s": 16,
+  "load_s": 60,
+  "vllm_args": [
+   "--revision",
+   "0e9e39f249a16976918f6564b8830bc894c89659",
+   "--dtype",
+   "bfloat16",
+   "--max-model-len",
+   "2048",
+   "--no-enable-prefix-caching"
+  ]
+ },
+ "settings_gamma8": [
+  "--revision",
+  "0e9e39f249a16976918f6564b8830bc894c89659",
+  "--dtype",
+  "bfloat16",
+  "--max-model-len",
+  "2048",
+  "--no-enable-prefix-caching",
+  "--max-num-seqs",
+  "512"
+ ],
+ "method": "Fresh server per configuration; 60 s warm-up at 1 req/s on prompts 900+. Batch 1: 30 requests sent one after another (loadgen.py --num 1, prompts 200-229). Load: Poisson arrivals at 16 req/s for 60 s (960 requests, prompts from 300), a third of the 48 req/s Chapter 8 capacity. EOS honoured, at most 128 tokens (answers reached 128 on average). Acceptance from vLLM's counters (differences over each measurement): per-token = accepted / drafted; tokens per pass = 1 + accepted / drafts; alpha_k = accepted at position k / accepted at k-1. Implied draft cost c = (TPOT x tokens per pass - no-spec TPOT) / (gamma x no-spec TPOT), assuming verification costs one decode step.",
+ "deviation_gamma8": "gamma 8 failed to start in the main run (vLLM 0.33.0 warm-up runs 8192 // (gamma + 2) = 819 requests and its draft step, 819 x 11 = 9,009 tokens, exceeds the 8,192-token compile range); rerun in a second job with --max-num-seqs 512, which does not bind at these loads (at most about 20 requests in flight).",
+ "prediction_written_before_run": {
+  "alpha": 0.7,
+  "tokens_per_pass": {
+   "1": 1.7,
+   "2": 2.19,
+   "4": 2.77,
+   "8": 3.2
+  },
+  "draft_cost_c": 0.2,
+  "best_gamma": "2 to 4",
+  "batch1_tpot_no_spec_ms": 6.4,
+  "batch1_tpot_g4_ms": 4.2,
+  "load": "about half the batch-1 gain, gamma 8 worst",
+  "per_token_rate_in_formula": "under-predicts tokens per pass for gamma > 1"
+ },
+ "results": [
+  {
+   "config": "no_spec",
+   "gamma": 0,
+   "batch1": {
+    "tpot_ms": 6.33,
+    "tpot_speedup": 1.0,
+    "tpot_ms_min_max": [
+     6.32,
+     6.33
+    ],
+    "ttft_ms_median": 19.1,
+    "out_tokens_mean": 128.0
+   },
+   "load": {
+    "tpot_ms": 8.19,
+    "tpot_speedup": 1.0,
+    "tpot_p99_ms": 9.1,
+    "output_tokens_per_s": 2070,
+    "within_objectives_pct": 100.0,
+    "mean_in_flight": 17.3,
+    "ttft_p50_ms": 31.3
+   }
+  },
+  {
+   "config": "draft_g1",
+   "gamma": 1,
+   "batch1": {
+    "tpot_ms": 4.42,
+    "tpot_speedup": 1.433,
+    "per_token_acceptance": 0.8214,
+    "alpha_conditional": [
+     0.8214
+    ],
+    "tokens_per_pass": 1.821,
+    "formula_with_alpha0": 1.821,
+    "formula_with_per_token_rate": 1.821,
+    "ms_per_target_pass": 8.04,
+    "implied_draft_cost_c": 0.271,
+    "tpot_ms_min_max": [
+     4.1,
+     4.86
+    ],
+    "ttft_ms_median": 23.6,
+    "out_tokens_mean": 128.0
+   },
+   "load": {
+    "tpot_ms": 6.07,
+    "tpot_speedup": 1.35,
+    "per_token_acceptance": 0.7911,
+    "alpha_conditional": [
+     0.7911
+    ],
+    "tokens_per_pass": 1.791,
+    "formula_with_alpha0": 1.791,
+    "formula_with_per_token_rate": 1.791,
+    "ms_per_target_pass": 10.86,
+    "implied_draft_cost_c": 0.326,
+    "tpot_p99_ms": 7.43,
+    "output_tokens_per_s": 2079,
+    "within_objectives_pct": 100.0,
+    "mean_in_flight": 13.2,
+    "ttft_p50_ms": 38.2
+   }
+  },
+  {
+   "config": "draft_g2",
+   "gamma": 2,
+   "batch1": {
+    "tpot_ms": 4.31,
+    "tpot_speedup": 1.47,
+    "per_token_acceptance": 0.7422,
+    "alpha_conditional": [
+     0.8198,
+     0.8109
+    ],
+    "tokens_per_pass": 2.484,
+    "formula_with_alpha0": 2.492,
+    "formula_with_per_token_rate": 2.293,
+    "ms_per_target_pass": 10.69,
+    "implied_draft_cost_c": 0.345,
+    "tpot_ms_min_max": [
+     3.62,
+     5.21
+    ],
+    "ttft_ms_median": 31.8,
+    "out_tokens_mean": 128.0
+   },
+   "load": {
+    "tpot_ms": 5.43,
+    "tpot_speedup": 1.507,
+    "per_token_acceptance": 0.711,
+    "alpha_conditional": [
+     0.7815,
+     0.8197
+    ],
+    "tokens_per_pass": 2.422,
+    "formula_with_alpha0": 2.392,
+    "formula_with_per_token_rate": 2.217,
+    "ms_per_target_pass": 13.16,
+    "implied_draft_cost_c": 0.303,
+    "tpot_p99_ms": 6.93,
+    "output_tokens_per_s": 2076,
+    "within_objectives_pct": 100.0,
+    "mean_in_flight": 12.0,
+    "ttft_p50_ms": 43.4
+   }
+  },
+  {
+   "config": "draft_g4",
+   "gamma": 4,
+   "batch1": {
+    "tpot_ms": 5.59,
+    "tpot_speedup": 1.133,
+    "per_token_acceptance": 0.616,
+    "alpha_conditional": [
+     0.8002,
+     0.8141,
+     0.8294,
+     0.874
+    ],
+    "tokens_per_pass": 3.464,
+    "formula_with_alpha0": 3.363,
+    "formula_with_per_token_rate": 2.373,
+    "ms_per_target_pass": 19.36,
+    "implied_draft_cost_c": 0.515,
+    "tpot_ms_min_max": [
+     4.03,
+     7.48
+    ],
+    "ttft_ms_median": 48.7,
+    "out_tokens_mean": 128.0
+   },
+   "load": {
+    "tpot_ms": 7.06,
+    "tpot_speedup": 1.161,
+    "per_token_acceptance": 0.5817,
+    "alpha_conditional": [
+     0.7651,
+     0.8129,
+     0.8197,
+     0.8432
+    ],
+    "tokens_per_pass": 3.327,
+    "formula_with_alpha0": 3.141,
+    "formula_with_per_token_rate": 2.231,
+    "ms_per_target_pass": 23.47,
+    "implied_draft_cost_c": 0.466,
+    "tpot_p99_ms": 9.54,
+    "output_tokens_per_s": 2067,
+    "within_objectives_pct": 100.0,
+    "mean_in_flight": 15.6,
+    "ttft_p50_ms": 68.6
+   }
+  },
+  {
+   "config": "draft_g8",
+   "gamma": 8,
+   "batch1": {
+    "tpot_ms": 8.15,
+    "tpot_speedup": 0.776,
+    "per_token_acceptance": 0.4473,
+    "alpha_conditional": [
+     0.7786,
+     0.7874,
+     0.8232,
+     0.8661,
+     0.8587,
+     0.8665,
+     0.8925,
+     0.8755
+    ],
+    "tokens_per_pass": 4.578,
+    "formula_with_alpha0": 4.042,
+    "formula_with_per_token_rate": 1.808,
+    "ms_per_target_pass": 37.32,
+    "implied_draft_cost_c": 0.612,
+    "tpot_ms_min_max": [
+     4.54,
+     12.4
+    ],
+    "ttft_ms_median": 88.4,
+    "out_tokens_mean": 128.0
+   },
+   "load": {
+    "tpot_ms": 10.83,
+    "tpot_speedup": 0.756,
+    "per_token_acceptance": 0.4071,
+    "alpha_conditional": [
+     0.7415,
+     0.7942,
+     0.8018,
+     0.8268,
+     0.842,
+     0.8525,
+     0.8636,
+     0.8816
+    ],
+    "tokens_per_pass": 4.257,
+    "formula_with_alpha0": 3.606,
+    "formula_with_per_token_rate": 1.686,
+    "ms_per_target_pass": 46.09,
+    "implied_draft_cost_c": 0.578,
+    "tpot_p99_ms": 16.12,
+    "output_tokens_per_s": 2040,
+    "within_objectives_pct": 100.0,
+    "mean_in_flight": 23.8,
+    "ttft_p50_ms": 124.0
+   }
+  }
+ ],
+ "configs_raw": {
+  "no_spec": {
+   "gamma": 0,
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 71.85 W, 700.00 W, 32, 0x0000000000000001",
+   "startup_s": 131.0,
+   "startup": [
+    "175) INFO 11-29 23:09:09 [startup.py:96] non-default args: {'model_tag': 'meta-llama/Llama-3.1-8B-Instruct', 'port': 59533, 'model': 'meta-llama/Llama-3.1-8B-Instruct', 'dtype': 'bfloat16', 'revision': '0e9e39f249a16976918f6564b8830bc894c89659', 'max_model_len': 2048, 'enable_prefix_caching': False}",
+    "(APIServer pid=2135175) INFO 11-29 23:09:19 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.",
+    ", gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=2136202) INFO 11-29 23:09:34 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=2136202) INFO 11-29 23:10:23 [model_runner.py:428] Model loading took 15.0 GiB memory and 50.650668 seconds",
+    "(EngineCore pid=2136202) INFO 11-29 23:10:23 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=2136202) INFO 11-29 23:10:51 [gpu_worker.py:772] Available KV cache memory: 55.21 GiB",
+    "v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9084 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9316. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=2136202) INFO 11-29 23:10:51 [kv_cache_utils.py:1147] GPU KV cache size: 452,240 tokens, Maximum concurrency for 2,048 tokens per request: 220.82x",
+    "(EngineCore pid=2136202) INFO 11-29 23:11:04 [gpu_worker.py:1003] CUDA graph pool memory: 0.45 GiB (actual), 0.92 GiB (estimated), difference: 0.47 GiB (104.3%).",
+    "96 GiB for peak activation, and 0.45 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=58636614104` (54.61 GiB) to fit into requested memory, or `--kv-cache-memory=64682333696` (60.24 GiB) to fully utilize gpu memory. Current kv cache memory in use is 55.21 GiB."
+   ],
+   "warmup": {
+    "completed": 60,
+    "slo_attainment": 1.0,
+    "tpot_ms": {
+     "mean": 6.472924667230606,
+     "p50": 6.490377833934749,
+     "p90": 6.59514997616469,
+     "p95": 6.620934482033211,
+     "p99": 6.695093234714971
+    }
+   },
+   "batch1": {
+    "requests": 30,
+    "completed": 30,
+    "tpot_ms_median": 6.328855743851719,
+    "tpot_ms_min_max": [
+     6.322560945569765,
+     6.332468219453425
+    ],
+    "ttft_ms_median": 19.070496782660484,
+    "e2e_ms_median": 822.7340797893703,
+    "out_tokens_mean": 128.0,
+    "spec": {
+     "drafts": 0
+    }
+   },
+   "load": {
+    "rate": 16.0,
+    "completed": 960,
+    "failed": 0,
+    "duration_s": 59.144570463337004,
+    "request_throughput": 16.231413847110314,
+    "output_token_throughput": 2070.3506516444354,
+    "out_tokens_mean": 127.55208333333333,
+    "slo_attainment": 1.0,
+    "ttft_ms": {
+     "mean": 33.0336903212204,
+     "p50": 31.29155724309385,
+     "p90": 43.04860392585397,
+     "p95": 47.32162130530923,
+     "p99": 53.72744964435693
+    },
+    "tpot_ms": {
+     "mean": 8.15093103768083,
+     "p50": 8.190491878405567,
+     "p90": 8.701717453150767,
+     "p95": 8.828200759571486,
+     "p99": 9.097007346214859
+    },
+    "e2e_ms": {
+     "mean": 1064.554207941789,
+     "p50": 1073.6399029847234,
+     "p90": 1136.491934210062,
+     "p95": 1155.659266631119,
+     "p99": 1188.632241548039
+    },
+    "sent_rate": 16.459588041076117,
+    "send_lag_ms": {
+     "p50": 0.5693378708713226,
+     "max": 1.9039745252200646
+    },
+    "error": null,
+    "mean_in_flight_little": 17.279219911785905,
+    "spec": {
+     "drafts": 0
+    }
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 75.28 W, 700.00 W, 46, 0x0000000000000001",
+   "batch1_tpot_speedup": 1.0,
+   "load_tpot_p50_speedup": 1.0
+  },
+  "draft_g1": {
+   "gamma": 1,
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 75.28 W, 700.00 W, 46, 0x0000000000000001",
+   "startup_s": 84.0,
+   "startup": [
+    "bfloat16', 'revision': '0e9e39f249a16976918f6564b8830bc894c89659', 'max_model_len': 2048, 'enable_prefix_caching': False, 'speculative_config': {'method': 'draft_model', 'model': 'meta-llama/Llama-3.2-1B-Instruct', 'revision': '9213176726f574b556790deb65791e0c5aa438b6', 'num_speculative_tokens': 1}}",
+    "(APIServer pid=2152556) INFO 11-29 23:13:49 [speculative.py:1799] Overriding draft model max model len from 131072 to 2048",
+    "(APIServer pid=2152556) INFO 11-29 23:13:49 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.",
+    ", gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:03 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:15 [model_runner.py:428] Model loading took 17.32 GiB memory and 12.653944 seconds",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:15 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:26 [monitor.py:40] [draft_model] Starting torch.compile",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:29 [backends.py:1187] [draft_model] Dynamo bytecode transform time: 2.06 s",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:32 [backends.py:417] [draft_model] Compiling a graph for compile range (1, 8192) takes 3.61 s",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:33 [monitor.py:62] [draft_model] torch.compile took 7.02 s in total",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:33 [monitor.py:91] [draft_model] Initial profiling/warmup run took 0.01 s",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:40 [gpu_worker.py:772] Available KV cache memory: 52.89 GiB",
+    "v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9084 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9316. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:40 [kv_cache_utils.py:1147] GPU KV cache size: 346,624 tokens, Maximum concurrency for 2,048 tokens per request: 169.25x",
+    "(EngineCore pid=2153632) INFO 11-29 23:14:57 [gpu_worker.py:1003] CUDA graph pool memory: 0.45 GiB (actual), 0.92 GiB (estimated), difference: 0.47 GiB (105.0%).",
+    ".92 GiB for peak activation, and 0.45 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=56154638808` (52.3 GiB) to fit into requested memory, or `--kv-cache-memory=62200358400` (57.93 GiB) to fully utilize gpu memory. Current kv cache memory in use is 52.89 GiB."
+   ],
+   "warmup": {
+    "completed": 60,
+    "slo_attainment": 1.0,
+    "tpot_ms": {
+     "mean": 4.688014120185145,
+     "p50": 4.67142918125147,
+     "p90": 5.01992607481895,
+     "p95": 5.087918140485472,
+     "p99": 5.215745550162327
+    }
+   },
+   "batch1": {
+    "requests": 30,
+    "completed": 30,
+    "tpot_ms_median": 4.416653640773587,
+    "tpot_ms_min_max": [
+     4.104345354918889,
+     4.856444620270664
+    ],
+    "ttft_ms_median": 23.63673713989556,
+    "e2e_ms_median": 586.0272210557014,
+    "out_tokens_mean": 128.0,
+    "spec": {
+     "drafts": 2100.0,
+     "drafted_tokens": 2100.0,
+     "accepted_tokens": 1725.0,
+     "accepted_per_position": [
+      1725.0
+     ],
+     "per_token_acceptance": 0.8214,
+     "tokens_per_pass": 1.821,
+     "alpha_conditional": [
+      0.8214
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 1.821,
+     "formula_tokens_per_pass_with_alpha0": 1.821
+    }
+   },
+   "load": {
+    "rate": 16.0,
+    "completed": 960,
+    "failed": 0,
+    "duration_s": 58.92168761184439,
+    "request_throughput": 16.29281235670211,
+    "output_token_throughput": 2078.928913356113,
+    "out_tokens_mean": 127.59791666666666,
+    "slo_attainment": 1.0,
+    "ttft_ms": {
+     "mean": 40.28335015318589,
+     "p50": 38.23678218759596,
+     "p90": 52.014718251302845,
+     "p95": 56.78321714513003,
+     "p99": 73.83186701685187
+    },
+    "tpot_ms": {
+     "mean": 6.066571799967474,
+     "p50": 6.065013638778231,
+     "p90": 6.7470005981066805,
+     "p95": 6.937719128593274,
+     "p99": 7.432039523695222
+    },
+    "e2e_ms": {
+     "mean": 808.0934436162352,
+     "p50": 809.544003335759,
+     "p90": 897.486774250865,
+     "p95": 923.4281841432676,
+     "p99": 983.8833452388643
+    },
+    "sent_rate": 16.459480322148384,
+    "send_lag_ms": {
+     "p50": 0.5331781806532376,
+     "max": 7.59690144823999
+    },
+    "error": null,
+    "mean_in_flight_little": 13.166114843520559,
+    "spec": {
+     "drafts": 68117.0,
+     "drafted_tokens": 68117.0,
+     "accepted_tokens": 53889.0,
+     "accepted_per_position": [
+      53889.0
+     ],
+     "per_token_acceptance": 0.7911,
+     "tokens_per_pass": 1.791,
+     "alpha_conditional": [
+      0.7911
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 1.791,
+     "formula_tokens_per_pass_with_alpha0": 1.791
+    }
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.63 W, 700.00 W, 44, 0x0000000000000001",
+   "batch1_tpot_speedup": 1.433,
+   "load_tpot_p50_speedup": 1.35
+  },
+  "draft_g2": {
+   "gamma": 2,
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.63 W, 700.00 W, 44, 0x0000000000000001",
+   "startup_s": 66.0,
+   "startup": [
+    "bfloat16', 'revision': '0e9e39f249a16976918f6564b8830bc894c89659', 'max_model_len': 2048, 'enable_prefix_caching': False, 'speculative_config': {'method': 'draft_model', 'model': 'meta-llama/Llama-3.2-1B-Instruct', 'revision': '9213176726f574b556790deb65791e0c5aa438b6', 'num_speculative_tokens': 2}}",
+    "(APIServer pid=2173923) INFO 11-29 23:17:32 [speculative.py:1799] Overriding draft model max model len from 131072 to 2048",
+    "(APIServer pid=2173923) INFO 11-29 23:17:32 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.",
+    ", gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=2174079) INFO 11-29 23:17:45 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=2174079) INFO 11-29 23:17:51 [model_runner.py:428] Model loading took 17.32 GiB memory and 6.637595 seconds",
+    "(EngineCore pid=2174079) INFO 11-29 23:17:51 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:02 [monitor.py:40] [draft_model] Starting torch.compile",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:05 [backends.py:1187] [draft_model] Dynamo bytecode transform time: 2.05 s",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:07 [backends.py:417] [draft_model] Compiling a graph for compile range (1, 8192) takes 1.92 s",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:08 [monitor.py:62] [draft_model] torch.compile took 5.31 s in total",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:08 [monitor.py:91] [draft_model] Initial profiling/warmup run took 0.06 s",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:15 [gpu_worker.py:772] Available KV cache memory: 52.83 GiB",
+    "v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9079 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9321. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:15 [kv_cache_utils.py:1147] GPU KV cache size: 346,240 tokens, Maximum concurrency for 2,048 tokens per request: 169.06x",
+    "(EngineCore pid=2174079) INFO 11-29 23:18:24 [gpu_worker.py:1003] CUDA graph pool memory: 0.45 GiB (actual), 0.96 GiB (estimated), difference: 0.51 GiB (111.9%).",
+    "97 GiB for peak activation, and 0.45 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=56085432792` (52.23 GiB) to fit into requested memory, or `--kv-cache-memory=62131152384` (57.86 GiB) to fully utilize gpu memory. Current kv cache memory in use is 52.83 GiB."
+   ],
+   "warmup": {
+    "completed": 60,
+    "slo_attainment": 1.0,
+    "tpot_ms": {
+     "mean": 4.54921837193527,
+     "p50": 4.608297658218877,
+     "p90": 4.938223120191787,
+     "p95": 5.171488284859366,
+     "p99": 5.526295907384766
+    }
+   },
+   "batch1": {
+    "requests": 30,
+    "completed": 30,
+    "tpot_ms_median": 4.305391121421039,
+    "tpot_ms_min_max": [
+     3.615567368990558,
+     5.207054723992827
+    ],
+    "ttft_ms_median": 31.83297999203205,
+    "e2e_ms_median": 579.9413807690144,
+    "out_tokens_mean": 128.0,
+    "spec": {
+     "drafts": 1548.0,
+     "drafted_tokens": 3096.0,
+     "accepted_tokens": 2298.0,
+     "accepted_per_position": [
+      1269.0,
+      1029.0
+     ],
+     "per_token_acceptance": 0.7422,
+     "tokens_per_pass": 2.484,
+     "alpha_conditional": [
+      0.8198,
+      0.8109
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 2.293,
+     "formula_tokens_per_pass_with_alpha0": 2.492
+    }
+   },
+   "load": {
+    "rate": 16.0,
+    "completed": 960,
+    "failed": 0,
+    "duration_s": 58.99105702480301,
+    "request_throughput": 16.27365313349724,
+    "output_token_throughput": 2076.009588173826,
+    "out_tokens_mean": 127.56875,
+    "slo_attainment": 1.0,
+    "ttft_ms": {
+     "mean": 44.95736668080402,
+     "p50": 43.376283487305045,
+     "p90": 55.08162984624505,
+     "p95": 61.0598907340318,
+     "p99": 75.00211004633455
+    },
+    "tpot_ms": {
+     "mean": 5.470958252734684,
+     "p50": 5.433789736730612,
+     "p90": 6.264610743648776,
+     "p95": 6.485376311796094,
+     "p99": 6.925985910819737
+    },
+    "e2e_ms": {
+     "mean": 737.330219829164,
+     "p50": 734.3562550377101,
+     "p90": 840.3407759498805,
+     "p95": 869.8901453288272,
+     "p99": 936.4203046774489
+    },
+    "sent_rate": 16.459523575327758,
+    "send_lag_ms": {
+     "p50": 0.5835115964885063,
+     "max": 2.0678757684891025
+    },
+    "error": null,
+    "mean_in_flight_little": 11.999056242345084,
+    "spec": {
+     "drafts": 50539.0,
+     "drafted_tokens": 101078.0,
+     "accepted_tokens": 71866.0,
+     "accepted_per_position": [
+      39494.0,
+      32372.0
+     ],
+     "per_token_acceptance": 0.711,
+     "tokens_per_pass": 2.422,
+     "alpha_conditional": [
+      0.7815,
+      0.8197
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 2.217,
+     "formula_tokens_per_pass_with_alpha0": 2.392
+    }
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.67 W, 700.00 W, 44, 0x0000000000000001",
+   "batch1_tpot_speedup": 1.47,
+   "load_tpot_p50_speedup": 1.507
+  },
+  "draft_g4": {
+   "gamma": 4,
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.63 W, 700.00 W, 44, 0x0000000000000001",
+   "startup_s": 65.0,
+   "startup": [
+    "bfloat16', 'revision': '0e9e39f249a16976918f6564b8830bc894c89659', 'max_model_len': 2048, 'enable_prefix_caching': False, 'speculative_config': {'method': 'draft_model', 'model': 'meta-llama/Llama-3.2-1B-Instruct', 'revision': '9213176726f574b556790deb65791e0c5aa438b6', 'num_speculative_tokens': 4}}",
+    "(APIServer pid=2180479) INFO 11-29 23:20:59 [speculative.py:1799] Overriding draft model max model len from 131072 to 2048",
+    "(APIServer pid=2180479) INFO 11-29 23:20:59 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.",
+    ", gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:12 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:18 [model_runner.py:428] Model loading took 17.32 GiB memory and 6.442364 seconds",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:18 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:29 [monitor.py:40] [draft_model] Starting torch.compile",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:31 [backends.py:1187] [draft_model] Dynamo bytecode transform time: 2.06 s",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:33 [backends.py:417] [draft_model] Compiling a graph for compile range (1, 8192) takes 1.94 s",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:34 [monitor.py:62] [draft_model] torch.compile took 5.34 s in total",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:34 [monitor.py:91] [draft_model] Initial profiling/warmup run took 0.01 s",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:41 [gpu_worker.py:772] Available KV cache memory: 52.83 GiB",
+    "v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9082 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9318. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:41 [kv_cache_utils.py:1147] GPU KV cache size: 346,224 tokens, Maximum concurrency for 2,048 tokens per request: 169.05x",
+    "(EngineCore pid=2180942) INFO 11-29 23:21:51 [gpu_worker.py:1003] CUDA graph pool memory: 0.44 GiB (actual), 0.93 GiB (estimated), difference: 0.49 GiB (110.1%).",
+    "94 GiB for peak activation, and 0.44 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=56092772824` (52.24 GiB) to fit into requested memory, or `--kv-cache-memory=62138492416` (57.87 GiB) to fully utilize gpu memory. Current kv cache memory in use is 52.83 GiB."
+   ],
+   "warmup": {
+    "completed": 60,
+    "slo_attainment": 1.0,
+    "tpot_ms": {
+     "mean": 6.106372654751598,
+     "p50": 6.21350752886414,
+     "p90": 7.218051080291313,
+     "p95": 7.542483272822941,
+     "p99": 7.77888442184336
+    }
+   },
+   "batch1": {
+    "requests": 30,
+    "completed": 30,
+    "tpot_ms_median": 5.587767611631728,
+    "tpot_ms_min_max": [
+     4.034593763695223,
+     7.479038811838768
+    ],
+    "ttft_ms_median": 48.73404302634299,
+    "e2e_ms_median": 759.7589725628495,
+    "out_tokens_mean": 128.0,
+    "spec": {
+     "drafts": 1116.0,
+     "drafted_tokens": 4464.0,
+     "accepted_tokens": 2750.0,
+     "accepted_per_position": [
+      893.0,
+      727.0,
+      603.0,
+      527.0
+     ],
+     "per_token_acceptance": 0.616,
+     "tokens_per_pass": 3.464,
+     "alpha_conditional": [
+      0.8002,
+      0.8141,
+      0.8294,
+      0.874
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 2.373,
+     "formula_tokens_per_pass_with_alpha0": 3.363
+    }
+   },
+   "load": {
+    "rate": 16.0,
+    "completed": 960,
+    "failed": 0,
+    "duration_s": 59.23411143012345,
+    "request_throughput": 16.206877706479666,
+    "output_token_throughput": 2067.4742482542,
+    "out_tokens_mean": 127.56770833333333,
+    "slo_attainment": 1.0,
+    "ttft_ms": {
+     "mean": 69.41305576377393,
+     "p50": 68.55319300666451,
+     "p90": 81.99874977581203,
+     "p95": 87.43880917318165,
+     "p99": 100.0396910868585
+    },
+    "tpot_ms": {
+     "mean": 7.057838098719312,
+     "p50": 7.055471456924996,
+     "p90": 8.410237006857756,
+     "p95": 8.861139408444735,
+     "p99": 9.537169794060697
+    },
+    "e2e_ms": {
+     "mean": 962.3919472205065,
+     "p50": 964.9324065539986,
+     "p90": 1143.1687905918807,
+     "p95": 1194.5859173079953,
+     "p99": 1281.9967586081475
+    },
+    "sent_rate": 16.459403055906243,
+    "send_lag_ms": {
+     "p50": 0.6117083124701495,
+     "max": 2.062782879178826
+    },
+    "error": null,
+    "mean_in_flight_little": 15.597368594303582,
+    "spec": {
+     "drafts": 37019.0,
+     "drafted_tokens": 148076.0,
+     "accepted_tokens": 86133.0,
+     "accepted_per_position": [
+      28325.0,
+      23024.0,
+      18872.0,
+      15912.0
+     ],
+     "per_token_acceptance": 0.5817,
+     "tokens_per_pass": 3.327,
+     "alpha_conditional": [
+      0.7651,
+      0.8129,
+      0.8197,
+      0.8432
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 2.231,
+     "formula_tokens_per_pass_with_alpha0": 3.141
+    }
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.17 W, 700.00 W, 42, 0x0000000000000001",
+   "batch1_tpot_speedup": 1.133,
+   "load_tpot_p50_speedup": 1.161
+  },
+  "draft_g8_main_run": {
+   "error_summary": "engine start failed in vLLM 0.33.0 kernel warm-up: AssertionError: Shape: 9009 out of considered ranges: [(1, 8192)]"
+  },
+  "draft_g8": {
+   "gamma": 8,
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 73.45 W, 700.00 W, 30, 0x0000000000000001",
+   "startup_s": 196.1,
+   "startup": [
+    ": '0e9e39f249a16976918f6564b8830bc894c89659', 'max_model_len': 2048, 'enable_prefix_caching': False, 'max_num_seqs': 512, 'speculative_config': {'method': 'draft_model', 'model': 'meta-llama/Llama-3.2-1B-Instruct', 'revision': '9213176726f574b556790deb65791e0c5aa438b6', 'num_speculative_tokens': 8}}",
+    "(APIServer pid=400255) INFO 11-29 23:28:25 [speculative.py:1799] Overriding draft model max model len from 131072 to 2048",
+    "(APIServer pid=400255) INFO 11-29 23:28:25 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.",
+    ", gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=404973) INFO 11-29 23:28:42 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=404973) INFO 11-29 23:30:19 [model_runner.py:428] Model loading took 17.32 GiB memory and 97.849400 seconds",
+    "(EngineCore pid=404973) INFO 11-29 23:30:19 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=404973) INFO 11-29 23:30:34 [monitor.py:40] [draft_model] Starting torch.compile",
+    "(EngineCore pid=404973) INFO 11-29 23:30:36 [backends.py:1187] [draft_model] Dynamo bytecode transform time: 2.09 s",
+    "(EngineCore pid=404973) INFO 11-29 23:30:40 [backends.py:417] [draft_model] Compiling a graph for compile range (1, 8192) takes 3.70 s",
+    "(EngineCore pid=404973) INFO 11-29 23:30:41 [monitor.py:62] [draft_model] torch.compile took 7.17 s in total",
+    "(EngineCore pid=404973) INFO 11-29 23:30:41 [monitor.py:91] [draft_model] Initial profiling/warmup run took 0.01 s",
+    "(EngineCore pid=404973) INFO 11-29 23:30:53 [gpu_worker.py:772] Available KV cache memory: 53.1 GiB",
+    "v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9083 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9317. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=404973) INFO 11-29 23:30:53 [kv_cache_utils.py:1147] GPU KV cache size: 347,968 tokens, Maximum concurrency for 2,048 tokens per request: 169.91x",
+    "(EngineCore pid=404973) INFO 11-29 23:31:14 [gpu_worker.py:1003] CUDA graph pool memory: 0.43 GiB (actual), 0.93 GiB (estimated), difference: 0.49 GiB (113.7%).",
+    ".96 GiB for peak activation, and 0.43 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=56389528024` (52.52 GiB) to fit into requested memory, or `--kv-cache-memory=62435247616` (58.15 GiB) to fully utilize gpu memory. Current kv cache memory in use is 53.1 GiB."
+   ],
+   "warmup": {
+    "completed": 60,
+    "slo_attainment": 1.0,
+    "tpot_ms": {
+     "mean": 9.556590271649242,
+     "p50": 9.820469018937214,
+     "p90": 12.099353947097391,
+     "p95": 13.022984395456302,
+     "p99": 13.857737042552484
+    }
+   },
+   "batch1": {
+    "requests": 30,
+    "completed": 30,
+    "tpot_ms_median": 8.15295976381309,
+    "tpot_ms_min_max": [
+     4.538365581080201,
+     12.397504132974335
+    ],
+    "ttft_ms_median": 88.40353484265506,
+    "e2e_ms_median": 1122.7757416199893,
+    "out_tokens_mean": 128.0,
+    "spec": {
+     "drafts": 858.0,
+     "drafted_tokens": 6864.0,
+     "accepted_tokens": 3070.0,
+     "accepted_per_position": [
+      668.0,
+      526.0,
+      433.0,
+      375.0,
+      322.0,
+      279.0,
+      249.0,
+      218.0
+     ],
+     "per_token_acceptance": 0.4473,
+     "tokens_per_pass": 4.578,
+     "alpha_conditional": [
+      0.7786,
+      0.7874,
+      0.8232,
+      0.8661,
+      0.8587,
+      0.8665,
+      0.8925,
+      0.8755
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 1.808,
+     "formula_tokens_per_pass_with_alpha0": 4.042
+    }
+   },
+   "load": {
+    "rate": 16.0,
+    "completed": 960,
+    "failed": 0,
+    "duration_s": 60.00346969580278,
+    "request_throughput": 15.999074801288561,
+    "output_token_throughput": 2040.3153454401597,
+    "out_tokens_mean": 127.52708333333334,
+    "slo_attainment": 1.0,
+    "ttft_ms": {
+     "mean": 124.83798369648866,
+     "p50": 123.96700400859118,
+     "p90": 147.05207766965032,
+     "p95": 153.528488217853,
+     "p99": 176.10982580576092
+    },
+    "tpot_ms": {
+     "mean": 10.78474870118738,
+     "p50": 10.82788425769041,
+     "p90": 14.013584312711528,
+     "p95": 15.164661807866079,
+     "p99": 16.1222289417555
+    },
+    "e2e_ms": {
+     "mean": 1488.76361004756,
+     "p50": 1497.0780715811998,
+     "p90": 1898.9891977515072,
+     "p95": 2051.3457011198625,
+     "p99": 2179.995004781522
+    },
+    "sent_rate": 16.459367289510837,
+    "send_lag_ms": {
+     "p50": 0.6070047520481126,
+     "max": 2.0692924221860087
+    },
+    "error": null,
+    "mean_in_flight_little": 23.818840358587305,
+    "spec": {
+     "drafts": 29223.0,
+     "drafted_tokens": 233784.0,
+     "accepted_tokens": 95180.0,
+     "accepted_per_position": [
+      21668.0,
+      17208.0,
+      13798.0,
+      11408.0,
+      9605.0,
+      8188.0,
+      7071.0,
+      6234.0
+     ],
+     "per_token_acceptance": 0.4071,
+     "tokens_per_pass": 4.257,
+     "alpha_conditional": [
+      0.7415,
+      0.7942,
+      0.8018,
+      0.8268,
+      0.842,
+      0.8525,
+      0.8636,
+      0.8816
+     ],
+     "formula_tokens_per_pass_with_per_token_rate": 1.686,
+     "formula_tokens_per_pass_with_alpha0": 3.606
+    }
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 77.06 W, 700.00 W, 39, 0x0000000000000001"
+  }
+ }
+}

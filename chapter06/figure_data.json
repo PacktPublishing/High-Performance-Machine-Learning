@@ -1,0 +1,127 @@
+{
+  "a100": {
+    "fp32_tflops": 19.5,
+    "fp16_tc_tflops": 312.0,
+    "bw_gbps": 1935.0,
+    "ridge_fp32": 10.08,
+    "ridge_fp16": 161.24
+  },
+  "roofline": {
+    "ceilings": {
+      "fp32": 19.5,
+      "fp16": 312.0,
+      "bw_gbps": 1935.0
+    },
+    "points": [
+      {
+        "name": "vector add",
+        "ai": 0.08333333333333333,
+        "tflops": 0.015151560606060604,
+        "bound": "memory",
+        "note": "1 add / elem, FP32"
+      },
+      {
+        "name": "fused softmax",
+        "ai": 1.25,
+        "tflops": 0.8668782803876215,
+        "bound": "memory",
+        "note": "4096x4096 FP16"
+      },
+      {
+        "name": "matmul (hand, 1024)",
+        "ai": 341.3333333333333,
+        "tflops": 28.72810845359711,
+        "bound": "compute",
+        "note": "FP16"
+      },
+      {
+        "name": "cuBLAS (1024)",
+        "ai": 341.3333333333333,
+        "tflops": 49.932190872572995,
+        "bound": "compute",
+        "note": "FP16 reference"
+      },
+      {
+        "name": "matmul (autotuned, 2048)",
+        "ai": 682.6666666666666,
+        "tflops": 107.89206564596883,
+        "bound": "compute",
+        "note": "FP16"
+      }
+    ]
+  },
+  "softmax_bench": {
+    "dtype": "FP16",
+    "shapes": [
+      {
+        "label": "4096 x 4096",
+        "M": 4096,
+        "N": 4096,
+        "naive_ms": 0.28467199206352234,
+        "fused_ms": 0.09676800295710564,
+        "torch_ms": 0.0942080020904541,
+        "speedup_vs_naive": 2.94,
+        "speedup_vs_torch": 0.97
+      },
+      {
+        "label": "8192 x 2048",
+        "M": 8192,
+        "N": 2048,
+        "naive_ms": 0.2908160090446472,
+        "fused_ms": 0.09728000313043594,
+        "torch_ms": 0.13619199395179749,
+        "speedup_vs_naive": 2.99,
+        "speedup_vs_torch": 1.4
+      }
+    ]
+  },
+  "autotune": {
+    "first_ms": 4083.8141359999972,
+    "steady_ms": 0.159231998026371,
+    "ratio": 25647.0,
+    "size": 2048
+  },
+  "matmul_tiling": {
+    "BM": 64,
+    "BN": 64,
+    "BK": 32,
+    "note": "notebook defaults"
+  },
+  "online_softmax": {
+    "trace": [
+      {
+        "scores": [
+          1.0,
+          3.0
+        ],
+        "values": [
+          10.0,
+          20.0
+        ],
+        "m_block": 3.0,
+        "m": 3.0,
+        "correction": 0.0,
+        "l": 1.135335,
+        "acc": 21.353353,
+        "out": 18.807971
+      },
+      {
+        "scores": [
+          2.0,
+          5.0
+        ],
+        "values": [
+          30.0,
+          40.0
+        ],
+        "m_block": 5.0,
+        "m": 5.0,
+        "correction": 0.135335,
+        "l": 1.203438,
+        "acc": 44.383474,
+        "out": 36.880566
+      }
+    ],
+    "out": 36.880566
+  }
+}

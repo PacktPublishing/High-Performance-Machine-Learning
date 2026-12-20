@@ -1,0 +1,106 @@
+{
+ "date": "2026-11-29",
+ "item": "Chapter 10: Gemma-2B LoRA r=16 trained with the loss on the answer tokens only, against the chapter's whole-sequence loss",
+ "platform": "GPU cluster, 1 x NVIDIA H100 80GB HBM3 (driver 590.48.01, CUDA 13.1), Intel Xeon Platinum 8468",
+ "env": {
+  "train": "ch10train env: torch 2.14.0, transformers 5.23, peft 0.21.2, trl 1.17.1, accelerate 1.16 (pip_freeze_train.txt)",
+  "eval": "ch10serve env: vLLM 0.33.0, lm-eval 0.4.13 (pip_freeze_serve.txt)",
+  "model": "google/gemma-2b-it @ 96988410"
+ },
+ "method": {
+  "run": "gemma-2b-lora-r16-ansloss-s0-H100",
+  "same_as_published": "train.jsonl (10,000 rows), r=16, alpha 32, all-linear, lr 2e-4, cosine, warmup 0.03, batch 8 x 2, packing, max_len 1024, seed 0, 1,068 steps",
+  "change": "train_peft.py --answer-only-loss: rows as prompt (system + passages + question) / completion (answer turn), completion_only_loss=True; TRL sets labels to -100 outside the answer",
+  "share_of_tokens_with_loss": 0.009631605575177025,
+  "whole_sequence_share": 1.0,
+  "comparison": "the published whole-sequence adapter (gemma-2b-lora-r16-s0-H100) re-evaluated in the same job for GSM8K/IFEval/ARC-C and the probe; HotpotQA from its saved predictions"
+ },
+ "train": {
+  "steps": 1068,
+  "tokens": 13286466,
+  "train_seconds": 1176.5539519786835,
+  "gpu_hours": 0.32682054221630097,
+  "final_loss": 0.3070687714699056,
+  "peak_mem_gb": 8.359544832
+ },
+ "hotpot": {
+  "whole_sequence": {
+   "em": 52.7,
+   "f1": 66.73,
+   "contain": 59.4
+  },
+  "answer_only": {
+   "em": 58.7,
+   "f1": 71.82,
+   "contain": 64.4
+  },
+  "answer_only_vs_base_pp": {
+   "em": [
+    58.6,
+    1.56
+   ],
+   "f1": [
+    65.58,
+    1.28
+   ],
+   "contain": [
+    45.3,
+    1.8
+   ]
+  }
+ },
+ "forget": {
+  "gsm8k_cot": {
+   "items": 250,
+   "answer_only": 1.2,
+   "whole_sequence_same_session": 7.6,
+   "diff_pp": [
+    -6.4,
+    1.75
+   ]
+  },
+  "ifeval": {
+   "items": 541,
+   "answer_only": 16.82,
+   "whole_sequence_same_session": 17.93,
+   "diff_pp": [
+    -1.11,
+    1.83
+   ]
+  },
+  "arc_challenge": {
+   "items": 500,
+   "answer_only": 34.2,
+   "whole_sequence_same_session": 33.0,
+   "diff_pp": [
+    1.2,
+    1.98
+   ]
+  }
+ },
+ "gsm8k_response_words_median": {
+  "answer_only": 5.0,
+  "whole_sequence": 39.0
+ },
+ "probe": {
+  "gemma-2b base": {
+   "closed_book_pct": 0.0,
+   "with_article_pct": 16.0,
+   "items": 200
+  },
+  "whole-sequence LoRA": {
+   "closed_book_pct": 1.0,
+   "with_article_pct": 72.5,
+   "items": 200
+  },
+  "answer-only LoRA": {
+   "closed_book_pct": 1.5,
+   "with_article_pct": 75.5,
+   "items": 200
+  }
+ },
+ "notes": [
+  "IFEval of the published adapter: 17.9% in this session against 18.5% (published) and 17.6% (an earlier rerun)",
+  "Gemma has no probe adapter in the chapter; the probe here scores the probe QA set closed-book and with the article in the prompt"
+ ]
+}

@@ -57,17 +57,17 @@ W1123 17:25:08.813000 2649860 site-packages/torch/_inductor/cudagraph_utils.py:4
 W1123 17:25:08.813000 2649860 site-packages/torch/_inductor/cudagraph_utils.py:405] [__cudagraphs]     self.cumulative_length.add_(kv_length)
 W1123 17:25:08.813000 2649860 site-packages/torch/_inductor/cudagraph_utils.py:405] [__cudagraphs] 
 Traceback (most recent call last):
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 157, in <module>
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 157, in <module>
     main()
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 120, in main
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 120, in main
     return child(*a.child)
            ^^^^^^^^^^^^^^^
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 94, in child
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 94, in child
     measure("result", model, cache_implementation="static", **off)
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/../../case_study/experiments.py", line 191, in measure
+  File "<project>/chapter04/chapter04/scripts/../../case_study/experiments.py", line 191, in measure
     gen(m, cfg.NEW_TOKENS, **kw)()          # first call: includes any compilation
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/../../case_study/experiments.py", line 184, in <lambda>
+  File "<project>/chapter04/chapter04/scripts/../../case_study/experiments.py", line 184, in <lambda>
     return lambda: m.generate(**inputs, max_new_tokens=n, min_new_tokens=n, do_sample=False,
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/tmp/job/py/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 173, in wrapped_func
@@ -91,7 +91,7 @@ Traceback (most recent call last):
   File "/tmp/job/py/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
     return forward_call(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 92, in fwd
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 92, in fwd
     return compiled(*a, **k)
            ^^^^^^^^^^^^^^^^^
   File "/tmp/job/py/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1265, in compile_wrapper

@@ -1,0 +1,107 @@
+{
+ "date": "2026-11-29",
+ "item": "Table 9.12 FP8 KV-cache row: are the calibrated k_scale / v_scale of the chapter's llama-fp8_dynamic_kv checkpoint loaded by vLLM?",
+ "platform": "GPU cluster, 1 x H100 80GB HBM3",
+ "env": {
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "driver_cuda": "13.1",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "vllm": "0.32.0 (as the chapter), torch 2.13.0+cu130, Python 3.11.18, per-job venv",
+  "builder": "llmcompressor 0.14.0.1, torch 2.14.0, transformers 5.17.0, compressed-tensors 0.19.0 (as the 2026-11-25 cluster builds)",
+  "lm_eval": "0.4.13"
+ },
+ "script": "chapter09/kv_scale_check.py, VLLM_LOGGING_LEVEL=DEBUG",
+ "calibrated_checkpoint": {
+  "vllm": "0.32.0",
+  "checkpoint": "llama-fp8_dynamic_kv",
+  "config_kv_cache_scheme": {
+   "actorder": null,
+   "block_structure": null,
+   "dynamic": false,
+   "group_size": null,
+   "num_bits": 8,
+   "observer": null,
+   "observer_kwargs": {},
+   "scale_dtype": null,
+   "strategy": "tensor",
+   "symmetric": true,
+   "type": "float",
+   "zp_dtype": null
+  },
+  "checkpoint_scales": {
+   "tensors": 64,
+   "k": {
+    "n": 32,
+    "min": 0.0230712890625,
+    "max": 0.06982421875,
+    "all_one": false
+   },
+   "v": {
+    "n": 32,
+    "min": 0.00109100341796875,
+    "max": 0.0145263671875,
+    "all_one": false
+   }
+  },
+  "engine_scales": {
+   "k": {
+    "n": 32,
+    "min": 0.0230712890625,
+    "max": 0.06982421875,
+    "all_one": false
+   },
+   "v": {
+    "n": 32,
+    "min": 0.00109100341796875,
+    "max": 0.0145263671875,
+    "all_one": false
+   }
+  },
+  "engine_sample": " Paris, which is located in the northern",
+  "k_scale_layers_matched": 32,
+  "k_scale_max_rel_diff": 0.0,
+  "k_scale_examples": {
+   "0": {
+    "checkpoint": 0.0230712890625,
+    "engine": 0.0230712890625
+   },
+   "1": {
+    "checkpoint": 0.0245361328125,
+    "engine": 0.0245361328125
+   },
+   "2": {
+    "checkpoint": 0.032958984375,
+    "engine": 0.032958984375
+   },
+   "3": {
+    "checkpoint": 0.037353515625,
+    "engine": 0.037353515625
+   }
+  }
+ },
+ "bf16_model_without_scales": {
+  "vllm": "0.32.0",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "engine_scales": {
+   "k": {
+    "n": 32,
+    "min": 1.0,
+    "max": 1.0,
+    "all_one": true
+   },
+   "v": {
+    "n": 32,
+    "min": 1.0,
+    "max": 1.0,
+    "all_one": true
+   }
+  },
+  "engine_sample": " a city of romance, art, fashion"
+ },
+ "log_lines": {
+  "calibrated": "kv_scale_log_lines_calibrated.txt",
+  "no_scales": "kv_scale_log_lines_noscales.txt"
+ },
+ "verdict": "loaded: the DEBUG log shows 'Loaded weight layers.N.self_attn.attn.k_scale / v_scale' for all 32 layers, and every attention layer holds the checkpoint's value (k 0.023-0.070, v 0.0011-0.0145; max relative difference 0); the BF16 model without scales holds 1.0 in every layer"
+}

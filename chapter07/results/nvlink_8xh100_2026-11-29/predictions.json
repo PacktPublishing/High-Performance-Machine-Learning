@@ -1,0 +1,152 @@
+{
+ "written_utc": "2026-11-29T20:28:59+00:00",
+ "before_any_run": true,
+ "assumptions": {
+  "gpus": 8,
+  "link_bandwidth_per_direction_GBps": 450,
+  "seq_len": 2048,
+  "micro_batch_per_gpu": 2,
+  "global_batch_sequences": 16,
+  "model_state_bytes_per_param": "DP 16, ZeRO-2 2 + 14/P, ZeRO-3 16/P (Table 7.2)",
+  "activations": "s.b.h.34 bytes per layer with FlashAttention (para 37 without the 5as/h term); with checkpointing only the layer inputs (2.s.b.h per layer) plus one layer's activations",
+  "logits": "s.b.V x (2 bytes BF16 + 4 bytes FP32 loss) at the head, not in the chapter's formula",
+  "communication": "BF16 gradients (2N bytes): DDP one all-reduce 2(P-1)/P.2N/B; ZeRO-2 all-gather + reduce-scatter, the same bytes; ZeRO-3 about 3N, i.e. 1.5x (paras 63-65, 163-165); latency term ignored",
+  "compute": "model FLOPs 6N.tokens + 12.L.h.s.tokens; checkpointing adds one forward (x 4/3); a step time is given for an assumed 40% MFU, the chapter has no MFU model",
+  "overlap": "the chapter describes overlap only qualitatively: DDP hides most of the all-reduce under backward and leaves an exposed tail; FSDP prefetch hides the all-gathers on NVLink"
+ },
+ "predictions": {
+  "1b/ddp/nockpt": {
+   "model_state_GB_per_gpu": 19.8,
+   "activations_GB": 4.6,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 27.5,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 2.16,
+   "comm_time_ms_if_not_overlapped": 4.8,
+   "step_ms_at_40pct_mfu": 85.1,
+   "model_flops_per_step": 269395767066624.0
+  },
+  "1b/ddp/ckpt": {
+   "model_state_GB_per_gpu": 19.8,
+   "activations_GB": 0.6,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 23.5,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 2.16,
+   "comm_time_ms_if_not_overlapped": 4.8,
+   "step_ms_at_40pct_mfu": 113.5,
+   "model_flops_per_step": 269395767066624.0
+  },
+  "1b/zero2/nockpt": {
+   "model_state_GB_per_gpu": 4.6,
+   "activations_GB": 4.6,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 12.4,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 2.16,
+   "comm_time_ms_if_not_overlapped": 4.8,
+   "step_ms_at_40pct_mfu": 85.1,
+   "model_flops_per_step": 269395767066624.0
+  },
+  "1b/zero2/ckpt": {
+   "model_state_GB_per_gpu": 4.6,
+   "activations_GB": 0.6,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 8.3,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 2.16,
+   "comm_time_ms_if_not_overlapped": 4.8,
+   "step_ms_at_40pct_mfu": 113.5,
+   "model_flops_per_step": 269395767066624.0
+  },
+  "1b/fsdp/nockpt": {
+   "model_state_GB_per_gpu": 2.5,
+   "activations_GB": 4.6,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 10.2,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 3.24,
+   "comm_time_ms_if_not_overlapped": 7.2,
+   "step_ms_at_40pct_mfu": 85.1,
+   "model_flops_per_step": 269395767066624.0
+  },
+  "1b/fsdp/ckpt": {
+   "model_state_GB_per_gpu": 2.5,
+   "activations_GB": 0.6,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 6.2,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 3.24,
+   "comm_time_ms_if_not_overlapped": 7.2,
+   "step_ms_at_40pct_mfu": 113.5,
+   "model_flops_per_step": 269395767066624.0
+  },
+  "3b/ddp/nockpt": {
+   "model_state_GB_per_gpu": 51.4,
+   "activations_GB": 12.0,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 66.5,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 5.62,
+   "comm_time_ms_if_not_overlapped": 12.5,
+   "step_ms_at_40pct_mfu": 221.5,
+   "model_flops_per_step": 700970736549888.0
+  },
+  "3b/ddp/ckpt": {
+   "model_state_GB_per_gpu": 51.4,
+   "activations_GB": 1.1,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 55.7,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 5.62,
+   "comm_time_ms_if_not_overlapped": 12.5,
+   "step_ms_at_40pct_mfu": 295.3,
+   "model_flops_per_step": 700970736549888.0
+  },
+  "3b/zero2/nockpt": {
+   "model_state_GB_per_gpu": 12.0,
+   "activations_GB": 12.0,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 27.2,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 5.62,
+   "comm_time_ms_if_not_overlapped": 12.5,
+   "step_ms_at_40pct_mfu": 221.5,
+   "model_flops_per_step": 700970736549888.0
+  },
+  "3b/zero2/ckpt": {
+   "model_state_GB_per_gpu": 12.0,
+   "activations_GB": 1.1,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 16.3,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 5.62,
+   "comm_time_ms_if_not_overlapped": 12.5,
+   "step_ms_at_40pct_mfu": 295.3,
+   "model_flops_per_step": 700970736549888.0
+  },
+  "3b/fsdp/nockpt": {
+   "model_state_GB_per_gpu": 6.4,
+   "activations_GB": 12.0,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 21.6,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 8.43,
+   "comm_time_ms_if_not_overlapped": 18.7,
+   "step_ms_at_40pct_mfu": 221.5,
+   "model_flops_per_step": 700970736549888.0
+  },
+  "3b/fsdp/ckpt": {
+   "model_state_GB_per_gpu": 6.4,
+   "activations_GB": 1.1,
+   "logits_GB": 3.2,
+   "total_GB_per_gpu": 10.7,
+   "fits_80GB": true,
+   "comm_bytes_per_gpu_GB": 8.43,
+   "comm_time_ms_if_not_overlapped": 18.7,
+   "step_ms_at_40pct_mfu": 295.3,
+   "model_flops_per_step": 700970736549888.0
+  }
+ },
+ "model_choice": "Llama-3.2-3B is the largest that fits all three strategies at s = 2,048: DDP holds 16 B/param, 51.4 GB for 3.21B parameters, plus about 12 GB of activations and 3 GB of logits without checkpointing (about 67 GB of 80). Llama-3.1-8B under DDP needs 128 GB of model state per GPU and does not fit; the 1B model (Llama-3.2-1B) is the small model."
+}

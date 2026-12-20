@@ -1,0 +1,2196 @@
+{
+ "date": "2026-11-28",
+ "task": "Review follow-up Part A (book review of 2026-11-28): prompt fix, interleaved baseline, end-to-end check against Table 2.9",
+ "platform": "Modal",
+ "method": {
+  "harness": "chapter02_lab.ipynb's own setup cells and rag_answer (executed in the container): 2,000 WikiText-2 passages, BGE-M3 FP16, FAISS IndexFlatIP, Gemma-2B-IT FP16 (SDPA), top-5 passages, 512-token prompt, 20 output tokens (greedy). 10 warm-up queries, then 100 measured (the lab's 10 questions x 10).",
+  "order": "one container per GPU: 10 runs L F F L L F F L L F (L = legacy prompt, F = fixed prompt), then the compiled variant",
+  "fixed_prompt": "context truncated first: 'Context:\\n' (with BOS) + context cut to 512 minus header and suffix tokens + '\\n\\nQuestion: {q}\\nAnswer:'; exactly 512 tokens when the context is longer than its budget",
+  "compiled": "fixed prompt; model.forward = torch.compile(mode='default'), static KV cache, transformers' auto-compile off (Table 4.2 row 'Compiled forward + static cache, no CUDA graphs'); full request: encode, retrieve, tokenize, generate(20 tokens); 10 warm-up then 2 x 100 measured",
+  "throughput": "100 queries / wall time of the measured loop, one request at a time",
+  "gpu_check": "A100 containers on a PCIe card reject themselves at start"
+ },
+ "table_2_9": {
+  "median_latency_ratio_target": 2.0,
+  "throughput_ratio_target": 4.0,
+  "source": "Table 2.9 (2x lower median latency, 4x higher throughput)"
+ },
+ "gpus": {
+  "T4": {
+   "gpu": "Tesla T4",
+   "driver": "620.70.06",
+   "driver_cuda": "13.5",
+   "versions": {
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "python": "3.11.12",
+    "driver_cuda": "13.5",
+    "transformers": "5.20.2",
+    "sentence_transformers": "6.2.0"
+   },
+   "host": {
+    "cpuinfo_model_name": "unknown",
+    "lscpu_model_name": "unknown",
+    "vendor": "GenuineIntel",
+    "cpu_family": "6",
+    "cpu_model_number": "85",
+    "cpu_mhz": "2000.184",
+    "avx512": true,
+    "amx": false,
+    "cpu_count_visible": 14,
+    "lscpu_cpus": "14",
+    "sched_affinity": 14
+   },
+   "gpu_clocks": {
+    "start": {
+     "name": "Tesla T4",
+     "driver_version": "620.70.06",
+     "clocks.sm": "300 MHz",
+     "clocks.max.sm": "1590 MHz",
+     "clocks.mem": "405 MHz",
+     "power.draw": "16.00 W",
+     "power.limit": "70.00 W",
+     "temperature.gpu": "69.88"
+    },
+    "after_a2": {
+     "name": "Tesla T4",
+     "driver_version": "620.70.06",
+     "clocks.sm": "1155 MHz",
+     "clocks.max.sm": "1590 MHz",
+     "clocks.mem": "5000 MHz",
+     "power.draw": "67.16 W",
+     "power.limit": "70.00 W",
+     "temperature.gpu": "76.41"
+    },
+    "end": {
+     "name": "Tesla T4",
+     "driver_version": "620.70.06",
+     "clocks.sm": "1200 MHz",
+     "clocks.max.sm": "1590 MHz",
+     "clocks.mem": "5000 MHz",
+     "power.draw": "36.29 W",
+     "power.limit": "70.00 W",
+     "temperature.gpu": "76.38"
+    }
+   },
+   "decoded_prompts": {
+    "notebook_legacy": {
+     "tokens": 512,
+     "tail": " a catastrophic magnitude 7 @.@ 0 Mw earthquake , with an epicenter near the town of L\u00e9og\u00e2ne ( Ouest ) , approximately 2"
+    },
+    "case_study_legacy": {
+     "tokens": 512,
+     "tail": " the map varies depending on an individual player 's approach : when one option is selected , the other is sealed off to the player . Outside missions ,"
+    },
+    "notebook_fixed": {
+     "tokens": 512,
+     "tail": " a catastrophic magnitude 7 @.@ 0 Mw earthquake , with an epicenter near\n\nQuestion: What is the capital of France?\nAnswer:"
+    },
+    "case_study_fixed": {
+     "tokens": 512,
+     "tail": " the map varies depending on an individual player 's approach : when one option is selected , the\n\nQuestion: What is described above?\nAnswer:"
+    }
+   },
+   "a2_runs": [
+    {
+     "median_ms": 686.8248544999958,
+     "p95_ms": 808.1819647499948,
+     "mean_ms": 706.3643080300003,
+     "p99_ms": 830.5529790600086,
+     "n": 100,
+     "throughput_qps": 1.4154083141408929,
+     "stage_median_ms": {
+      "encode_query": 19.782974499996442,
+      "retrieval": 0.8695555000031163,
+      "tokenize_prompt": 2.604426000004878,
+      "prefill": 140.7286376953125,
+      "decode": 520.0364990234375,
+      "detokenize": 0.40306049999827565
+     },
+     "variant": "legacy",
+     "position": 0
+    },
+    {
+     "median_ms": 688.3426165000088,
+     "p95_ms": 718.1301720999869,
+     "mean_ms": 692.2334487100015,
+     "p99_ms": 724.1843034500062,
+     "n": 100,
+     "throughput_qps": 1.444369878124092,
+     "stage_median_ms": {
+      "encode_query": 19.450513500004263,
+      "retrieval": 0.8745709999971041,
+      "tokenize_prompt": 2.3761289999981727,
+      "prefill": 141.31769561767578,
+      "decode": 524.7948608398438,
+      "detokenize": 0.40889599999616166
+     },
+     "variant": "fixed",
+     "position": 1
+    },
+    {
+     "median_ms": 687.580613999998,
+     "p95_ms": 697.2283910499967,
+     "mean_ms": 686.9777147999993,
+     "p99_ms": 702.0353493399932,
+     "n": 100,
+     "throughput_qps": 1.4554126557937628,
+     "stage_median_ms": {
+      "encode_query": 19.37589599998546,
+      "retrieval": 0.8697860000097535,
+      "tokenize_prompt": 2.404008000013391,
+      "prefill": 140.80239868164062,
+      "decode": 523.4745483398438,
+      "detokenize": 0.41333499999041123
+     },
+     "variant": "fixed",
+     "position": 2
+    },
+    {
+     "median_ms": 680.9459659999959,
+     "p95_ms": 688.8594841500066,
+     "mean_ms": 681.2327335899969,
+     "p99_ms": 694.0429473899502,
+     "n": 100,
+     "throughput_qps": 1.4676225624685768,
+     "stage_median_ms": {
+      "encode_query": 19.634966000012355,
+      "retrieval": 0.8714269999927637,
+      "tokenize_prompt": 2.6261290000206827,
+      "prefill": 139.77227783203125,
+      "decode": 517.1173095703125,
+      "detokenize": 0.3988695000032294
+     },
+     "variant": "legacy",
+     "position": 3
+    },
+    {
+     "median_ms": 682.05651049999,
+     "p95_ms": 689.0283438999973,
+     "mean_ms": 681.8108863400015,
+     "p99_ms": 691.1170277599979,
+     "n": 100,
+     "throughput_qps": 1.466379682734628,
+     "stage_median_ms": {
+      "encode_query": 19.578454000026113,
+      "retrieval": 0.8705010000085167,
+      "tokenize_prompt": 2.6302704999920934,
+      "prefill": 139.684814453125,
+      "decode": 518.7066040039062,
+      "detokenize": 0.3971765000017058
+     },
+     "variant": "legacy",
+     "position": 4
+    },
+    {
+     "median_ms": 684.4663685000114,
+     "p95_ms": 692.3548146500082,
+     "mean_ms": 684.5105153400027,
+     "p99_ms": 695.3150657399675,
+     "n": 100,
+     "throughput_qps": 1.4606673879798637,
+     "stage_median_ms": {
+      "encode_query": 19.514308499992694,
+      "retrieval": 0.872355499978994,
+      "tokenize_prompt": 2.3913969999966866,
+      "prefill": 140.7796173095703,
+      "decode": 520.4231262207031,
+      "detokenize": 0.398897500019757
+     },
+     "variant": "fixed",
+     "position": 5
+    },
+    {
+     "median_ms": 685.1628035000203,
+     "p95_ms": 691.9949407499644,
+     "mean_ms": 685.0123403299996,
+     "p99_ms": 695.2226629500342,
+     "n": 100,
+     "throughput_qps": 1.4595804078771404,
+     "stage_median_ms": {
+      "encode_query": 19.583038500059047,
+      "retrieval": 0.875297499987937,
+      "tokenize_prompt": 2.4537474999988262,
+      "prefill": 140.248046875,
+      "decode": 521.3253784179688,
+      "detokenize": 0.40359300010095467
+     },
+     "variant": "fixed",
+     "position": 6
+    },
+    {
+     "median_ms": 684.5186095000031,
+     "p95_ms": 692.8308096500814,
+     "mean_ms": 684.5727729100009,
+     "p99_ms": 694.9712160500735,
+     "n": 100,
+     "throughput_qps": 1.4604607182093494,
+     "stage_median_ms": {
+      "encode_query": 19.67245600002343,
+      "retrieval": 0.8702044999608916,
+      "tokenize_prompt": 2.602238999998008,
+      "prefill": 140.58984375,
+      "decode": 519.4450988769531,
+      "detokenize": 0.4003219999617613
+     },
+     "variant": "legacy",
+     "position": 7
+    },
+    {
+     "median_ms": 679.0015369999765,
+     "p95_ms": 686.1571867500516,
+     "mean_ms": 678.8775526200005,
+     "p99_ms": 687.4090513699707,
+     "n": 100,
+     "throughput_qps": 1.4727150816421664,
+     "stage_median_ms": {
+      "encode_query": 19.31054050004377,
+      "retrieval": 0.8643529999972088,
+      "tokenize_prompt": 2.576655000041228,
+      "prefill": 139.45365142822266,
+      "decode": 515.8776245117188,
+      "detokenize": 0.39069299998573115
+     },
+     "variant": "legacy",
+     "position": 8
+    },
+    {
+     "median_ms": 687.0883699999695,
+     "p95_ms": 695.4957446500202,
+     "mean_ms": 686.4204453299976,
+     "p99_ms": 704.5012370199686,
+     "n": 100,
+     "throughput_qps": 1.4566076431827162,
+     "stage_median_ms": {
+      "encode_query": 19.356475999984468,
+      "retrieval": 0.8698909999793614,
+      "tokenize_prompt": 2.3743489999787926,
+      "prefill": 140.55010223388672,
+      "decode": 522.8522033691406,
+      "detokenize": 0.39832650003290837
+     },
+     "variant": "fixed",
+     "position": 9
+    }
+   ],
+   "legacy": {
+    "runs": 5,
+    "median_ms_of_runs": 682.05651049999,
+    "median_ms_min_max": [
+     679.0015369999765,
+     686.8248544999958
+    ],
+    "p95_ms_median_of_runs": 689.0283438999973,
+    "throughput_qps_median": 1.466379682734628,
+    "stage_median_ms": {
+     "encode_query": 19.634966000012355,
+     "retrieval": 0.8702044999608916,
+     "tokenize_prompt": 2.604426000004878,
+     "prefill": 139.77227783203125,
+     "decode": 518.7066040039062,
+     "detokenize": 0.3988695000032294
+    }
+   },
+   "fixed": {
+    "runs": 5,
+    "median_ms_of_runs": 687.0883699999695,
+    "median_ms_min_max": [
+     684.4663685000114,
+     688.3426165000088
+    ],
+    "p95_ms_median_of_runs": 695.4957446500202,
+    "throughput_qps_median": 1.4566076431827162,
+    "stage_median_ms": {
+     "encode_query": 19.450513500004263,
+     "retrieval": 0.872355499978994,
+     "tokenize_prompt": 2.3913969999966866,
+     "prefill": 140.7796173095703,
+     "decode": 522.8522033691406,
+     "detokenize": 0.40359300010095467
+    }
+   },
+   "fixed_minus_legacy_ms": 5.031859499979419,
+   "compiled_fixed": {
+    "runs": 2,
+    "median_ms": 710.7606862499551,
+    "median_ms_min_max": [
+     710.5161774999829,
+     711.0051949999274
+    ],
+    "p95_ms": 783.2141241500409,
+    "throughput_qps": 1.4067384495436988,
+    "first_call_s": 76.67047299400008,
+    "stage_median_ms": {
+     "encode_query": 20.139394000011634,
+     "retrieval": 0.8576152499983891,
+     "tokenize_prompt": 2.487804749989664,
+     "generate_prefill_and_decode": 686.5728495000099
+    },
+    "median_latency_ratio_vs_fixed": 0.9666943927710983,
+    "p95_latency_ratio_vs_fixed": 0.8880020459344827,
+    "throughput_ratio_vs_fixed": 0.9657634683763898,
+    "median_latency_target_met": false,
+    "throughput_target_met": false
+   },
+   "answers_first20": {
+    "legacy": [
+     {
+      "question": "What is the capital of France?",
+      "answer": "50 kilometers from the capital of Port @-@ au @-@ Prince . The earthquake caused major damage",
+      "on_topic": false
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " of the poem and its moral in the context of the title is debatable .\n\nThe title has been",
+      "on_topic": false
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": "ombas and others have explored the war's impact on Polish society and culture .\n\nThe Soviet",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " 44 is about 1.5 times the diameter of the Sun . It is a relatively",
+      "on_topic": false
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " Court for the District of Columbia.\n\nThe tower's history is rich and diverse , and it",
+      "on_topic": false
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": ".\n\nThe context does not mention anything about the gods or religious beliefs of the ancient civilizations. Therefore",
+      "on_topic": false
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " and alkalis , and is used in a variety of industrial applications , including the production of alloys ,",
+      "on_topic": false
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " for White or a draw.\n\nThe Port of Galveston serves as a reminder of the complex history of",
+      "on_topic": false
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " passage does not mention the ring of coastal mountains surrounding the low plains at the center of the island.]",
+      "on_topic": false
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " and erosion along the coast of Massachusetts . The storm also caused a significant amount of damage to the city",
+      "on_topic": false
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": "50 kilometers from the capital of Port @-@ au @-@ Prince . The earthquake caused major damage",
+      "on_topic": false
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " of the poem and its moral in the context of the title is debatable .\n\nThe title has been",
+      "on_topic": false
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": "ombas and others have explored the war's impact on Polish society and culture .\n\nThe Soviet",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " 44 is about 1.5 times the diameter of the Sun . It is a relatively",
+      "on_topic": false
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " Court for the District of Columbia.\n\nThe tower's history is rich and diverse , and it",
+      "on_topic": false
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": ".\n\nThe context does not mention anything about the gods or religious beliefs of the ancient civilizations. Therefore",
+      "on_topic": false
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " and alkalis , and is used in a variety of industrial applications , including the production of alloys ,",
+      "on_topic": false
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " for White or a draw.\n\nThe Port of Galveston serves as a reminder of the complex history of",
+      "on_topic": false
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " passage does not mention the ring of coastal mountains surrounding the low plains at the center of the island.]",
+      "on_topic": false
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " and erosion along the coast of Massachusetts . The storm also caused a significant amount of damage to the city",
+      "on_topic": false
+     }
+    ],
+    "fixed": [
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     }
+    ],
+    "compiled_fixed": [
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     }
+    ]
+   },
+   "on_topic_counts": {
+    "legacy": "2/20",
+    "fixed": "20/20",
+    "compiled_fixed": "20/20"
+   }
+  },
+  "H100": {
+   "gpu": "NVIDIA H100 80GB HBM3",
+   "driver": "620.70.06",
+   "driver_cuda": "13.5",
+   "versions": {
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "python": "3.11.12",
+    "driver_cuda": "13.5",
+    "transformers": "5.20.2",
+    "sentence_transformers": "6.2.0"
+   },
+   "host": {
+    "cpuinfo_model_name": "unknown",
+    "lscpu_model_name": "unknown",
+    "vendor": "GenuineIntel",
+    "cpu_family": "6",
+    "cpu_model_number": "143",
+    "cpu_mhz": "3058.741",
+    "avx512": true,
+    "amx": false,
+    "cpu_count_visible": 24,
+    "lscpu_cpus": "24",
+    "sched_affinity": 24
+   },
+   "gpu_clocks": {
+    "start": {
+     "name": "NVIDIA H100 80GB HBM3",
+     "driver_version": "620.70.06",
+     "clocks.sm": "345 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "power.draw": "73.55 W",
+     "power.limit": "700.00 W",
+     "temperature.gpu": "35.81"
+    },
+    "after_a2": {
+     "name": "NVIDIA H100 80GB HBM3",
+     "driver_version": "620.70.06",
+     "clocks.sm": "1980 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "power.draw": "212.20 W",
+     "power.limit": "700.00 W",
+     "temperature.gpu": "37.50"
+    },
+    "end": {
+     "name": "NVIDIA H100 80GB HBM3",
+     "driver_version": "620.70.06",
+     "clocks.sm": "1980 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "power.draw": "316.11 W",
+     "power.limit": "700.00 W",
+     "temperature.gpu": "40.56"
+    }
+   },
+   "decoded_prompts": {
+    "notebook_legacy": {
+     "tokens": 512,
+     "tail": " a catastrophic magnitude 7 @.@ 0 Mw earthquake , with an epicenter near the town of L\u00e9og\u00e2ne ( Ouest ) , approximately 2"
+    },
+    "case_study_legacy": {
+     "tokens": 512,
+     "tail": " the map varies depending on an individual player 's approach : when one option is selected , the other is sealed off to the player . Outside missions ,"
+    },
+    "notebook_fixed": {
+     "tokens": 512,
+     "tail": " a catastrophic magnitude 7 @.@ 0 Mw earthquake , with an epicenter near\n\nQuestion: What is the capital of France?\nAnswer:"
+    },
+    "case_study_fixed": {
+     "tokens": 512,
+     "tail": " the map varies depending on an individual player 's approach : when one option is selected , the\n\nQuestion: What is described above?\nAnswer:"
+    }
+   },
+   "a2_runs": [
+    {
+     "median_ms": 177.62881199999825,
+     "p95_ms": 179.67238085000366,
+     "mean_ms": 176.37912447000068,
+     "p99_ms": 180.50741620000153,
+     "n": 100,
+     "throughput_qps": 5.667026815835867,
+     "stage_median_ms": {
+      "encode_query": 9.115790999999263,
+      "retrieval": 0.5328995000013492,
+      "tokenize_prompt": 1.5996135000015954,
+      "prefill": 9.848447799682617,
+      "decode": 156.51974487304688,
+      "detokenize": 0.13061800000002677
+     },
+     "variant": "legacy",
+     "position": 0
+    },
+    {
+     "median_ms": 173.29952300000429,
+     "p95_ms": 176.19952700001065,
+     "mean_ms": 173.65695571000015,
+     "p99_ms": 176.73506223000757,
+     "n": 100,
+     "throughput_qps": 5.7562506823092585,
+     "stage_median_ms": {
+      "encode_query": 9.458662500001935,
+      "retrieval": 0.7388700000063864,
+      "tokenize_prompt": 1.4555940000064993,
+      "prefill": 9.66587209701538,
+      "decode": 151.86467742919922,
+      "detokenize": 0.1551040000009607
+     },
+     "variant": "fixed",
+     "position": 1
+    },
+    {
+     "median_ms": 172.87905200000608,
+     "p95_ms": 180.34679125000252,
+     "mean_ms": 174.48374379000128,
+     "p99_ms": 180.7929525999981,
+     "n": 100,
+     "throughput_qps": 5.729108589141262,
+     "stage_median_ms": {
+      "encode_query": 9.20597199999662,
+      "retrieval": 0.6962840000070969,
+      "tokenize_prompt": 1.439804000000322,
+      "prefill": 9.633599758148193,
+      "decode": 151.72986602783203,
+      "detokenize": 0.14773400000223091
+     },
+     "variant": "fixed",
+     "position": 2
+    },
+    {
+     "median_ms": 172.54367099999968,
+     "p95_ms": 180.16429005001697,
+     "mean_ms": 174.28517438000029,
+     "p99_ms": 181.16870175997917,
+     "n": 100,
+     "throughput_qps": 5.734884060465784,
+     "stage_median_ms": {
+      "encode_query": 9.127683000002662,
+      "retrieval": 0.6890929999983086,
+      "tokenize_prompt": 1.534065499996018,
+      "prefill": 9.596528053283691,
+      "decode": 151.28582763671875,
+      "detokenize": 0.13288799998889544
+     },
+     "variant": "legacy",
+     "position": 3
+    },
+    {
+     "median_ms": 177.30403650000426,
+     "p95_ms": 180.7363688999871,
+     "mean_ms": 175.95662408999976,
+     "p99_ms": 181.29099679001285,
+     "n": 100,
+     "throughput_qps": 5.68056834058981,
+     "stage_median_ms": {
+      "encode_query": 8.933009000003267,
+      "retrieval": 0.5590144999843005,
+      "tokenize_prompt": 1.5596014999914587,
+      "prefill": 9.800000190734863,
+      "decode": 156.37732696533203,
+      "detokenize": 0.1176355000040985
+     },
+     "variant": "legacy",
+     "position": 4
+    },
+    {
+     "median_ms": 178.03217450000375,
+     "p95_ms": 180.14743355000746,
+     "mean_ms": 176.78142432999977,
+     "p99_ms": 181.05713061999552,
+     "n": 100,
+     "throughput_qps": 5.654829609801199,
+     "stage_median_ms": {
+      "encode_query": 9.025680999997121,
+      "retrieval": 0.5349320000078706,
+      "tokenize_prompt": 1.4878470000070365,
+      "prefill": 9.837664127349854,
+      "decode": 157.07594299316406,
+      "detokenize": 0.12919850000514543
+     },
+     "variant": "fixed",
+     "position": 5
+    },
+    {
+     "median_ms": 173.7282295,
+     "p95_ms": 180.15850634999424,
+     "mean_ms": 175.39644447999967,
+     "p99_ms": 181.53323129000853,
+     "n": 100,
+     "throughput_qps": 5.699402081068013,
+     "stage_median_ms": {
+      "encode_query": 9.11328050000293,
+      "retrieval": 0.694918999997185,
+      "tokenize_prompt": 1.4874379999980647,
+      "prefill": 9.678719997406006,
+      "decode": 152.18948364257812,
+      "detokenize": 0.13175449998925615
+     },
+     "variant": "fixed",
+     "position": 6
+    },
+    {
+     "median_ms": 178.83928049998588,
+     "p95_ms": 180.6358995499835,
+     "mean_ms": 177.55835562999974,
+     "p99_ms": 181.38387684998264,
+     "n": 100,
+     "throughput_qps": 5.629246072867356,
+     "stage_median_ms": {
+      "encode_query": 9.122303499992768,
+      "retrieval": 0.5403699999959599,
+      "tokenize_prompt": 1.6608665000035217,
+      "prefill": 9.874879837036133,
+      "decode": 157.48556518554688,
+      "detokenize": 0.13241700000321543
+     },
+     "variant": "legacy",
+     "position": 7
+    },
+    {
+     "median_ms": 173.0144619999976,
+     "p95_ms": 180.25750954999467,
+     "mean_ms": 174.25403923999792,
+     "p99_ms": 181.4408994099972,
+     "n": 100,
+     "throughput_qps": 5.735528205580586,
+     "stage_median_ms": {
+      "encode_query": 9.140116000011744,
+      "retrieval": 0.6634765000086418,
+      "tokenize_prompt": 1.529181999998741,
+      "prefill": 9.619263648986816,
+      "decode": 151.8751220703125,
+      "detokenize": 0.13111549999678118
+     },
+     "variant": "legacy",
+     "position": 8
+    },
+    {
+     "median_ms": 171.79090800000552,
+     "p95_ms": 178.19052599999878,
+     "mean_ms": 172.67648902000076,
+     "p99_ms": 179.60270349001405,
+     "n": 100,
+     "throughput_qps": 5.789166300777992,
+     "stage_median_ms": {
+      "encode_query": 8.934838999991257,
+      "retrieval": 0.664266499995847,
+      "tokenize_prompt": 1.3580634999925678,
+      "prefill": 9.595008373260498,
+      "decode": 151.22190856933594,
+      "detokenize": 0.13004700001317815
+     },
+     "variant": "fixed",
+     "position": 9
+    }
+   ],
+   "legacy": {
+    "runs": 5,
+    "median_ms_of_runs": 177.30403650000426,
+    "median_ms_min_max": [
+     172.54367099999968,
+     178.83928049998588
+    ],
+    "p95_ms_median_of_runs": 180.25750954999467,
+    "throughput_qps_median": 5.68056834058981,
+    "stage_median_ms": {
+     "encode_query": 9.122303499992768,
+     "retrieval": 0.5590144999843005,
+     "tokenize_prompt": 1.5596014999914587,
+     "prefill": 9.800000190734863,
+     "decode": 156.37732696533203,
+     "detokenize": 0.13111549999678118
+    }
+   },
+   "fixed": {
+    "runs": 5,
+    "median_ms_of_runs": 173.29952300000429,
+    "median_ms_min_max": [
+     171.79090800000552,
+     178.03217450000375
+    ],
+    "p95_ms_median_of_runs": 180.14743355000746,
+    "throughput_qps_median": 5.729108589141262,
+    "stage_median_ms": {
+     "encode_query": 9.11328050000293,
+     "retrieval": 0.694918999997185,
+     "tokenize_prompt": 1.4555940000064993,
+     "prefill": 9.66587209701538,
+     "decode": 151.86467742919922,
+     "detokenize": 0.13175449998925615
+    }
+   },
+   "fixed_minus_legacy_ms": -4.004513499999973,
+   "compiled_fixed": {
+    "runs": 2,
+    "median_ms": 86.19367650000243,
+    "median_ms_min_max": [
+     85.74632599999177,
+     86.64102700001308
+    ],
+    "p95_ms": 87.78023277501745,
+    "throughput_qps": 11.600640038708319,
+    "first_call_s": 30.708389326999992,
+    "stage_median_ms": {
+     "encode_query": 8.719661749992724,
+     "retrieval": 0.4780615000186117,
+     "tokenize_prompt": 1.4093045000009852,
+     "generate_prefill_and_decode": 75.28411424998183
+    },
+    "median_latency_ratio_vs_fixed": 2.0105827948991064,
+    "p95_latency_ratio_vs_fixed": 2.052255135979521,
+    "throughput_ratio_vs_fixed": 2.024859514915765,
+    "median_latency_target_met": true,
+    "throughput_target_met": false
+   },
+   "answers_first20": {
+    "legacy": [
+     {
+      "question": "What is the capital of France?",
+      "answer": "50 kilometers from the capital of Port @-@ au @-@ Prince . The earthquake caused major damage",
+      "on_topic": false
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " of the poem and its moral in the context of the title is debatable .\n\nThe title has been",
+      "on_topic": false
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": "ombas and others have explored the war's impact on Polish society and culture .\n\nThe Soviet",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " 44 is about 1.5 times the diameter of the Sun . It is a relatively",
+      "on_topic": false
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " Court for the District of Columbia.\n\nThe tower's history is rich and diverse , and it",
+      "on_topic": false
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": ".\n\nThe context does not mention anything about the gods or religious beliefs of the ancient civilizations. Therefore",
+      "on_topic": false
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " and alkalis , and is used in a variety of industrial applications , including the production of alloys ,",
+      "on_topic": false
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " for White or a draw.\n\nThe Port of Galveston serves as a reminder of the complex history of",
+      "on_topic": false
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " passage does not mention the ring of coastal mountains surrounding the low plains at the center of the island.]",
+      "on_topic": false
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " and erosion along the coast of Massachusetts . The storm also caused a significant amount of damage to the city",
+      "on_topic": false
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": "50 kilometers from the capital of Port @-@ au @-@ Prince . The earthquake caused major damage",
+      "on_topic": false
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " of the poem and its moral in the context of the title is debatable .\n\nThe title has been",
+      "on_topic": false
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": "ombas and others have explored the war's impact on Polish society and culture .\n\nThe Soviet",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " 44 is about 1.5 times the diameter of the Sun . It is a relatively",
+      "on_topic": false
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " Court for the District of Columbia.\n\nThe tower's history is rich and diverse , and it",
+      "on_topic": false
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": ".\n\nThe context does not mention anything about the gods or religious beliefs of the ancient civilizations. Therefore",
+      "on_topic": false
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " and alkalis , and is used in a variety of industrial applications , including the production of alloys ,",
+      "on_topic": false
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " for White or a draw.\n\nThe Port of Galveston serves as a reminder of the complex history of",
+      "on_topic": false
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " passage does not mention the ring of coastal mountains surrounding the low plains at the center of the island.]",
+      "on_topic": false
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " and erosion along the coast of Massachusetts . The storm also caused a significant amount of damage to the city",
+      "on_topic": false
+     }
+    ],
+    "fixed": [
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     }
+    ],
+    "compiled_fixed": [
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     }
+    ]
+   },
+   "on_topic_counts": {
+    "legacy": "2/20",
+    "fixed": "20/20",
+    "compiled_fixed": "20/20"
+   }
+  },
+  "A100-SXM4-80GB": {
+   "gpu": "NVIDIA A100-SXM4-80GB",
+   "driver": "620.70.06",
+   "driver_cuda": "13.5",
+   "versions": {
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "python": "3.11.12",
+    "driver_cuda": "13.5",
+    "transformers": "5.20.2",
+    "sentence_transformers": "6.2.0"
+   },
+   "host": {
+    "cpuinfo_model_name": "unknown",
+    "lscpu_model_name": "unknown",
+    "vendor": "AuthenticAMD",
+    "cpu_family": "25",
+    "cpu_model_number": "1",
+    "cpu_mhz": "2595.341",
+    "avx512": false,
+    "amx": false,
+    "cpu_count_visible": 24,
+    "lscpu_cpus": "24",
+    "sched_affinity": 24
+   },
+   "gpu_clocks": {
+    "start": {
+     "name": "NVIDIA A100-SXM4-80GB",
+     "driver_version": "620.70.06",
+     "clocks.sm": "210 MHz",
+     "clocks.max.sm": "1410 MHz",
+     "clocks.mem": "1593 MHz",
+     "power.draw": "56.84 W",
+     "power.limit": "400.00 W",
+     "temperature.gpu": "34.44"
+    },
+    "after_a2": {
+     "name": "NVIDIA A100-SXM4-80GB",
+     "driver_version": "620.70.06",
+     "clocks.sm": "1410 MHz",
+     "clocks.max.sm": "1410 MHz",
+     "clocks.mem": "1593 MHz",
+     "power.draw": "146.33 W",
+     "power.limit": "400.00 W",
+     "temperature.gpu": "44.94"
+    },
+    "end": {
+     "name": "NVIDIA A100-SXM4-80GB",
+     "driver_version": "620.70.06",
+     "clocks.sm": "1410 MHz",
+     "clocks.max.sm": "1410 MHz",
+     "clocks.mem": "1593 MHz",
+     "power.draw": "292.43 W",
+     "power.limit": "400.00 W",
+     "temperature.gpu": "49.88"
+    }
+   },
+   "decoded_prompts": {
+    "notebook_legacy": {
+     "tokens": 512,
+     "tail": " a catastrophic magnitude 7 @.@ 0 Mw earthquake , with an epicenter near the town of L\u00e9og\u00e2ne ( Ouest ) , approximately 2"
+    },
+    "case_study_legacy": {
+     "tokens": 512,
+     "tail": " the map varies depending on an individual player 's approach : when one option is selected , the other is sealed off to the player . Outside missions ,"
+    },
+    "notebook_fixed": {
+     "tokens": 512,
+     "tail": " a catastrophic magnitude 7 @.@ 0 Mw earthquake , with an epicenter near\n\nQuestion: What is the capital of France?\nAnswer:"
+    },
+    "case_study_fixed": {
+     "tokens": 512,
+     "tail": " the map varies depending on an individual player 's approach : when one option is selected , the\n\nQuestion: What is described above?\nAnswer:"
+    }
+   },
+   "a2_runs": [
+    {
+     "median_ms": 326.1848845000017,
+     "p95_ms": 337.00691389999554,
+     "mean_ms": 326.6837864900006,
+     "p99_ms": 341.0411057099932,
+     "n": 100,
+     "throughput_qps": 3.0601853896388627,
+     "stage_median_ms": {
+      "encode_query": 14.005321999999154,
+      "retrieval": 0.5786645000007695,
+      "tokenize_prompt": 1.876967499999438,
+      "prefill": 18.587648391723633,
+      "decode": 291.1529083251953,
+      "detokenize": 0.1949290000027304
+     },
+     "variant": "legacy",
+     "position": 0
+    },
+    {
+     "median_ms": 327.1944450000106,
+     "p95_ms": 337.6042111499991,
+     "mean_ms": 327.9602964000005,
+     "p99_ms": 345.97605736999867,
+     "n": 100,
+     "throughput_qps": 3.0484832836412887,
+     "stage_median_ms": {
+      "encode_query": 14.905247500003327,
+      "retrieval": 0.6079560000031847,
+      "tokenize_prompt": 1.798111000006486,
+      "prefill": 18.668031692504883,
+      "decode": 291.24607849121094,
+      "detokenize": 0.29323000000403
+     },
+     "variant": "fixed",
+     "position": 1
+    },
+    {
+     "median_ms": 329.2093680000008,
+     "p95_ms": 337.42532124998445,
+     "mean_ms": 329.5937773399999,
+     "p99_ms": 350.10592273001106,
+     "n": 100,
+     "throughput_qps": 3.033385355562554,
+     "stage_median_ms": {
+      "encode_query": 14.7329889999952,
+      "retrieval": 0.5640799999966362,
+      "tokenize_prompt": 1.780576000001588,
+      "prefill": 18.63577651977539,
+      "decode": 293.0667419433594,
+      "detokenize": 0.2476545000078545
+     },
+     "variant": "fixed",
+     "position": 2
+    },
+    {
+     "median_ms": 328.8769905000066,
+     "p95_ms": 341.4992384000172,
+     "mean_ms": 329.99156338000176,
+     "p99_ms": 359.7201490199803,
+     "n": 100,
+     "throughput_qps": 3.029496682023584,
+     "stage_median_ms": {
+      "encode_query": 14.139944999996601,
+      "retrieval": 0.5369494999882818,
+      "tokenize_prompt": 1.8847830000083832,
+      "prefill": 18.669055938720703,
+      "decode": 293.3570556640625,
+      "detokenize": 0.20076849999384194
+     },
+     "variant": "legacy",
+     "position": 3
+    },
+    {
+     "median_ms": 325.2405364999902,
+     "p95_ms": 334.2965265000018,
+     "mean_ms": 325.7760932000008,
+     "p99_ms": 340.9009816800129,
+     "n": 100,
+     "throughput_qps": 3.0687735600859005,
+     "stage_median_ms": {
+      "encode_query": 13.673866500013787,
+      "retrieval": 0.5070989999893527,
+      "tokenize_prompt": 1.7754409999923837,
+      "prefill": 18.576383590698242,
+      "decode": 289.9850311279297,
+      "detokenize": 0.18496350000418715
+     },
+     "variant": "legacy",
+     "position": 4
+    },
+    {
+     "median_ms": 328.2587939999928,
+     "p95_ms": 348.4675042500143,
+     "mean_ms": 330.1622419700007,
+     "p99_ms": 363.6995527300159,
+     "n": 100,
+     "throughput_qps": 3.0281627118680077,
+     "stage_median_ms": {
+      "encode_query": 13.934849999998278,
+      "retrieval": 0.49050799999861283,
+      "tokenize_prompt": 1.6972245000062003,
+      "prefill": 18.694144248962402,
+      "decode": 292.92645263671875,
+      "detokenize": 0.1920979999994188
+     },
+     "variant": "fixed",
+     "position": 5
+    },
+    {
+     "median_ms": 337.29686899999933,
+     "p95_ms": 371.2574987500119,
+     "mean_ms": 340.56710452999994,
+     "p99_ms": 415.2635734200107,
+     "n": 100,
+     "throughput_qps": 2.935571900718003,
+     "stage_median_ms": {
+      "encode_query": 15.507331000009117,
+      "retrieval": 0.6312155000216535,
+      "tokenize_prompt": 1.9059720000029756,
+      "prefill": 18.97932720184326,
+      "decode": 299.5368957519531,
+      "detokenize": 0.33333999999740627
+     },
+     "variant": "fixed",
+     "position": 6
+    },
+    {
+     "median_ms": 321.47400950000815,
+     "p95_ms": 332.32240174999674,
+     "mean_ms": 322.70471534000075,
+     "p99_ms": 343.60526800999884,
+     "n": 100,
+     "throughput_qps": 3.0979672705196037,
+     "stage_median_ms": {
+      "encode_query": 13.86553799997614,
+      "retrieval": 0.6282154999723844,
+      "tokenize_prompt": 1.8222610000009354,
+      "prefill": 18.323967933654785,
+      "decode": 286.1895751953125,
+      "detokenize": 0.18632900000170594
+     },
+     "variant": "legacy",
+     "position": 7
+    },
+    {
+     "median_ms": 327.1160964999922,
+     "p95_ms": 335.6022591500107,
+     "mean_ms": 327.7035967499996,
+     "p99_ms": 345.24037264996826,
+     "n": 100,
+     "throughput_qps": 3.050697339812119,
+     "stage_median_ms": {
+      "encode_query": 13.915593500001933,
+      "retrieval": 0.5866605000051095,
+      "tokenize_prompt": 1.8849870000110514,
+      "prefill": 18.610175132751465,
+      "decode": 291.83641052246094,
+      "detokenize": 0.18695850002359293
+     },
+     "variant": "legacy",
+     "position": 8
+    },
+    {
+     "median_ms": 327.65925750001657,
+     "p95_ms": 370.4482357499671,
+     "mean_ms": 332.0139343700015,
+     "p99_ms": 408.363217680033,
+     "n": 100,
+     "throughput_qps": 3.0112884919400305,
+     "stage_median_ms": {
+      "encode_query": 13.909705999992639,
+      "retrieval": 0.5270794999887585,
+      "tokenize_prompt": 1.691889999989371,
+      "prefill": 18.68390464782715,
+      "decode": 293.3406677246094,
+      "detokenize": 0.18374299997958587
+     },
+     "variant": "fixed",
+     "position": 9
+    }
+   ],
+   "legacy": {
+    "runs": 5,
+    "median_ms_of_runs": 326.1848845000017,
+    "median_ms_min_max": [
+     321.47400950000815,
+     328.8769905000066
+    ],
+    "p95_ms_median_of_runs": 335.6022591500107,
+    "throughput_qps_median": 3.0601853896388627,
+    "stage_median_ms": {
+     "encode_query": 13.915593500001933,
+     "retrieval": 0.5786645000007695,
+     "tokenize_prompt": 1.876967499999438,
+     "prefill": 18.587648391723633,
+     "decode": 291.1529083251953,
+     "detokenize": 0.18695850002359293
+    }
+   },
+   "fixed": {
+    "runs": 5,
+    "median_ms_of_runs": 328.2587939999928,
+    "median_ms_min_max": [
+     327.1944450000106,
+     337.29686899999933
+    ],
+    "p95_ms_median_of_runs": 348.4675042500143,
+    "throughput_qps_median": 3.0281627118680077,
+    "stage_median_ms": {
+     "encode_query": 14.7329889999952,
+     "retrieval": 0.5640799999966362,
+     "tokenize_prompt": 1.780576000001588,
+     "prefill": 18.68390464782715,
+     "decode": 293.0667419433594,
+     "detokenize": 0.2476545000078545
+    }
+   },
+   "fixed_minus_legacy_ms": 2.073909499991089,
+   "compiled_fixed": {
+    "runs": 2,
+    "median_ms": 150.35432300001617,
+    "median_ms_min_max": [
+     149.85883599999283,
+     150.8498100000395
+    ],
+    "p95_ms": 156.1716561000253,
+    "throughput_qps": 6.604772176220203,
+    "first_call_s": 53.453920356000026,
+    "stage_median_ms": {
+     "encode_query": 13.744266000003336,
+     "retrieval": 0.48532375002707795,
+     "tokenize_prompt": 1.6605815000048096,
+     "generate_prefill_and_decode": 134.15059525000572
+    },
+    "median_latency_ratio_vs_fixed": 2.1832348245813824,
+    "p95_latency_ratio_vs_fixed": 2.2313108085812114,
+    "throughput_ratio_vs_fixed": 2.1811153510129127,
+    "median_latency_target_met": true,
+    "throughput_target_met": false
+   },
+   "answers_first20": {
+    "legacy": [
+     {
+      "question": "What is the capital of France?",
+      "answer": "50 kilometers from the capital of Port @-@ au @-@ Prince . The earthquake caused major damage",
+      "on_topic": false
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " of the poem and its moral in the context of the title is debatable .\n\nThe title has been",
+      "on_topic": false
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": "ontarski and others have explored the war's impact on Polish society and culture .\n\nThe Polish",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " 44 is about 1.5 times the diameter of the Sun . It is a relatively",
+      "on_topic": false
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " Court for the District of Columbia.\n\nThe tower's history is rich and diverse , and it",
+      "on_topic": false
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": ".\n\nThe context does not mention anything about the gods or religious beliefs of the ancient civilizations. Therefore",
+      "on_topic": false
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " and alkalis , and is used in a variety of industrial applications , including the production of alloys ,",
+      "on_topic": false
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " for White or a draw.\n\nThe Port of Galveston serves as a reminder of the complex history of",
+      "on_topic": false
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " passage does not mention the ring of coastal mountains surrounding the low plains at the center of the island.]",
+      "on_topic": false
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " and erosion along the coast of Massachusetts . The storm also caused a significant amount of damage to the city",
+      "on_topic": false
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": "50 kilometers from the capital of Port @-@ au @-@ Prince . The earthquake caused major damage",
+      "on_topic": false
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " of the poem and its moral in the context of the title is debatable .\n\nThe title has been",
+      "on_topic": false
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": "ontarski and others have explored the war's impact on Polish society and culture .\n\nThe Polish",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " 44 is about 1.5 times the diameter of the Sun . It is a relatively",
+      "on_topic": false
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " Court for the District of Columbia.\n\nThe tower's history is rich and diverse , and it",
+      "on_topic": false
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": ".\n\nThe context does not mention anything about the gods or religious beliefs of the ancient civilizations. Therefore",
+      "on_topic": false
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " and alkalis , and is used in a variety of industrial applications , including the production of alloys ,",
+      "on_topic": false
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " for White or a draw.\n\nThe Port of Galveston serves as a reminder of the complex history of",
+      "on_topic": false
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " passage does not mention the ring of coastal mountains surrounding the low plains at the center of the island.]",
+      "on_topic": false
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " and erosion along the coast of Massachusetts . The storm also caused a significant amount of damage to the city",
+      "on_topic": false
+     }
+    ],
+    "fixed": [
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     }
+    ],
+    "compiled_fixed": [
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the capital of France?",
+      "answer": " The context does not provide any information about the capital of France, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who wrote Pride and Prejudice?",
+      "answer": " The context does not provide any information about who wrote Pride and Prejudice, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What year did World War II end?",
+      "answer": " The passage does not specify the year in which World War II ended, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "What is the speed of light?",
+      "answer": " The context does not provide any information about the speed of light, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "Who painted the Mona Lisa?",
+      "answer": " The context does not mention who painted the Mona Lisa, so I cannot answer this question from the provided",
+      "on_topic": true
+     },
+     {
+      "question": "What is the largest planet in the solar system?",
+      "answer": " The context does not specify the largest planet in the solar system, so I cannot answer this question from",
+      "on_topic": true
+     },
+     {
+      "question": "What is the chemical symbol for gold?",
+      "answer": " The context does not provide any information about the chemical symbol for gold, so I cannot answer this question",
+      "on_topic": true
+     },
+     {
+      "question": "Who was the first president of the United States?",
+      "answer": " The context does not provide any information about the first president of the United States, so I cannot answer",
+      "on_topic": true
+     },
+     {
+      "question": "What is the longest river in the world?",
+      "answer": " The River Shannon is the longest river in the world, at 386 km ( 2",
+      "on_topic": true
+     },
+     {
+      "question": "What is the boiling point of water?",
+      "answer": " The passage does not provide any information about the boiling point of water, so I cannot answer this question",
+      "on_topic": true
+     }
+    ]
+   },
+   "on_topic_counts": {
+    "legacy": "2/20",
+    "fixed": "20/20",
+    "compiled_fixed": "20/20"
+   }
+  }
+ },
+ "a100_host_survey": [
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "NVIDIA A100-SXM4-80GB",
+   "cpu_vendor": "AuthenticAMD",
+   "cpu_family": "25",
+   "cpu_model_number": "1",
+   "cpu_mhz": "2595.341",
+   "cpus": 24,
+   "baseline_fixed_median_ms": 328.2587939999928
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  },
+  {
+   "card": "PCIe (rejected)",
+   "cpu_vendor": "GenuineIntel",
+   "cpu_family": "6",
+   "cpu_model_number": "106",
+   "cpu_mhz": "3300.000",
+   "cpus": 24,
+   "baseline_fixed_median_ms": null
+  }
+ ],
+ "answers_on_topic_note": "inspection, not an accuracy metric: an answer counts as on topic when it names the subject of the question (keyword list in the method); 20 answers = the lab's first 20 queries (10 questions twice)",
+ "a100_bimodality_finding": "Not settled: 30 A100-80GB requests gave 1 A100-SXM4-80GB card (host AuthenticAMD family 25 model 1, 2.6 GHz, 24 CPUs; baseline 322-337 ms, the slow mode) and 29 A100 80GB PCIe cards (all on GenuineIntel family 6 model 106, 3.3 GHz; rejected). Modal hides the CPU model name ('unknown' in lscpu and /proc/cpuinfo); vendor, family and model number identify the host type. The fast mode (about 192 ms) was not observed today, so a second SXM host type could not be compared.",
+ "a4_nsight_compute": "not run: ncu 2026.4.0 in a Modal T4 container stopped with a driver error (exit 9) on the first kernel (no GPU performance-counter access in Modal containers)",
+ "cost_usd_estimate": {
+  "total": 2.5,
+  "note": "estimate from container durations and Modal list prices (H100 $3.95/h, A100-80GB $2.50/h, T4 $0.59/h, 8 CPU + 32 GiB about $0.63/h): T4 run about 20 min, H100 about 5 min, A100 SXM run about 12 min, 29 rejected A100 starts under 1 min each, ncu probe about 3 min",
+  "limit": 15
+ },
+ "gpu_hours": {
+  "T4": 0.33,
+  "H100": 0.09,
+  "A100_80GB": 0.6,
+  "note": "approximate; A100 includes the 29 rejected starts"
+ }
+}

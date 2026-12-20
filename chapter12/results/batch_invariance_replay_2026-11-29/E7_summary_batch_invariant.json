@@ -1,0 +1,226 @@
+{
+ "exp": "E7",
+ "session": "batch_invariant",
+ "questions": 100,
+ "question_ids": [
+  "hr:131",
+  "hr:177",
+  "cs:155",
+  "finance_en:261",
+  "hr:238",
+  "hr:220",
+  "hr:156",
+  "finance_en:48",
+  "hr:213",
+  "finance_en:87",
+  "hr:53",
+  "finance_en:229",
+  "hr:235",
+  "finance_en:139",
+  "finance_en:29",
+  "hr:54",
+  "cs:46",
+  "finance_en:255",
+  "hr:266",
+  "finance_en:148",
+  "finance_en:64",
+  "cs:72",
+  "cs:19",
+  "finance_en:73",
+  "hr:21",
+  "hr:296",
+  "finance_en:85",
+  "hr:1806",
+  "finance_en:65",
+  "finance_en:2",
+  "hr:75",
+  "hr:191",
+  "hr:88",
+  "cs:169",
+  "cs:105",
+  "cs:4",
+  "hr:145",
+  "hr:267",
+  "hr:166",
+  "hr:138",
+  "finance_en:75",
+  "hr:253",
+  "cs:0",
+  "finance_en:57",
+  "finance_en:239",
+  "hr:223",
+  "hr:45",
+  "finance_en:1754",
+  "finance_en:115",
+  "finance_en:96",
+  "finance_en:173",
+  "hr:224",
+  "hr:197",
+  "cs:1197",
+  "hr:50",
+  "hr:7",
+  "cs:84",
+  "finance_en:100",
+  "hr:23",
+  "hr:287",
+  "hr:207",
+  "finance_en:274",
+  "finance_en:231",
+  "cs:159",
+  "hr:9",
+  "finance_en:166",
+  "finance_en:260",
+  "finance_en:237",
+  "cs:164",
+  "finance_en:156",
+  "finance_en:281",
+  "hr:32",
+  "hr:1812",
+  "hr:86",
+  "hr:192",
+  "hr:196",
+  "hr:81",
+  "cs:74",
+  "hr:78",
+  "finance_en:81",
+  "finance_en:45",
+  "finance_en:147",
+  "finance_en:230",
+  "hr:85",
+  "finance_en:46",
+  "finance_en:196",
+  "hr:94",
+  "finance_en:4",
+  "hr:171",
+  "finance_en:90",
+  "hr:231",
+  "hr:18",
+  "hr:298",
+  "cs:116",
+  "finance_en:133",
+  "finance_en:235",
+  "hr:180",
+  "hr:248",
+  "cs:173",
+  "cs:191"
+ ],
+ "record_from": "replay",
+ "plan": "bi_a:0.5,bi_b:0.5,biseq_a:0,biseq_b:0",
+ "server_env_batch_invariant": "1",
+ "runs": {
+  "bi_a": {
+   "rate_tasks_per_s": 0.5,
+   "tasks": 100,
+   "ok": 100,
+   "wall_s": 206.9,
+   "task_p50_s": 1.957561731338501,
+   "searches": 133
+  },
+  "bi_b": {
+   "rate_tasks_per_s": 0.5,
+   "tasks": 100,
+   "ok": 100,
+   "wall_s": 204.1,
+   "task_p50_s": 2.097750663757324,
+   "searches": 131
+  },
+  "biseq_a": {
+   "rate_tasks_per_s": 0.0,
+   "tasks": 100,
+   "ok": 100,
+   "wall_s": 208.6,
+   "task_p50_s": 2.0070722103118896,
+   "searches": 132
+  },
+  "biseq_b": {
+   "rate_tasks_per_s": 0.0,
+   "tasks": 100,
+   "ok": 100,
+   "wall_s": 207.3,
+   "task_p50_s": 2.006880760192871,
+   "searches": 132
+  }
+ },
+ "retrieval_sources": {
+  "bi_a": {
+   "exact": 94,
+   "ordinal": 26,
+   "last": 13
+  },
+  "bi_b": {
+   "exact": 89,
+   "empty": 1,
+   "ordinal": 30,
+   "last": 11
+  },
+  "biseq_a": {
+   "exact": 89,
+   "empty": 1,
+   "ordinal": 31,
+   "last": 11
+  },
+  "biseq_b": {
+   "exact": 88,
+   "empty": 1,
+   "ordinal": 32,
+   "last": 11
+  }
+ },
+ "warmup_s": 33.4,
+ "agreement": {
+  "bi_a_vs_bi_b": {
+   "questions": 100,
+   "identical": 20,
+   "pct": 20.0,
+   "wilson95_pct": [
+    13.3,
+    28.9
+   ]
+  },
+  "bi_a_vs_biseq_a": {
+   "questions": 100,
+   "identical": 19,
+   "pct": 19.0,
+   "wilson95_pct": [
+    12.5,
+    27.8
+   ]
+  },
+  "bi_a_vs_biseq_b": {
+   "questions": 100,
+   "identical": 19,
+   "pct": 19.0,
+   "wilson95_pct": [
+    12.5,
+    27.8
+   ]
+  },
+  "bi_b_vs_biseq_a": {
+   "questions": 100,
+   "identical": 49,
+   "pct": 49.0,
+   "wilson95_pct": [
+    39.4,
+    58.7
+   ]
+  },
+  "bi_b_vs_biseq_b": {
+   "questions": 100,
+   "identical": 49,
+   "pct": 49.0,
+   "wilson95_pct": [
+    39.4,
+    58.7
+   ]
+  },
+  "biseq_a_vs_biseq_b": {
+   "questions": 100,
+   "identical": 91,
+   "pct": 91.0,
+   "wilson95_pct": [
+    83.8,
+    95.2
+   ]
+  }
+ }
+}

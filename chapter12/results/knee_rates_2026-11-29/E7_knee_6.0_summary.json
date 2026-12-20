@@ -1,0 +1,47 @@
+{
+ "exp": "E7",
+ "rate": 6.0,
+ "objective_s": 20,
+ "duration_s": 600,
+ "warmup_s": 60,
+ "seed": 1234,
+ "runs": [
+  {
+   "task_p50_s": 5.7480528354644775,
+   "task_p95_s": 12.2171706199646,
+   "steps": 4.246399019307386,
+   "hit_rate": 70.81510518029395,
+   "met_objective": 1.0,
+   "repeat": 0,
+   "tasks": 3263,
+   "wall_s": 604.6
+  },
+  {
+   "task_p50_s": 5.725900769233704,
+   "task_p95_s": 11.984588360786438,
+   "steps": 4.2307460890493385,
+   "hit_rate": 71.02550575009907,
+   "met_objective": 1.0,
+   "repeat": 1,
+   "tasks": 3324,
+   "wall_s": 606.3
+  },
+  {
+   "task_p50_s": 5.187049150466919,
+   "task_p95_s": 11.360293126106262,
+   "steps": 4.193988224356988,
+   "hit_rate": 71.27879934674468,
+   "met_objective": 1.0,
+   "repeat": 2,
+   "tasks": 3227,
+   "wall_s": 604.7
+  }
+ ],
+ "skipped": [],
+ "met_objective": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "passes_all_repeats": true
+}

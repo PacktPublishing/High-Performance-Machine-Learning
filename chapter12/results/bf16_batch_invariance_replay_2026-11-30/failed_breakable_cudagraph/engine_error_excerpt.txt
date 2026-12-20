@@ -1,0 +1,6 @@
+(APIServer pid=1267982) INFO 11-30 04:17:33 [config/vllm.py:858] VLLM_BATCH_INVARIANT=1: auto-enabling VLLM_USE_BREAKABLE_CUDAGRAPH=1. Set VLLM_USE_BREAKABLE_CUDAGRAPH=0 to opt out.
+(EngineCore pid=1268174) ERROR 11-30 04:18:37 [v1/engine/core.py:1586]   File "$HOME/.conda/envs/ch12serve/lib/python3.11/site-packages/vllm/compilation/breakable_cudagraph.py", line 423, in _replay
+(EngineCore pid=1268174) ERROR 11-30 04:18:37 [v1/engine/core.py:1586]     assert new_addresses == entry.input_addresses, (
+(EngineCore pid=1268174) ERROR 11-30 04:18:37 [v1/engine/core.py:1586]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=1268174) ERROR 11-30 04:18:37 [v1/engine/core.py:1586] AssertionError: Input tensor addresses changed between capture and replay for BatchDescriptor(num_tokens=40, num_reqs=None, uniform=False, has_lora=False, num_active_loras=0). Expected [140217996694528, 140212647194112, 140212294385664], got [140212647194112, 140212294385664].
+(EngineCore pid=1268174) ERROR 11-30 04:18:37 [v1/engine/core.py:1586] AssertionError: Input tensor addresses changed between capture and replay for BatchDescriptor(num_tokens=40, num_reqs=None, uniform=False, has_lora=False, num_active_loras=0). Expected [140217996694528, 140212647194112, 140212294385664], got [140212647194112, 140212294385664].

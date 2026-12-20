@@ -2,7 +2,7 @@
 
   python gpu_reference.py torch   # PyTorch eager and torch.compile (static cache), plus parity logits
   python gpu_reference.py vllm    # vLLM (install vllm==0.33.0 first; run in its own process)
-Model from CH11_MODEL (default google/gemma-2b-it), tag from CH11_TAG. Uses the same 32 RAG prompts and the
+Model from CH11_MODEL (default google/gemma-2b-it), tag from CH11_TAG. Uses the same 22 RAG prompts and the
 same FP32 CPU reference (ref/) as the TPU rows. Writes case_study_gpu_<gpu>_<tag>.json and out/<gpu>_<tag>_<mode>.npy.
 """
 import json, os, subprocess, sys, time

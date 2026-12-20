@@ -13,7 +13,7 @@ from peft import LoraConfig
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from trl import SFTConfig, SFTTrainer
 
-from common import DATA, MODELS, PRICE, RUNS, Timer, save_json, NO_SYSTEM_ROLE, for_model
+from common import DATA, MODELS, RUNS, Timer, save_json, NO_SYSTEM_ROLE, for_model
 
 
 def main():
@@ -33,6 +33,9 @@ def main():
     ap.add_argument("--run", default=None)
     ap.add_argument("--max-examples", type=int, default=0, help="use only the first N training examples (0 = all)")
     ap.add_argument("--max-steps", type=int, default=-1, help="stop after N optimizer steps (-1 = full epochs)")
+    ap.add_argument("--answer-only-loss", action="store_true",
+                    help="loss on the answer tokens only (prompt/completion rows, completion_only_loss=True); "
+                         "default: loss on the whole sequence (system text, passages, question and answer)")
     a = ap.parse_args()
 
     run = a.run or f"{a.model}-{a.method}-r{a.rank}{'-rs' if a.rslora else ''}-s{a.seed}-{a.gpu}"
@@ -61,20 +64,28 @@ def main():
     ds = load_dataset("json", data_files=a.train_file, split="train")
     if a.max_examples:
         ds = ds.select(range(min(a.max_examples, len(ds))))
-    if "answer" in ds.column_names:   # train/eval rows store the target separately: append it as the assistant turn
+    if a.answer_only_loss:            # prompt = system + passages + question, completion = the answer turn
+        if a.mix_general > 0 or "answer" not in ds.column_names:
+            raise SystemExit("--answer-only-loss needs rows with an 'answer' field and no --mix-general")
+        ds = ds.map(lambda e: {"prompt": for_model(a.model, e["messages"]),
+                               "completion": [{"role": "assistant", "content": e["answer"]}]})
+        ds = ds.select_columns(["prompt", "completion"])
+    elif "answer" in ds.column_names:  # train/eval rows store the target separately: append it as the assistant turn
         ds = ds.map(lambda e: {"messages": e["messages"] + [{"role": "assistant", "content": e["answer"]}]})
-    if a.mix_general > 0:
+    if a.answer_only_loss:
+        pass
+    elif a.mix_general > 0:
         gen = load_dataset("HuggingFaceH4/ultrachat_200k", split="train_sft").shuffle(seed=a.seed)
         gen = gen.select(range(int(len(ds) * a.mix_general))).map(lambda e: {"messages": e["messages"]})
         from datasets import concatenate_datasets
         ds = concatenate_datasets([ds.select_columns(["messages"]), gen.select_columns(["messages"])]).shuffle(a.seed)
     else:
         ds = ds.select_columns(["messages"])
-    if a.model in NO_SYSTEM_ROLE:
+    if a.model in NO_SYSTEM_ROLE and not a.answer_only_loss:
         ds = ds.map(lambda e: {"messages": for_model(a.model, e["messages"])})
 
-    print("first training example:", json.dumps(tok.apply_chat_template(ds[0]["messages"], tokenize=False)[-400:]),
-          flush=True)
+    first = ds[0]["prompt"] + ds[0]["completion"] if a.answer_only_loss else ds[0]["messages"]
+    print("first training example:", json.dumps(tok.apply_chat_template(first, tokenize=False)[-400:]), flush=True)
     peft_cfg = None
     if a.method != "full":
         peft_cfg = LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.0, target_modules=(r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
@@ -85,7 +96,8 @@ def main():
     cfg = SFTConfig(output_dir=out, num_train_epochs=a.epochs, learning_rate=lr, lr_scheduler_type="cosine",
                     warmup_steps=0.03, per_device_train_batch_size=8 // a.n_gpus if a.n_gpus > 1 else 8,
                     gradient_accumulation_steps=2, gradient_checkpointing=True, bf16=bf16, fp16=not bf16,
-                    max_length=a.max_len, packing=True, assistant_only_loss=False, completion_only_loss=None,
+                    max_length=a.max_len, packing=True, assistant_only_loss=False,
+                    completion_only_loss=True if a.answer_only_loss else None,
                     logging_steps=10, save_strategy="no", report_to=[], seed=a.seed, max_steps=a.max_steps,
                     optim=("paged_adamw_8bit" if a.method == "qlora" else "adamw_torch_fused"))
     trainer = SFTTrainer(model=model, args=cfg, train_dataset=ds, processing_class=tok, peft_config=peft_cfg)
@@ -99,6 +111,17 @@ def main():
         trainer.model.peft_config["default"].init_lora_weights = True
         trainer.model.save_pretrained(f"{out}-pissa-init")
         trainer.model.peft_config["default"].init_lora_weights = "pissa_niter_16"
+    loss_share = None                 # share of training tokens that carry loss (TRL folds the masks into "labels")
+    cols = trainer.train_dataset.column_names
+    if "labels" in cols:
+        lab = trainer.train_dataset["labels"]
+        loss_share = sum(sum(1 for t in l if t != -100) for l in lab) / max(1, sum(len(l) for l in lab))
+    elif "completion_mask" in cols:
+        cm = trainer.train_dataset["completion_mask"]
+        loss_share = sum(sum(m) for m in cm) / max(1, sum(len(m) for m in cm))
+    elif not a.answer_only_loss:
+        loss_share = 1.0              # no mask column: every token is a label
+    print("tokens with loss:", loss_share, "columns:", cols, flush=True)
     torch.cuda.reset_peak_memory_stats()
     with Timer() as t:
         res = trainer.train()
@@ -115,9 +138,10 @@ def main():
     gpu_hours = t.s / 3600 * a.n_gpus
     m = {"run": run, "model": a.model, "method": a.method, "rank": a.rank, "rslora": a.rslora, "gpu": a.gpu,
          "n_gpus": a.n_gpus, "seed": a.seed, "lr": lr, "max_examples": a.max_examples, "max_steps": a.max_steps,
+         "loss_tokens": "answer only" if a.answer_only_loss else "whole sequence", "share_of_tokens_with_loss": loss_share,
          "steps": res.global_step, "peak_mem_gb": peak, "train_seconds": t.s,
          "tokens": tokens, "tokens_per_s": tokens / t.s, "gpu_hours": gpu_hours,
-         "cost_usd": gpu_hours * PRICE.get(a.gpu, float("nan")), "final_loss": res.training_loss,
+         "final_loss": res.training_loss,
          "trainable_params": sum(p.numel() for p in trainer.model.parameters() if p.requires_grad)}
     save_json(m, f"{out}/train_metrics.json")
     print(json.dumps(m, indent=1))

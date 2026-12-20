@@ -31,6 +31,12 @@ E6: {mode: agent, model: Qwen/Qwen3-VL-8B-Instruct-FP8, revision: 9cdc6310a8cb77
 E7: {mode: agent, model: Qwen/Qwen3-VL-8B-Instruct-FP8, revision: 9cdc6310a8cb770ce18efaf4e9935334512aee45, agent: {image_max_pixels: 1310720, parallel_tools: true},
      extra_vllm_args: ['--mm-processor-kwargs={"max_pixels":1310720}', --kv-cache-dtype=fp8, --gpu-memory-utilization=0.80],
      retriever: {page_model: TomoroAI/tomoro-ai-colqwen3-embed-4b-awq, page_dtype: awq, colocate: true, compile: true}}
+# E0s (review follow-up, 2026-11-28): single-pass RAG with the final configuration's serving changes: E3's image budget,
+# E5's FP8 model and revision with FP8 KV cache, and E7's memory setting and colocated, compiled AWQ retriever.
+E0s: {mode: single_pass, model: Qwen/Qwen3-VL-8B-Instruct-FP8, revision: 9cdc6310a8cb770ce18efaf4e9935334512aee45,
+      agent: {stable_prompt: true, image_max_pixels: 1310720},
+      extra_vllm_args: ['--mm-processor-kwargs={"max_pixels":1310720}', --kv-cache-dtype=fp8, --gpu-memory-utilization=0.80],
+      retriever: {page_model: TomoroAI/tomoro-ai-colqwen3-embed-4b-awq, page_dtype: awq, colocate: true, compile: true}}
 E8: {base: E7, replicas: [2, 4], policies: [round_robin, affinity, prefix]}
 E9: {base: E7, gpus: [L40S, A100-80GB, H100]}
 R1: {base: E7, compare_vllm: ["0.32.0", "0.33.0"]}
@@ -43,4 +49,4 @@ load:
   repeats: 3
   seed: 1234
 objectives: {ttft_p99_s: 0.5, tpot_p99_s: 0.05, task_p95_single_s: 20, task_p95_multihop_s: 45}
-prices_usd_per_h: {T4: 0.59, L40S: 1.95, A100-80GB: 2.50, H100: 3.95, H200: 4.54}   # Modal list, Nov 2026
+# No prices are stored: cost per task = GPU-seconds per task x your price per GPU-hour / 3,600 (cost.py).

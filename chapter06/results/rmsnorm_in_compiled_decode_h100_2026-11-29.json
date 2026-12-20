@@ -1,0 +1,1646 @@
+{
+ "date": "2026-11-29",
+ "item": "Chapter 6: the Triton RMSNorm inside eager and compiled Gemma-2B decode",
+ "platform": "GPU cluster, 1 x NVIDIA H100 80GB HBM3 (SXM, 700 W); two jobs, each one container (venv) and one GPU",
+ "env": {
+  "gpu_name": "NVIDIA H100 80GB HBM3",
+  "gpu_memory": "81559 MiB",
+  "driver": "590.48.01",
+  "gpu_power_max_limit": "700.00 W",
+  "compute_capability": "9.0",
+  "driver_cuda_version": "13.1",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "triton": "3.8.0",
+  "python": "3.12.16",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "transformers": "5.20.2",
+  "accelerate": "1.16.0",
+  "numpy": "2.5.5",
+  "pip_freeze": "rmsnorm_in_compiled_decode_h100_2026-11-29_pip_freeze.txt",
+  "model": "google/gemma-2b-it @ 96988410cbdaeb8d5093d1ebdc5a8fb563e02bad"
+ },
+ "workload": {
+  "model": "google/gemma-2b-it",
+  "dtype": "float16",
+  "attention": "sdpa",
+  "prompt_tokens": 512,
+  "prompt": "case_study/experiments.py _prompt() (fixed prompt ending with 'Question: ... Answer:')",
+  "new_tokens": 20,
+  "decode_ms_per_token": "(t(20 new tokens) - t(1 new token)) / 19, each t the median of 10 generate() calls after 2 warm-up calls",
+  "rmsnorm_modules": 37
+ },
+ "variants": {
+  "eager": "unpatched model, dynamic KV cache",
+  "eager_triton": "37 GemmaRMSNorm modules patched with the notebook's rmsnorm_fwd_kernel called through torch.library.triton_op + wrap_triton (Code 6.8 registration)",
+  "eager_triton_nb": "the same kernel through the notebook's plain launcher rmsnorm(), as the 2026-11-24 run (follow-up job)",
+  "compile": "model.forward = torch.compile(model.forward, mode='default'), static KV cache, transformers' automatic compilation off (Chapter 4's compiled decode without CUDA graphs)",
+  "compile_triton": "the compiled decode with the 37 modules patched through the registered operator (the plain launcher cannot be traced without registration)"
+ },
+ "method": "one process per measurement; job 1: 5 rounds x 4 variants (eager, eager_triton, compile, compile_triton), order rotated each round; job 2: 5 rounds x 3 eager variants, rotated; graph breaks from torch._dynamo counters, TORCH_LOGS=graph_breaks in the logs (none logged)",
+ "results_job1": {
+  "summary": {
+   "eager": {
+    "decode_ms_per_token": {
+     "median": 8.992,
+     "min": 8.972,
+     "max": 9.451,
+     "n": 5,
+     "values": [
+      8.992,
+      8.972,
+      9.451,
+      8.989,
+      9.04
+     ]
+    },
+    "first_call_s": {
+     "median": 1.23,
+     "values": [
+      2.28,
+      1.18,
+      1.23,
+      1.2,
+      1.26
+     ]
+    },
+    "graph_breaks": [
+     0
+    ],
+    "rmsnorm_modules_patched": 0
+   },
+   "eager_triton": {
+    "decode_ms_per_token": {
+     "median": 8.702,
+     "min": 8.693,
+     "max": 8.849,
+     "n": 5,
+     "values": [
+      8.693,
+      8.849,
+      8.818,
+      8.698,
+      8.702
+     ]
+    },
+    "first_call_s": {
+     "median": 1.07,
+     "values": [
+      1.15,
+      1.07,
+      1.07,
+      1.16,
+      1.07
+     ]
+    },
+    "graph_breaks": [
+     0
+    ],
+    "rmsnorm_modules_patched": 37
+   },
+   "compile": {
+    "decode_ms_per_token": {
+     "median": 3.881,
+     "min": 3.837,
+     "max": 3.891,
+     "n": 5,
+     "values": [
+      3.881,
+      3.891,
+      3.837,
+      3.888,
+      3.846
+     ]
+    },
+    "first_call_s": {
+     "median": 6.33,
+     "values": [
+      25.25,
+      6.39,
+      6.3,
+      6.33,
+      6.33
+     ]
+    },
+    "graph_breaks": [
+     0
+    ],
+    "rmsnorm_modules_patched": 0
+   },
+   "compile_triton": {
+    "decode_ms_per_token": {
+     "median": 4.169,
+     "min": 4.073,
+     "max": 4.191,
+     "n": 5,
+     "values": [
+      4.114,
+      4.169,
+      4.073,
+      4.177,
+      4.191
+     ]
+    },
+    "first_call_s": {
+     "median": 5.72,
+     "values": [
+      23.39,
+      5.71,
+      5.64,
+      5.84,
+      5.72
+     ]
+    },
+    "graph_breaks": [
+     0
+    ],
+    "rmsnorm_modules_patched": 37
+   }
+  },
+  "triton_rmsnorm_effect": {
+   "eager": {
+    "ms_saved_per_token": 0.29,
+    "triton_over_base_median": 0.9677,
+    "triton_over_base_per_round": {
+     "median": 0.9667,
+     "min": 0.933,
+     "max": 0.9863,
+     "n": 5,
+     "values": [
+      0.9667,
+      0.9863,
+      0.933,
+      0.9676,
+      0.9626
+     ]
+    }
+   },
+   "compile": {
+    "ms_saved_per_token": -0.288,
+    "triton_over_base_median": 1.0743,
+    "triton_over_base_per_round": {
+     "median": 1.0714,
+     "min": 1.0602,
+     "max": 1.0897,
+     "n": 5,
+     "values": [
+      1.0602,
+      1.0714,
+      1.0615,
+      1.0742,
+      1.0897
+     ]
+    }
+   }
+  },
+  "same_greedy_tokens_as_eager": {
+   "eager": true,
+   "eager_triton": true,
+   "compile": true,
+   "compile_triton": true
+  },
+  "runs": [
+   {
+    "round": 1,
+    "variant": "eager",
+    "decode_ms_per_token": 8.992,
+    "gpu_before": {
+     "utc": "2026-11-29T12:22:46+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.45 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:22:58+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "189.95 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 1,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.693,
+    "gpu_before": {
+     "utc": "2026-11-29T12:23:02+00:00",
+     "clocks.sm": "360 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.72 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:23:12+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "200.37 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 1,
+    "variant": "compile",
+    "decode_ms_per_token": 3.881,
+    "gpu_before": {
+     "utc": "2026-11-29T12:23:16+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.80 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:23:48+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "293.15 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 1,
+    "variant": "compile_triton",
+    "decode_ms_per_token": 4.114,
+    "gpu_before": {
+     "utc": "2026-11-29T12:23:53+00:00",
+     "clocks.sm": "360 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "80.39 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:24:24+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "285.66 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 2,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.849,
+    "gpu_before": {
+     "utc": "2026-11-29T12:24:29+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.31 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:24:38+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "203.04 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 2,
+    "variant": "compile",
+    "decode_ms_per_token": 3.891,
+    "gpu_before": {
+     "utc": "2026-11-29T12:24:42+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.03 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:24:55+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "288.59 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 2,
+    "variant": "compile_triton",
+    "decode_ms_per_token": 4.169,
+    "gpu_before": {
+     "utc": "2026-11-29T12:25:00+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.99 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:25:13+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "277.14 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 2,
+    "variant": "eager",
+    "decode_ms_per_token": 8.972,
+    "gpu_before": {
+     "utc": "2026-11-29T12:25:17+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.24 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:25:26+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "198.33 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 3,
+    "variant": "compile",
+    "decode_ms_per_token": 3.837,
+    "gpu_before": {
+     "utc": "2026-11-29T12:25:30+00:00",
+     "clocks.sm": "375 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.65 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:25:43+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "292.51 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 3,
+    "variant": "compile_triton",
+    "decode_ms_per_token": 4.073,
+    "gpu_before": {
+     "utc": "2026-11-29T12:25:48+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.27 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:26:01+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "287.54 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 3,
+    "variant": "eager",
+    "decode_ms_per_token": 9.451,
+    "gpu_before": {
+     "utc": "2026-11-29T12:26:05+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "75.14 W",
+     "temperature.gpu": "42",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:26:14+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "200.41 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 3,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.818,
+    "gpu_before": {
+     "utc": "2026-11-29T12:26:18+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "75.16 W",
+     "temperature.gpu": "42",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:26:27+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "202.60 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 4,
+    "variant": "compile_triton",
+    "decode_ms_per_token": 4.177,
+    "gpu_before": {
+     "utc": "2026-11-29T12:26:31+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.93 W",
+     "temperature.gpu": "42",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:26:45+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "277.48 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 4,
+    "variant": "eager",
+    "decode_ms_per_token": 8.989,
+    "gpu_before": {
+     "utc": "2026-11-29T12:26:49+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "75.15 W",
+     "temperature.gpu": "42",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:26:58+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "193.80 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 4,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.698,
+    "gpu_before": {
+     "utc": "2026-11-29T12:27:02+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "82.39 W",
+     "temperature.gpu": "42",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:27:11+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "202.36 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 4,
+    "variant": "compile",
+    "decode_ms_per_token": 3.888,
+    "gpu_before": {
+     "utc": "2026-11-29T12:27:15+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "76.18 W",
+     "temperature.gpu": "42",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:27:28+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "269.71 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 5,
+    "variant": "eager",
+    "decode_ms_per_token": 9.04,
+    "gpu_before": {
+     "utc": "2026-11-29T12:27:33+00:00",
+     "clocks.sm": "360 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "75.44 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:27:42+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "201.61 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 5,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.702,
+    "gpu_before": {
+     "utc": "2026-11-29T12:27:46+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.62 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:27:55+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "203.30 W",
+     "temperature.gpu": "43",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 5,
+    "variant": "compile",
+    "decode_ms_per_token": 3.846,
+    "gpu_before": {
+     "utc": "2026-11-29T12:27:59+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "74.30 W",
+     "temperature.gpu": "41",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:28:12+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "272.53 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 5,
+    "variant": "compile_triton",
+    "decode_ms_per_token": 4.191,
+    "gpu_before": {
+     "utc": "2026-11-29T12:28:17+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "75.16 W",
+     "temperature.gpu": "42",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:28:30+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "256.47 W",
+     "temperature.gpu": "44",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   }
+  ]
+ },
+ "results_job2_eager_launchers": {
+  "summary": {
+   "eager": {
+    "decode_ms_per_token": {
+     "median": 9.211,
+     "min": 9.031,
+     "max": 9.359,
+     "n": 5,
+     "values": [
+      9.031,
+      9.211,
+      9.244,
+      9.193,
+      9.359
+     ]
+    },
+    "first_call_s": {
+     "median": 1.23,
+     "values": [
+      2.29,
+      1.23,
+      1.23,
+      1.22,
+      1.23
+     ]
+    },
+    "graph_breaks": [
+     0
+    ],
+    "rmsnorm_modules_patched": 0
+   },
+   "eager_triton": {
+    "decode_ms_per_token": {
+     "median": 8.911,
+     "min": 8.878,
+     "max": 9.215,
+     "n": 5,
+     "values": [
+      8.911,
+      8.895,
+      8.878,
+      9.215,
+      9.094
+     ]
+    },
+    "first_call_s": {
+     "median": 1.1,
+     "values": [
+      1.08,
+      1.18,
+      1.11,
+      1.09,
+      1.1
+     ]
+    },
+    "graph_breaks": [
+     0
+    ],
+    "rmsnorm_modules_patched": 37
+   },
+   "eager_triton_nb": {
+    "decode_ms_per_token": {
+     "median": 7.899,
+     "min": 7.88,
+     "max": 8.217,
+     "n": 5,
+     "values": [
+      8.217,
+      7.88,
+      7.899,
+      7.882,
+      8.034
+     ]
+    },
+    "first_call_s": {
+     "median": 1.07,
+     "values": [
+      1.07,
+      1.09,
+      1.07,
+      1.08,
+      1.07
+     ]
+    },
+    "graph_breaks": [
+     0
+    ],
+    "rmsnorm_modules_patched": 37
+   }
+  },
+  "triton_rmsnorm_effect": {
+   "eager:eager_triton": {
+    "ms_saved_per_token": 0.299,
+    "triton_over_base_median": 0.9675,
+    "triton_over_base_per_round": {
+     "median": 0.9717,
+     "min": 0.9605,
+     "max": 1.0024,
+     "n": 5,
+     "values": [
+      0.9868,
+      0.9657,
+      0.9605,
+      1.0024,
+      0.9717
+     ]
+    }
+   },
+   "eager:eager_triton_nb": {
+    "ms_saved_per_token": 1.312,
+    "triton_over_base_median": 0.8576,
+    "triton_over_base_per_round": {
+     "median": 0.8574,
+     "min": 0.8545,
+     "max": 0.9099,
+     "n": 5,
+     "values": [
+      0.9099,
+      0.8555,
+      0.8545,
+      0.8574,
+      0.8584
+     ]
+    }
+   }
+  },
+  "same_greedy_tokens_as_eager": {
+   "eager": true,
+   "eager_triton": true,
+   "eager_triton_nb": true
+  },
+  "runs": [
+   {
+    "round": 1,
+    "variant": "eager",
+    "decode_ms_per_token": 9.031,
+    "gpu_before": {
+     "utc": "2026-11-29T12:29:45+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "72.95 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:30:06+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "176.59 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 1,
+    "variant": "eager_triton_nb",
+    "decode_ms_per_token": 8.217,
+    "gpu_before": {
+     "utc": "2026-11-29T12:30:10+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.29 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:30:20+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "186.14 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 1,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.911,
+    "gpu_before": {
+     "utc": "2026-11-29T12:30:24+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.48 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:30:34+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "184.35 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 2,
+    "variant": "eager_triton_nb",
+    "decode_ms_per_token": 7.88,
+    "gpu_before": {
+     "utc": "2026-11-29T12:30:38+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.57 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:30:47+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "187.07 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 2,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.895,
+    "gpu_before": {
+     "utc": "2026-11-29T12:30:51+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.59 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:31:01+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "179.71 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 2,
+    "variant": "eager",
+    "decode_ms_per_token": 9.211,
+    "gpu_before": {
+     "utc": "2026-11-29T12:31:05+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.51 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:31:14+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "178.90 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 3,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 8.878,
+    "gpu_before": {
+     "utc": "2026-11-29T12:31:18+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.40 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:31:28+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "178.14 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 3,
+    "variant": "eager",
+    "decode_ms_per_token": 9.244,
+    "gpu_before": {
+     "utc": "2026-11-29T12:31:32+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.71 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:31:41+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "178.20 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 3,
+    "variant": "eager_triton_nb",
+    "decode_ms_per_token": 7.899,
+    "gpu_before": {
+     "utc": "2026-11-29T12:31:45+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.70 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:31:55+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "186.30 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 4,
+    "variant": "eager",
+    "decode_ms_per_token": 9.193,
+    "gpu_before": {
+     "utc": "2026-11-29T12:31:59+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.72 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:32:08+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "176.50 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 4,
+    "variant": "eager_triton_nb",
+    "decode_ms_per_token": 7.882,
+    "gpu_before": {
+     "utc": "2026-11-29T12:32:12+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.65 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:32:21+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "192.38 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 4,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 9.215,
+    "gpu_before": {
+     "utc": "2026-11-29T12:32:25+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.47 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:32:35+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "174.08 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 5,
+    "variant": "eager_triton_nb",
+    "decode_ms_per_token": 8.034,
+    "gpu_before": {
+     "utc": "2026-11-29T12:32:39+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.58 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:32:48+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "193.91 W",
+     "temperature.gpu": "34",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 5,
+    "variant": "eager_triton",
+    "decode_ms_per_token": 9.094,
+    "gpu_before": {
+     "utc": "2026-11-29T12:32:52+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.42 W",
+     "temperature.gpu": "32",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:33:02+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "185.86 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   },
+   {
+    "round": 5,
+    "variant": "eager",
+    "decode_ms_per_token": 9.359,
+    "gpu_before": {
+     "utc": "2026-11-29T12:33:06+00:00",
+     "clocks.sm": "345 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "73.47 W",
+     "temperature.gpu": "31",
+     "clocks_event_reasons.active": "0x0000000000000001",
+     "clocks_throttle_reasons.active": "0x0000000000000001",
+     "persistence_mode": "Enabled"
+    },
+    "gpu_after": {
+     "utc": "2026-11-29T12:33:15+00:00",
+     "clocks.sm": "1980 MHz",
+     "clocks.mem": "2619 MHz",
+     "clocks.max.sm": "1980 MHz",
+     "clocks.max.mem": "2619 MHz",
+     "clocks.applications.graphics": "[Requested functionality has been deprecated]",
+     "power.limit": "700.00 W",
+     "power.default_limit": "700.00 W",
+     "enforced.power.limit": "700.00 W",
+     "power.draw": "175.93 W",
+     "temperature.gpu": "33",
+     "clocks_event_reasons.active": "0x0000000000000000",
+     "clocks_throttle_reasons.active": "0x0000000000000000",
+     "persistence_mode": "Enabled"
+    }
+   }
+  ]
+ },
+ "findings": [
+  "Compiled decode: 3.88 ms per token (median of 5, range 3.84-3.89); with the Triton RMSNorm 4.17 ms (4.07-4.19), 7.4% slower, slower in all 5 rounds (6.0-9.0%), 0 graph breaks, same 20 greedy tokens.",
+  "Eager decode through the registered operator: 8.99 -> 8.70 ms (-3.2%, job 1) and 9.21 -> 8.91 ms (-3.3%, job 2).",
+  "Eager decode through the notebook's plain launcher: 9.21 -> 7.90 ms (-14.2%, per-round ratio 0.855-0.910, median 0.857), the 2026-11-24 result (0.858) reproduced.",
+  "The operator registration costs about 1.0 ms per token in eager decode (8.91 against 7.90 ms), about 27 us per call over 37 calls per token."
+ ],
+ "not_measured": "the kernel count per compiled decode step with and without the custom operator (the likely cause of the compiled slowdown is that Inductor fuses GemmaRMSNorm with the neighbouring casts and residual adds, which a user-written Triton kernel prevents: Inductor traces it but does not fuse other operations into it; not verified in this run)",
+ "gpu_hours": {
+  "job1_items_1_and_2": 0.19,
+  "job2": 0.08
+ },
+ "raw_files": "per-process JSON and logs kept with the book sources (not in this repository)"
+}

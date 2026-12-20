@@ -1,0 +1,130 @@
+INFO 11-29 19:17:51 [config/cache.py:361] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.0.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.0.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.0.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.0.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.1.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.1.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.1.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.1.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.10.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.10.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.10.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.10.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.11.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.11.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.11.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.11.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.12.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.12.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.12.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.12.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.13.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.13.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.13.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.13.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.14.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.14.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.14.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.14.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.15.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.15.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.15.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.15.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.16.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.16.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:333] Attempted to load weight layers.16.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:57 [model_executor/models/utils.py:343] Loaded weight layers.16.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.17.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.17.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.17.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.17.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.18.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.18.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.18.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.18.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.19.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.19.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.19.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.19.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.2.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.2.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.2.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.2.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.20.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.20.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.20.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.20.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.21.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.21.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.21.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.21.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.22.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.22.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.22.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.22.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.23.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.23.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.23.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.23.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.24.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.24.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.24.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.24.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.25.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.25.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.25.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.25.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.26.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.26.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.26.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.26.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.27.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.27.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.27.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.27.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.28.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.28.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.28.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.28.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.29.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.29.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.29.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.29.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.3.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.3.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.3.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.3.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.30.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.30.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.30.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.30.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.31.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.31.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.31.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.31.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.4.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.4.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.4.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.4.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.5.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.5.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.5.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.5.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.6.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.6.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.6.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.6.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.7.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.7.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.7.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.7.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.8.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.8.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.8.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.8.self_attn.attn.v_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.9.self_attn.attn.k_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.9.self_attn.attn.k_scale with shape torch.Size([1])
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:333] Attempted to load weight layers.9.self_attn.attn.v_scale with dtype torch.bfloat16 into parameter with dtype torch.float32
+DEBUG 11-29 19:17:58 [model_executor/models/utils.py:343] Loaded weight layers.9.self_attn.attn.v_scale with shape torch.Size([1])
+INFO 11-29 19:18:02 [config/cache.py:361] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor

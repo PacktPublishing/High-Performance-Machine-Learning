@@ -1,0 +1,139 @@
+{
+ "date": "2026-11-29",
+ "item": "Table 8.6: Llama-3.1-8B-Instruct BF16 eager and compiled single-request decode in Hugging Face transformers (512-token prompt, 128 output tokens), five runs each in one job",
+ "platform": "GPU cluster, 1 x H100 80GB HBM3",
+ "env": {
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "driver_cuda": "13.1",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "serving": {
+   "vllm": "0.32.0",
+   "torch": "2.13.0+cu130",
+   "python": "3.11.18",
+   "note": "vLLM version of the chapter; per-job venv"
+  },
+  "decode": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.20.2",
+   "python": "3.11.18"
+  },
+  "models": {
+   "google/gemma-2b-it": "96988410cbdaeb8d5093d1ebdc5a8fb563e02bad (FP16)",
+   "meta-llama/Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659 (BF16)"
+  },
+  "prompts": "chapter08 prompts_single/followup/long (Modal volume copies; prompts_single sha256 095ee51ccf1e)"
+ },
+ "script": "chapter08/decode_eager_compiled.py, one process per run, variants rotated",
+ "results": {
+  "compile_default": {
+   "ms_per_token_median": 8.85,
+   "range": [
+    8.75,
+    8.97
+   ],
+   "runs": [
+    {
+     "ms_per_token": 8.803657663062097,
+     "first_call_s": 49.279273287858814,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.322691072,
+     "gpu_start": "405 MHz, 77.50 W, 32",
+     "gpu_end": "1980 MHz, 372.34 W, 38"
+    },
+    {
+     "ms_per_token": 8.84831053072836,
+     "first_call_s": 11.13444121228531,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.325523456,
+     "gpu_start": "345 MHz, 75.97 W, 30",
+     "gpu_end": "1980 MHz, 371.14 W, 37"
+    },
+    {
+     "ms_per_token": 8.974990035649242,
+     "first_call_s": 10.89532480807975,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.325523456,
+     "gpu_start": "375 MHz, 76.73 W, 31",
+     "gpu_end": "1980 MHz, 362.42 W, 37"
+    },
+    {
+     "ms_per_token": 8.872719006759562,
+     "first_call_s": 11.025613761972636,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.325523456,
+     "gpu_start": "480 MHz, 84.56 W, 32",
+     "gpu_end": "1980 MHz, 373.35 W, 39"
+    },
+    {
+     "ms_per_token": 8.751077042144583,
+     "first_call_s": 10.846530667040497,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.325523456,
+     "gpu_start": "420 MHz, 77.55 W, 32",
+     "gpu_end": "1980 MHz, 375.72 W, 39"
+    }
+   ]
+  },
+  "eager": {
+   "ms_per_token_median": 15.8,
+   "range": [
+    15.61,
+    16.29
+   ],
+   "runs": [
+    {
+     "ms_per_token": 15.641068392543225,
+     "first_call_s": 8.109724867157638,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.22035456,
+     "gpu_start": "345 MHz, 75.34 W, 30",
+     "gpu_end": "1980 MHz, 250.49 W, 35"
+    },
+    {
+     "ms_per_token": 15.614370472626542,
+     "first_call_s": 6.557012208271772,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.22035456,
+     "gpu_start": "390 MHz, 76.37 W, 30",
+     "gpu_end": "1980 MHz, 251.06 W, 35"
+    },
+    {
+     "ms_per_token": 15.79678073474096,
+     "first_call_s": 6.582418710924685,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.22035456,
+     "gpu_start": "345 MHz, 74.99 W, 30",
+     "gpu_end": "1980 MHz, 246.15 W, 34"
+    },
+    {
+     "ms_per_token": 16.032740255583107,
+     "first_call_s": 6.9486753307282925,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.22035456,
+     "gpu_start": "345 MHz, 76.63 W, 32",
+     "gpu_end": "1980 MHz, 247.66 W, 35"
+    },
+    {
+     "ms_per_token": 16.285521788595933,
+     "first_call_s": 7.146418811287731,
+     "prompt_tokens": 502,
+     "new_tokens": 128,
+     "peak_mem_gb": 16.22035456,
+     "gpu_start": "450 MHz, 81.96 W, 32",
+     "gpu_end": "1980 MHz, 246.05 W, 36"
+    }
+   ]
+  }
+ },
+ "compile_graphs": "mode='reduce-overhead' + static cache: all 5 processes exited without a Python traceback after torch Inductor logged 'skipping cudagraphs due to mutated inputs' for the static cache update; not measured"
+}

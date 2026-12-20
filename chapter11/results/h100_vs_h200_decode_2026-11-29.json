@@ -1,0 +1,211 @@
+{
+ "item": "Batch-1 decode bandwidth, H100 against H200 (Group 4 item 2)",
+ "method": "chapter05/decode_batch_step.py --batch 1 --new 128 --iters 10: torch.compile(model.forward, mode='default') + static cache (Chapter 4's compiled decode), 512-token context, ms per token = (t(128) - t(1)) / 127, median of 10 generate() calls; 5 processes per model and GPU, model order alternated. Same pinned venv on both GPUs (pip freezes compared). Weight-read floor = weight bytes (input embedding excluded unless tied) / datasheet bandwidth; also against the measured copy bandwidth of the same GPU (empirical_roofline.py).",
+ "prediction": "if decode is bandwidth-bound, H100 / H200 time ratio = 4.8 / 3.35 = 1.43",
+ "gpus": {
+  "H100": {
+   "environment": {
+    "platform": "GPU cluster node (SXM, 700 W), one GPU per job",
+    "date": "2026-11-29",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "driver": "590.48.01",
+    "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+    "model_revisions": {
+     "meta-llama/Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659",
+     "google/gemma-2b-it": "96988410cbdaeb8d5093d1ebdc5a8fb563e02bad"
+    },
+    "gpu_state_start": {
+     "name": "NVIDIA H100 80GB HBM3",
+     "driver_version": "590.48.01",
+     "clocks.current.sm [MHz]": "345 MHz",
+     "clocks.max.sm [MHz]": "1980 MHz",
+     "clocks.current.memory [MHz]": "2619 MHz",
+     "power.draw [W]": "72.81 W",
+     "power.limit [W]": "700.00 W",
+     "temperature.gpu": "30",
+     "clocks_event_reasons.active": "0x0000000000000001"
+    },
+    "gpu_state_end": {
+     "name": "NVIDIA H100 80GB HBM3",
+     "driver_version": "590.48.01",
+     "clocks.current.sm [MHz]": "1980 MHz",
+     "clocks.max.sm [MHz]": "1980 MHz",
+     "clocks.current.memory [MHz]": "2619 MHz",
+     "power.draw [W]": "134.72 W",
+     "power.limit [W]": "700.00 W",
+     "temperature.gpu": "37",
+     "clocks_event_reasons.active": "0x0000000000000000"
+    },
+    "pip_freeze": "pip_freeze file next to this result",
+    "python": "3.12.16",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "triton": "3.8.0",
+    "transformers": "5.20.2"
+   },
+   "measured_copy_gbs": 3026.6,
+   "measured_bf16_gemm_tflops": 782.52,
+   "models": {
+    "meta-llama/Llama-3.1-8B-Instruct BF16": {
+     "runs_ms_per_token": [
+      8.7627,
+      8.7203,
+      8.8717,
+      8.7354,
+      8.8529
+     ],
+     "median_ms_per_token": 8.763,
+     "range": [
+      8.7203,
+      8.8717
+     ],
+     "weight_bytes": 15009849344,
+     "kv_bytes_per_token_at_mean_context": 75497472,
+     "floor_ms_datasheet": 4.5031,
+     "fraction_of_datasheet_floor": 0.514,
+     "floor_ms_measured_copy": 4.984,
+     "fraction_of_measured_copy_floor": 0.569,
+     "first_call_s": [
+      41.53,
+      10.32,
+      10.42,
+      10.7,
+      10.33
+     ]
+    },
+    "google/gemma-2b-it FP16": {
+     "runs_ms_per_token": [
+      3.911,
+      3.9013,
+      3.8468,
+      3.9358,
+      3.8864
+     ],
+     "median_ms_per_token": 3.901,
+     "range": [
+      3.8468,
+      3.9358
+     ],
+     "weight_bytes": 5012344832,
+     "kv_bytes_per_token_at_mean_context": 10616832,
+     "floor_ms_datasheet": 1.4994,
+     "fraction_of_datasheet_floor": 0.384,
+     "floor_ms_measured_copy": 1.66,
+     "fraction_of_measured_copy_floor": 0.425,
+     "first_call_s": [
+      24.5,
+      6.63,
+      6.64,
+      6.75,
+      6.74
+     ]
+    }
+   }
+  },
+  "H200": {
+   "environment": {
+    "platform": "GPU cluster node (SXM, 700 W), one GPU per job",
+    "date": "2026-11-29",
+    "gpu": "NVIDIA H200",
+    "driver": "590.48.01",
+    "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+    "model_revisions": {
+     "meta-llama/Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659",
+     "google/gemma-2b-it": "96988410cbdaeb8d5093d1ebdc5a8fb563e02bad"
+    },
+    "gpu_state_start": {
+     "name": "NVIDIA H200",
+     "driver_version": "590.48.01",
+     "clocks.current.sm [MHz]": "345 MHz",
+     "clocks.max.sm [MHz]": "1980 MHz",
+     "clocks.current.memory [MHz]": "3201 MHz",
+     "power.draw [W]": "78.01 W",
+     "power.limit [W]": "700.00 W",
+     "temperature.gpu": "31",
+     "clocks_event_reasons.active": "0x0000000000000001"
+    },
+    "gpu_state_end": {
+     "name": "NVIDIA H200",
+     "driver_version": "590.48.01",
+     "clocks.current.sm [MHz]": "1980 MHz",
+     "clocks.max.sm [MHz]": "1980 MHz",
+     "clocks.current.memory [MHz]": "3201 MHz",
+     "power.draw [W]": "124.05 W",
+     "power.limit [W]": "700.00 W",
+     "temperature.gpu": "36",
+     "clocks_event_reasons.active": "0x0000000000000000"
+    },
+    "pip_freeze": "pip_freeze file next to this result",
+    "python": "3.12.16",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "triton": "3.8.0",
+    "transformers": "5.20.2"
+   },
+   "measured_copy_gbs": 4290.4,
+   "measured_bf16_gemm_tflops": 776.31,
+   "models": {
+    "meta-llama/Llama-3.1-8B-Instruct BF16": {
+     "runs_ms_per_token": [
+      7.3051,
+      7.27,
+      7.2085,
+      7.2312,
+      7.2726
+     ],
+     "median_ms_per_token": 7.27,
+     "range": [
+      7.2085,
+      7.3051
+     ],
+     "weight_bytes": 15009849344,
+     "kv_bytes_per_token_at_mean_context": 75497472,
+     "floor_ms_datasheet": 3.1428,
+     "fraction_of_datasheet_floor": 0.432,
+     "floor_ms_measured_copy": 3.516,
+     "fraction_of_measured_copy_floor": 0.484,
+     "first_call_s": [
+      42.92,
+      10.13,
+      10.15,
+      10.16,
+      10.09
+     ]
+    },
+    "google/gemma-2b-it FP16": {
+     "runs_ms_per_token": [
+      3.895,
+      3.7905,
+      3.8741,
+      3.8308,
+      3.9068
+     ],
+     "median_ms_per_token": 3.874,
+     "range": [
+      3.7905,
+      3.9068
+     ],
+     "weight_bytes": 5012344832,
+     "kv_bytes_per_token_at_mean_context": 10616832,
+     "floor_ms_datasheet": 1.0465,
+     "fraction_of_datasheet_floor": 0.27,
+     "floor_ms_measured_copy": 1.171,
+     "fraction_of_measured_copy_floor": 0.302,
+     "first_call_s": [
+      25.68,
+      7.36,
+      6.62,
+      6.57,
+      6.63
+     ]
+    }
+   }
+  }
+ },
+ "ratio_h100_over_h200": {
+  "meta-llama/Llama-3.1-8B-Instruct BF16": 1.205,
+  "google/gemma-2b-it FP16": 1.007
+ },
+ "copy_bandwidth_ratio_h200_over_h100": 1.418,
+ "pip_freeze_identical": true
+}

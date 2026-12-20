@@ -1,0 +1,2708 @@
+{
+ "item": "Empirical roofline, one H100 (Group 4 item 7)",
+ "method": "chapter05/empirical_roofline.py: BF16 torch.matmul; skinny sweep N = K = 4,096, M = 1 to 8,192; square sweep 256 to 16,384; FP32 device-to-device copy 64 MiB to 4 GiB (bytes = read + write). Median of 20 CUDA-event timings after 5 warm-up calls; 5 repeats in one process; medians across repeats (ranges kept). AI = 2MKN / [2(MK + KN + MN)]. GEMM operands rotate through 256 MB of distinct buffers so they are read from HBM (H100 L2 = 50 MB; one 4,096 x 4,096 BF16 weight is 32 MiB). skinny_n_k_4096_warm_l2: the same sweep without rotation; for M <= 8 both use the same number of calls per timing and the difference is the L2 effect; for M >= 16 the warm sweep times one call per timing (launch gap included, see reps_per_timing), so its lower rate there is not an L2 effect.",
+ "first_run_without_rotation": {
+  "note": "first job: GEMMs without rotation (skinny M = 1 reached 3,389 GB/s, above the copy roof, from L2); copy unchanged",
+  "measured_memory_roof_gbs": 3026.6,
+  "measured_compute_roof_tflops": 782.52,
+  "measured_ridge_flop_per_byte": 258.5
+ },
+ "environment": {
+  "platform": "GPU cluster node (SXM, 700 W), one GPU per job",
+  "date": "2026-11-29",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "driver": "590.48.01",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "model_revisions": null,
+  "gpu_state_start": {
+   "name": "NVIDIA H100 80GB HBM3",
+   "driver_version": "590.48.01",
+   "clocks.current.sm [MHz]": "345 MHz",
+   "clocks.max.sm [MHz]": "1980 MHz",
+   "clocks.current.memory [MHz]": "2619 MHz",
+   "power.draw [W]": "75.42 W",
+   "power.limit [W]": "700.00 W",
+   "temperature.gpu": "35",
+   "clocks_event_reasons.active": "0x0000000000000001"
+  },
+  "gpu_state_end": {
+   "name": "NVIDIA H100 80GB HBM3",
+   "driver_version": "590.48.01",
+   "clocks.current.sm [MHz]": "1980 MHz",
+   "clocks.max.sm [MHz]": "1980 MHz",
+   "clocks.current.memory [MHz]": "2619 MHz",
+   "power.draw [W]": "396.75 W",
+   "power.limit [W]": "700.00 W",
+   "temperature.gpu": "37",
+   "clocks_event_reasons.active": "0x0000000000000000"
+  },
+  "pip_freeze": "pip_freeze file next to this result",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "triton": "3.8.0"
+ },
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "datasheet": {
+  "bf16_dense_tflops": 989.0,
+  "hbm_tbs": 3.35
+ },
+ "gpu_state_start": "345 MHz, 2619 MHz, 73.67 W, 31, 0x0000000000000001",
+ "gpu_state_end": "1950 MHz, 2619 MHz, 588.27 W, 44, 0x0000000000000004",
+ "summary": {
+  "skinny_n_k_4096": [
+   {
+    "M": 1,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1.0,
+    "tflops": 2.25,
+    "tflops_range": [
+     2.24,
+     2.25
+    ],
+    "time_us": 14.937,
+    "gbs_min_bytes": 2247.5
+   },
+   {
+    "M": 2,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 2.0,
+    "tflops": 4.5,
+    "tflops_range": [
+     4.47,
+     4.5
+    ],
+    "time_us": 14.924,
+    "gbs_min_bytes": 2250.6
+   },
+   {
+    "M": 4,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 3.99,
+    "tflops": 8.89,
+    "tflops_range": [
+     8.88,
+     8.92
+    ],
+    "time_us": 15.101,
+    "gbs_min_bytes": 2226.4
+   },
+   {
+    "M": 8,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 7.97,
+    "tflops": 17.27,
+    "tflops_range": [
+     17.13,
+     17.35
+    ],
+    "time_us": 15.542,
+    "gbs_min_bytes": 2167.4
+   },
+   {
+    "M": 16,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 15.88,
+    "tflops": 30.87,
+    "tflops_range": [
+     30.69,
+     31.01
+    ],
+    "time_us": 17.394,
+    "gbs_min_bytes": 1944.2
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 31.51,
+    "tflops": 66.59,
+    "tflops_range": [
+     65.96,
+     67.08
+    ],
+    "time_us": 16.124,
+    "gbs_min_bytes": 2113.5
+   },
+   {
+    "M": 64,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 62.06,
+    "tflops": 131.59,
+    "tflops_range": [
+     130.26,
+     131.86
+    ],
+    "time_us": 16.32,
+    "gbs_min_bytes": 2120.3
+   },
+   {
+    "M": 128,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 120.47,
+    "tflops": 252.53,
+    "tflops_range": [
+     251.17,
+     253.72
+    ],
+    "time_us": 17.008,
+    "gbs_min_bytes": 2096.2
+   },
+   {
+    "M": 256,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 227.56,
+    "tflops": 406.07,
+    "tflops_range": [
+     404.38,
+     409.9
+    ],
+    "time_us": 21.154,
+    "gbs_min_bytes": 1784.5
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 409.6,
+    "tflops": 665.03,
+    "tflops_range": [
+     656.32,
+     665.97
+    ],
+    "time_us": 25.833,
+    "gbs_min_bytes": 1623.6
+   },
+   {
+    "M": 1024,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 682.67,
+    "tflops": 737.29,
+    "tflops_range": [
+     730.23,
+     741.49
+    ],
+    "time_us": 46.603,
+    "gbs_min_bytes": 1080.0
+   },
+   {
+    "M": 2048,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1024.0,
+    "tflops": 774.85,
+    "tflops_range": [
+     767.3,
+     776.21
+    ],
+    "time_us": 88.688,
+    "gbs_min_bytes": 756.7
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1365.33,
+    "tflops": 790.68,
+    "tflops_range": [
+     785.11,
+     794.95
+    ],
+    "time_us": 173.824,
+    "gbs_min_bytes": 579.1
+   },
+   {
+    "M": 8192,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1638.4,
+    "tflops": 802.95,
+    "tflops_range": [
+     799.71,
+     808.05
+    ],
+    "time_us": 342.336,
+    "gbs_min_bytes": 490.1
+   }
+  ],
+  "square": [
+   {
+    "M": 256,
+    "N": 256,
+    "K": 256,
+    "ai_flop_per_byte": 85.33,
+    "tflops": 3.48,
+    "tflops_range": [
+     3.46,
+     3.52
+    ],
+    "time_us": 9.643,
+    "gbs_min_bytes": 40.8
+   },
+   {
+    "M": 512,
+    "N": 512,
+    "K": 512,
+    "ai_flop_per_byte": 170.67,
+    "tflops": 27.88,
+    "tflops_range": [
+     27.8,
+     28.11
+    ],
+    "time_us": 9.629,
+    "gbs_min_bytes": 163.3
+   },
+   {
+    "M": 1024,
+    "N": 1024,
+    "K": 1024,
+    "ai_flop_per_byte": 341.33,
+    "tflops": 216.33,
+    "tflops_range": [
+     214.06,
+     217.52
+    ],
+    "time_us": 9.927,
+    "gbs_min_bytes": 633.8
+   },
+   {
+    "M": 2048,
+    "N": 2048,
+    "K": 2048,
+    "ai_flop_per_byte": 682.67,
+    "tflops": 669.26,
+    "tflops_range": [
+     667.71,
+     670.56
+    ],
+    "time_us": 25.67,
+    "gbs_min_bytes": 980.4
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1365.33,
+    "tflops": 790.36,
+    "tflops_range": [
+     789.01,
+     795.88
+    ],
+    "time_us": 173.893,
+    "gbs_min_bytes": 578.9
+   },
+   {
+    "M": 8192,
+    "N": 8192,
+    "K": 8192,
+    "ai_flop_per_byte": 2730.67,
+    "tflops": 786.59,
+    "tflops_range": [
+     740.85,
+     801.26
+    ],
+    "time_us": 1397.824,
+    "gbs_min_bytes": 288.1
+   },
+   {
+    "M": 12288,
+    "N": 12288,
+    "K": 12288,
+    "ai_flop_per_byte": 4096.0,
+    "tflops": 686.84,
+    "tflops_range": [
+     686.51,
+     709.24
+    ],
+    "time_us": 5402.784,
+    "gbs_min_bytes": 167.7
+   },
+   {
+    "M": 16384,
+    "N": 16384,
+    "K": 16384,
+    "ai_flop_per_byte": 5461.33,
+    "tflops": 735.68,
+    "tflops_range": [
+     735.66,
+     743.42
+    ],
+    "time_us": 11956.4,
+    "gbs_min_bytes": 134.7
+   }
+  ],
+  "skinny_n_k_4096_warm_l2": [
+   {
+    "M": 1,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1.0,
+    "tflops": 3.01,
+    "tflops_range": [
+     2.97,
+     3.03
+    ],
+    "time_us": 11.154,
+    "gbs_min_bytes": 3009.8
+   },
+   {
+    "M": 2,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 2.0,
+    "tflops": 6.18,
+    "tflops_range": [
+     5.93,
+     6.48
+    ],
+    "time_us": 10.86,
+    "gbs_min_bytes": 3092.7
+   },
+   {
+    "M": 4,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 3.99,
+    "tflops": 12.48,
+    "tflops_range": [
+     11.99,
+     12.61
+    ],
+    "time_us": 10.752,
+    "gbs_min_bytes": 3126.9
+   },
+   {
+    "M": 8,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 7.97,
+    "tflops": 23.33,
+    "tflops_range": [
+     22.41,
+     23.65
+    ],
+    "time_us": 11.506,
+    "gbs_min_bytes": 2927.6
+   },
+   {
+    "M": 16,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 15.88,
+    "tflops": 35.37,
+    "tflops_range": [
+     35.31,
+     35.89
+    ],
+    "time_us": 15.179,
+    "gbs_min_bytes": 2227.9
+   },
+   {
+    "M": 32,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 31.51,
+    "tflops": 53.39,
+    "tflops_range": [
+     52.76,
+     53.64
+    ],
+    "time_us": 20.112,
+    "gbs_min_bytes": 1694.4
+   },
+   {
+    "M": 64,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 62.06,
+    "tflops": 103.64,
+    "tflops_range": [
+     103.32,
+     105.19
+    ],
+    "time_us": 20.72,
+    "gbs_min_bytes": 1670.0
+   },
+   {
+    "M": 128,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 120.47,
+    "tflops": 172.18,
+    "tflops_range": [
+     171.74,
+     172.52
+    ],
+    "time_us": 24.944,
+    "gbs_min_bytes": 1429.3
+   },
+   {
+    "M": 256,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 227.56,
+    "tflops": 286.03,
+    "tflops_range": [
+     285.87,
+     319.57
+    ],
+    "time_us": 30.032,
+    "gbs_min_bytes": 1257.0
+   },
+   {
+    "M": 512,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 409.6,
+    "tflops": 473.43,
+    "tflops_range": [
+     469.91,
+     489.18
+    ],
+    "time_us": 36.288,
+    "gbs_min_bytes": 1155.8
+   },
+   {
+    "M": 1024,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 682.67,
+    "tflops": 602.72,
+    "tflops_range": [
+     596.69,
+     617.27
+    ],
+    "time_us": 57.008,
+    "gbs_min_bytes": 882.9
+   },
+   {
+    "M": 2048,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1024.0,
+    "tflops": 675.2,
+    "tflops_range": [
+     665.47,
+     695.2
+    ],
+    "time_us": 101.776,
+    "gbs_min_bytes": 659.4
+   },
+   {
+    "M": 4096,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1365.33,
+    "tflops": 740.96,
+    "tflops_range": [
+     713.81,
+     744.3
+    ],
+    "time_us": 185.488,
+    "gbs_min_bytes": 542.7
+   },
+   {
+    "M": 8192,
+    "N": 4096,
+    "K": 4096,
+    "ai_flop_per_byte": 1638.4,
+    "tflops": 784.54,
+    "tflops_range": [
+     783.18,
+     785.98
+    ],
+    "time_us": 350.368,
+    "gbs_min_bytes": 478.8
+   }
+  ],
+  "copy": [
+   {
+    "bytes_per_buffer": 67108864,
+    "gbs": 2610.8,
+    "gbs_range": [
+     2597.9,
+     2614.1
+    ]
+   },
+   {
+    "bytes_per_buffer": 268435456,
+    "gbs": 2916.0,
+    "gbs_range": [
+     2913.0,
+     2921.8
+    ]
+   },
+   {
+    "bytes_per_buffer": 1073741824,
+    "gbs": 2994.5,
+    "gbs_range": [
+     2993.4,
+     2998.1
+    ]
+   },
+   {
+    "bytes_per_buffer": 4294967296,
+    "gbs": 3026.6,
+    "gbs_range": [
+     3025.2,
+     3027.3
+    ]
+   }
+  ],
+  "measured_memory_roof_gbs": 3026.6,
+  "measured_compute_roof_tflops": 802.95,
+  "measured_ridge_flop_per_byte": 265.3,
+  "memory_roof_pct_of_datasheet": 90.3,
+  "compute_roof_pct_of_datasheet": 81.2,
+  "datasheet_ridge_flop_per_byte": 295.2,
+  "skinny_first_m_at_90pct_of_compute_roof": 1024
+ },
+ "repeats_raw": [
+  {
+   "skinny_n_k_4096": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.987,
+     "tflops": 2.24,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 2240.0,
+     "reps_per_timing": 59,
+     "operand_sets": 8
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.01,
+     "tflops": 4.47,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 2237.6,
+     "reps_per_timing": 29,
+     "operand_sets": 8
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.107,
+     "tflops": 8.88,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 2225.4,
+     "reps_per_timing": 14,
+     "operand_sets": 8
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.542,
+     "tflops": 17.27,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2167.4,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.346,
+     "tflops": 30.95,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 1949.5,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.13,
+     "tflops": 66.57,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 2112.8,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.366,
+     "tflops": 131.22,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 2114.3,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.026,
+     "tflops": 252.26,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 2093.9,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 21.242,
+     "tflops": 404.38,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1777.1,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 25.797,
+     "tflops": 665.97,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1625.9,
+     "reps_per_timing": 7,
+     "operand_sets": 7
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 46.541,
+     "tflops": 738.26,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 1081.4,
+     "reps_per_timing": 6,
+     "operand_sets": 6
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 88.532,
+     "tflops": 776.21,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 758.0,
+     "reps_per_timing": 4,
+     "operand_sets": 4
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 172.891,
+     "tflops": 794.95,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 582.2,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 340.176,
+     "tflops": 808.05,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 493.2,
+     "reps_per_timing": 2,
+     "operand_sets": 2
+    }
+   ],
+   "square": [
+    {
+     "M": 256,
+     "N": 256,
+     "K": 256,
+     "time_us": 9.661,
+     "tflops": 3.47,
+     "ai_flop_per_byte": 85.33,
+     "gbs_min_bytes": 40.7,
+     "reps_per_timing": 200,
+     "operand_sets": 683
+    },
+    {
+     "M": 512,
+     "N": 512,
+     "K": 512,
+     "time_us": 9.629,
+     "tflops": 27.88,
+     "ai_flop_per_byte": 170.67,
+     "gbs_min_bytes": 163.3,
+     "reps_per_timing": 171,
+     "operand_sets": 171
+    },
+    {
+     "M": 1024,
+     "N": 1024,
+     "K": 1024,
+     "time_us": 9.953,
+     "tflops": 215.75,
+     "ai_flop_per_byte": 341.33,
+     "gbs_min_bytes": 632.1,
+     "reps_per_timing": 43,
+     "operand_sets": 43
+    },
+    {
+     "M": 2048,
+     "N": 2048,
+     "K": 2048,
+     "time_us": 25.663,
+     "tflops": 669.45,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 980.6,
+     "reps_per_timing": 11,
+     "operand_sets": 11
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 172.688,
+     "tflops": 795.88,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 582.9,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 8192,
+     "K": 8192,
+     "time_us": 1372.224,
+     "tflops": 801.26,
+     "ai_flop_per_byte": 2730.67,
+     "gbs_min_bytes": 293.4,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 12288,
+     "N": 12288,
+     "K": 12288,
+     "time_us": 5402.784,
+     "tflops": 686.84,
+     "ai_flop_per_byte": 4096.0,
+     "gbs_min_bytes": 167.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 16384,
+     "N": 16384,
+     "K": 16384,
+     "time_us": 11831.904,
+     "tflops": 743.42,
+     "ai_flop_per_byte": 5461.33,
+     "gbs_min_bytes": 136.1,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "skinny_n_k_4096_warm_l2": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.085,
+     "tflops": 3.03,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 3028.4,
+     "reps_per_timing": 59,
+     "operand_sets": 1
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 10.399,
+     "tflops": 6.45,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 3229.7,
+     "reps_per_timing": 29,
+     "operand_sets": 1
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 10.752,
+     "tflops": 12.48,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 3126.9,
+     "reps_per_timing": 14,
+     "operand_sets": 1
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.557,
+     "tflops": 23.23,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2914.8,
+     "reps_per_timing": 7,
+     "operand_sets": 1
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.189,
+     "tflops": 35.35,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 2226.3,
+     "reps_per_timing": 3,
+     "operand_sets": 1
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.352,
+     "tflops": 52.76,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 1674.5,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.784,
+     "tflops": 103.32,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 1664.9,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 24.912,
+     "tflops": 172.41,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 1431.1,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 30.032,
+     "tflops": 286.03,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1257.0,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 35.12,
+     "tflops": 489.18,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1194.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 55.664,
+     "tflops": 617.27,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 904.2,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 99.648,
+     "tflops": 689.62,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 673.5,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 185.488,
+     "tflops": 740.96,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 542.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 350.64,
+     "tflops": 783.93,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 478.5,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "copy": [
+    {
+     "bytes_per_buffer": 67108864,
+     "time_us": 51.39,
+     "gbs": 2611.6
+    },
+    {
+     "bytes_per_buffer": 268435456,
+     "time_us": 184.11,
+     "gbs": 2916.0
+    },
+    {
+     "bytes_per_buffer": 1073741824,
+     "time_us": 717.25,
+     "gbs": 2994.1
+    },
+    {
+     "bytes_per_buffer": 4294967296,
+     "time_us": 2837.9,
+     "gbs": 3026.9
+    }
+   ],
+   "gpu_state": "1965 MHz, 2619 MHz, 562.42 W, 41, 0x0000000000000004"
+  },
+  {
+   "skinny_n_k_4096": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.92,
+     "tflops": 2.25,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 2250.0,
+     "reps_per_timing": 59,
+     "operand_sets": 8
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.941,
+     "tflops": 4.49,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 2248.0,
+     "reps_per_timing": 29,
+     "operand_sets": 8
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.077,
+     "tflops": 8.9,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 2229.9,
+     "reps_per_timing": 14,
+     "operand_sets": 8
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.56,
+     "tflops": 17.25,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2164.9,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.438,
+     "tflops": 30.79,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 1939.2,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.006,
+     "tflops": 67.08,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 2129.1,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.286,
+     "tflops": 131.86,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 2124.7,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.928,
+     "tflops": 253.72,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 2106.1,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 21.154,
+     "tflops": 406.07,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1784.5,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 25.799,
+     "tflops": 665.92,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1625.8,
+     "reps_per_timing": 7,
+     "operand_sets": 7
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 46.339,
+     "tflops": 741.49,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 1086.2,
+     "reps_per_timing": 6,
+     "operand_sets": 6
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 88.632,
+     "tflops": 775.33,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 757.2,
+     "reps_per_timing": 4,
+     "operand_sets": 4
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 173.467,
+     "tflops": 792.31,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 580.3,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 341.864,
+     "tflops": 804.06,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 490.8,
+     "reps_per_timing": 2,
+     "operand_sets": 2
+    }
+   ],
+   "square": [
+    {
+     "M": 256,
+     "N": 256,
+     "K": 256,
+     "time_us": 9.595,
+     "tflops": 3.5,
+     "ai_flop_per_byte": 85.33,
+     "gbs_min_bytes": 41.0,
+     "reps_per_timing": 200,
+     "operand_sets": 683
+    },
+    {
+     "M": 512,
+     "N": 512,
+     "K": 512,
+     "time_us": 9.606,
+     "tflops": 27.94,
+     "ai_flop_per_byte": 170.67,
+     "gbs_min_bytes": 163.7,
+     "reps_per_timing": 171,
+     "operand_sets": 171
+    },
+    {
+     "M": 1024,
+     "N": 1024,
+     "K": 1024,
+     "time_us": 9.873,
+     "tflops": 217.52,
+     "ai_flop_per_byte": 341.33,
+     "gbs_min_bytes": 637.3,
+     "reps_per_timing": 43,
+     "operand_sets": 43
+    },
+    {
+     "M": 2048,
+     "N": 2048,
+     "K": 2048,
+     "time_us": 25.62,
+     "tflops": 670.56,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 982.3,
+     "reps_per_timing": 11,
+     "operand_sets": 11
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 173.744,
+     "tflops": 791.04,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 579.4,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 8192,
+     "K": 8192,
+     "time_us": 1484.112,
+     "tflops": 740.85,
+     "ai_flop_per_byte": 2730.67,
+     "gbs_min_bytes": 271.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 12288,
+     "N": 12288,
+     "K": 12288,
+     "time_us": 5232.16,
+     "tflops": 709.24,
+     "ai_flop_per_byte": 4096.0,
+     "gbs_min_bytes": 173.2,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 16384,
+     "N": 16384,
+     "K": 16384,
+     "time_us": 11835.328,
+     "tflops": 743.21,
+     "ai_flop_per_byte": 5461.33,
+     "gbs_min_bytes": 136.1,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "skinny_n_k_4096_warm_l2": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.154,
+     "tflops": 3.01,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 3009.8,
+     "reps_per_timing": 59,
+     "operand_sets": 1
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 10.86,
+     "tflops": 6.18,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 3092.7,
+     "reps_per_timing": 29,
+     "operand_sets": 1
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.198,
+     "tflops": 11.99,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 3002.4,
+     "reps_per_timing": 14,
+     "operand_sets": 1
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.979,
+     "tflops": 22.41,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2811.9,
+     "reps_per_timing": 7,
+     "operand_sets": 1
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.205,
+     "tflops": 35.31,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 2224.0,
+     "reps_per_timing": 3,
+     "operand_sets": 1
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.032,
+     "tflops": 53.6,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 1701.2,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.416,
+     "tflops": 105.19,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 1694.9,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 24.944,
+     "tflops": 172.18,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 1429.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 30.048,
+     "tflops": 285.87,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1256.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 35.696,
+     "tflops": 481.28,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1175.0,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 56.464,
+     "tflops": 608.52,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 891.4,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 101.776,
+     "tflops": 675.2,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 659.4,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 188.832,
+     "tflops": 727.84,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 533.1,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 349.728,
+     "tflops": 785.98,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 479.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "copy": [
+    {
+     "bytes_per_buffer": 67108864,
+     "time_us": 51.66,
+     "gbs": 2597.9
+    },
+    {
+     "bytes_per_buffer": 268435456,
+     "time_us": 184.22,
+     "gbs": 2914.2
+    },
+    {
+     "bytes_per_buffer": 1073741824,
+     "time_us": 717.14,
+     "gbs": 2994.5
+    },
+    {
+     "bytes_per_buffer": 4294967296,
+     "time_us": 2837.52,
+     "gbs": 3027.3
+    }
+   ],
+   "gpu_state": "1965 MHz, 2619 MHz, 585.29 W, 42, 0x0000000000000004"
+  },
+  {
+   "skinny_n_k_4096": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.943,
+     "tflops": 2.25,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 2246.5,
+     "reps_per_timing": 59,
+     "operand_sets": 8
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.913,
+     "tflops": 4.5,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 2252.3,
+     "reps_per_timing": 29,
+     "operand_sets": 8
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.051,
+     "tflops": 8.92,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 2233.7,
+     "reps_per_timing": 14,
+     "operand_sets": 8
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.474,
+     "tflops": 17.35,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2176.9,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.312,
+     "tflops": 31.01,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 1953.4,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.114,
+     "tflops": 66.63,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 2114.9,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.3,
+     "tflops": 131.75,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 2122.9,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.966,
+     "tflops": 253.15,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 2101.4,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.956,
+     "tflops": 409.9,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1801.3,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 25.833,
+     "tflops": 665.03,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1623.6,
+     "reps_per_timing": 7,
+     "operand_sets": 7
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 46.603,
+     "tflops": 737.29,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 1080.0,
+     "reps_per_timing": 6,
+     "operand_sets": 6
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 88.688,
+     "tflops": 774.85,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 756.7,
+     "reps_per_timing": 4,
+     "operand_sets": 4
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 173.824,
+     "tflops": 790.68,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 579.1,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 342.336,
+     "tflops": 802.95,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 490.1,
+     "reps_per_timing": 2,
+     "operand_sets": 2
+    }
+   ],
+   "square": [
+    {
+     "M": 256,
+     "N": 256,
+     "K": 256,
+     "time_us": 9.694,
+     "tflops": 3.46,
+     "ai_flop_per_byte": 85.33,
+     "gbs_min_bytes": 40.6,
+     "reps_per_timing": 200,
+     "operand_sets": 683
+    },
+    {
+     "M": 512,
+     "N": 512,
+     "K": 512,
+     "time_us": 9.656,
+     "tflops": 27.8,
+     "ai_flop_per_byte": 170.67,
+     "gbs_min_bytes": 162.9,
+     "reps_per_timing": 171,
+     "operand_sets": 171
+    },
+    {
+     "M": 1024,
+     "N": 1024,
+     "K": 1024,
+     "time_us": 10.032,
+     "tflops": 214.06,
+     "ai_flop_per_byte": 341.33,
+     "gbs_min_bytes": 627.1,
+     "reps_per_timing": 43,
+     "operand_sets": 43
+    },
+    {
+     "M": 2048,
+     "N": 2048,
+     "K": 2048,
+     "time_us": 25.7,
+     "tflops": 668.47,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 979.2,
+     "reps_per_timing": 11,
+     "operand_sets": 11
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 174.192,
+     "tflops": 789.01,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 577.9,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 8192,
+     "K": 8192,
+     "time_us": 1473.488,
+     "tflops": 746.2,
+     "ai_flop_per_byte": 2730.67,
+     "gbs_min_bytes": 273.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 12288,
+     "N": 12288,
+     "K": 12288,
+     "time_us": 5404.592,
+     "tflops": 686.61,
+     "ai_flop_per_byte": 4096.0,
+     "gbs_min_bytes": 167.6,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 16384,
+     "N": 16384,
+     "K": 16384,
+     "time_us": 11956.544,
+     "tflops": 735.67,
+     "ai_flop_per_byte": 5461.33,
+     "gbs_min_bytes": 134.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "skinny_n_k_4096_warm_l2": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.111,
+     "tflops": 3.02,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 3021.4,
+     "reps_per_timing": 59,
+     "operand_sets": 1
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.309,
+     "tflops": 5.93,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 2970.0,
+     "reps_per_timing": 29,
+     "operand_sets": 1
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 10.809,
+     "tflops": 12.42,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 3110.3,
+     "reps_per_timing": 14,
+     "operand_sets": 1
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.504,
+     "tflops": 23.33,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2928.2,
+     "reps_per_timing": 7,
+     "operand_sets": 1
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.179,
+     "tflops": 35.37,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 2227.9,
+     "reps_per_timing": 3,
+     "operand_sets": 1
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.256,
+     "tflops": 53.01,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 1682.4,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.736,
+     "tflops": 103.56,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 1668.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 24.96,
+     "tflops": 172.07,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 1428.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 29.808,
+     "tflops": 288.18,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1266.4,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 36.384,
+     "tflops": 472.18,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1152.8,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 57.584,
+     "tflops": 596.69,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 874.1,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 103.008,
+     "tflops": 667.13,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 651.5,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 192.544,
+     "tflops": 713.81,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 522.8,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 350.368,
+     "tflops": 784.54,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 478.8,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "copy": [
+    {
+     "bytes_per_buffer": 67108864,
+     "time_us": 51.34,
+     "gbs": 2614.1
+    },
+    {
+     "bytes_per_buffer": 268435456,
+     "time_us": 184.08,
+     "gbs": 2916.5
+    },
+    {
+     "bytes_per_buffer": 1073741824,
+     "time_us": 716.77,
+     "gbs": 2996.1
+    },
+    {
+     "bytes_per_buffer": 4294967296,
+     "time_us": 2838.16,
+     "gbs": 3026.6
+    }
+   ],
+   "gpu_state": "1965 MHz, 2619 MHz, 590.03 W, 43, 0x0000000000000004"
+  },
+  {
+   "skinny_n_k_4096": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.937,
+     "tflops": 2.25,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 2247.5,
+     "reps_per_timing": 59,
+     "operand_sets": 8
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.924,
+     "tflops": 4.5,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 2250.6,
+     "reps_per_timing": 29,
+     "operand_sets": 8
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.114,
+     "tflops": 8.88,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 2224.4,
+     "reps_per_timing": 14,
+     "operand_sets": 8
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.672,
+     "tflops": 17.13,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2149.4,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.394,
+     "tflops": 30.87,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 1944.2,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.278,
+     "tflops": 65.96,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 2093.5,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.486,
+     "tflops": 130.26,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 2098.9,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.1,
+     "tflops": 251.17,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 2084.9,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 21.218,
+     "tflops": 404.84,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1779.1,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 26.144,
+     "tflops": 657.12,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1604.3,
+     "reps_per_timing": 7,
+     "operand_sets": 7
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 46.973,
+     "tflops": 731.47,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 1071.5,
+     "reps_per_timing": 6,
+     "operand_sets": 6
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 89.304,
+     "tflops": 769.5,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 751.5,
+     "reps_per_timing": 4,
+     "operand_sets": 4
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 174.971,
+     "tflops": 785.5,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 575.3,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 343.688,
+     "tflops": 799.79,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 488.2,
+     "reps_per_timing": 2,
+     "operand_sets": 2
+    }
+   ],
+   "square": [
+    {
+     "M": 256,
+     "N": 256,
+     "K": 256,
+     "time_us": 9.643,
+     "tflops": 3.48,
+     "ai_flop_per_byte": 85.33,
+     "gbs_min_bytes": 40.8,
+     "reps_per_timing": 200,
+     "operand_sets": 683
+    },
+    {
+     "M": 512,
+     "N": 512,
+     "K": 512,
+     "time_us": 9.631,
+     "tflops": 27.87,
+     "ai_flop_per_byte": 170.67,
+     "gbs_min_bytes": 163.3,
+     "reps_per_timing": 171,
+     "operand_sets": 171
+    },
+    {
+     "M": 1024,
+     "N": 1024,
+     "K": 1024,
+     "time_us": 9.904,
+     "tflops": 216.82,
+     "ai_flop_per_byte": 341.33,
+     "gbs_min_bytes": 635.2,
+     "reps_per_timing": 43,
+     "operand_sets": 43
+    },
+    {
+     "M": 2048,
+     "N": 2048,
+     "K": 2048,
+     "time_us": 25.67,
+     "tflops": 669.26,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 980.4,
+     "reps_per_timing": 11,
+     "operand_sets": 11
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 173.893,
+     "tflops": 790.36,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 578.9,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 8192,
+     "K": 8192,
+     "time_us": 1395.936,
+     "tflops": 787.65,
+     "ai_flop_per_byte": 2730.67,
+     "gbs_min_bytes": 288.4,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 12288,
+     "N": 12288,
+     "K": 12288,
+     "time_us": 5405.408,
+     "tflops": 686.51,
+     "ai_flop_per_byte": 4096.0,
+     "gbs_min_bytes": 167.6,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 16384,
+     "N": 16384,
+     "K": 16384,
+     "time_us": 11956.736,
+     "tflops": 735.66,
+     "ai_flop_per_byte": 5461.33,
+     "gbs_min_bytes": 134.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "skinny_n_k_4096_warm_l2": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.209,
+     "tflops": 2.99,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 2994.9,
+     "reps_per_timing": 59,
+     "operand_sets": 1
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.186,
+     "tflops": 6.0,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 3002.7,
+     "reps_per_timing": 29,
+     "operand_sets": 1
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 10.661,
+     "tflops": 12.59,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 3153.7,
+     "reps_per_timing": 14,
+     "operand_sets": 1
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.506,
+     "tflops": 23.33,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2927.6,
+     "reps_per_timing": 7,
+     "operand_sets": 1
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.136,
+     "tflops": 35.47,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 2234.2,
+     "reps_per_timing": 3,
+     "operand_sets": 1
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.112,
+     "tflops": 53.39,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 1694.4,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.72,
+     "tflops": 103.64,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 1670.0,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 25.008,
+     "tflops": 171.74,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 1425.6,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 26.88,
+     "tflops": 319.57,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1404.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 36.56,
+     "tflops": 469.91,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1147.2,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 57.488,
+     "tflops": 597.69,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 875.5,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 103.264,
+     "tflops": 665.47,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 649.9,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 185.296,
+     "tflops": 741.73,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 543.3,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 350.976,
+     "tflops": 783.18,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 478.0,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "copy": [
+    {
+     "bytes_per_buffer": 67108864,
+     "time_us": 51.55,
+     "gbs": 2603.5
+    },
+    {
+     "bytes_per_buffer": 268435456,
+     "time_us": 184.3,
+     "gbs": 2913.0
+    },
+    {
+     "bytes_per_buffer": 1073741824,
+     "time_us": 716.27,
+     "gbs": 2998.1
+    },
+    {
+     "bytes_per_buffer": 4294967296,
+     "time_us": 2839.47,
+     "gbs": 3025.2
+    }
+   ],
+   "gpu_state": "1920 MHz, 2619 MHz, 586.44 W, 44, 0x0000000000000004"
+  },
+  {
+   "skinny_n_k_4096": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.915,
+     "tflops": 2.25,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 2250.9,
+     "reps_per_timing": 59,
+     "operand_sets": 8
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.921,
+     "tflops": 4.5,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 2251.0,
+     "reps_per_timing": 29,
+     "operand_sets": 8
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.101,
+     "tflops": 8.89,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 2226.4,
+     "reps_per_timing": 14,
+     "operand_sets": 8
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 15.486,
+     "tflops": 17.33,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2175.2,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.496,
+     "tflops": 30.69,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 1932.8,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.124,
+     "tflops": 66.59,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 2113.5,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 16.32,
+     "tflops": 131.59,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 2120.3,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 17.008,
+     "tflops": 252.53,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 2096.2,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 21.148,
+     "tflops": 406.18,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1785.0,
+     "reps_per_timing": 8,
+     "operand_sets": 8
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 26.176,
+     "tflops": 656.32,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1602.3,
+     "reps_per_timing": 7,
+     "operand_sets": 7
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 47.053,
+     "tflops": 730.23,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 1069.7,
+     "reps_per_timing": 6,
+     "operand_sets": 6
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 89.56,
+     "tflops": 767.3,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 749.3,
+     "reps_per_timing": 4,
+     "operand_sets": 4
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 175.056,
+     "tflops": 785.11,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 575.0,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 343.72,
+     "tflops": 799.71,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 488.1,
+     "reps_per_timing": 2,
+     "operand_sets": 2
+    }
+   ],
+   "square": [
+    {
+     "M": 256,
+     "N": 256,
+     "K": 256,
+     "time_us": 9.544,
+     "tflops": 3.52,
+     "ai_flop_per_byte": 85.33,
+     "gbs_min_bytes": 41.2,
+     "reps_per_timing": 200,
+     "operand_sets": 683
+    },
+    {
+     "M": 512,
+     "N": 512,
+     "K": 512,
+     "time_us": 9.548,
+     "tflops": 28.11,
+     "ai_flop_per_byte": 170.67,
+     "gbs_min_bytes": 164.7,
+     "reps_per_timing": 171,
+     "operand_sets": 171
+    },
+    {
+     "M": 1024,
+     "N": 1024,
+     "K": 1024,
+     "time_us": 9.927,
+     "tflops": 216.33,
+     "ai_flop_per_byte": 341.33,
+     "gbs_min_bytes": 633.8,
+     "reps_per_timing": 43,
+     "operand_sets": 43
+    },
+    {
+     "M": 2048,
+     "N": 2048,
+     "K": 2048,
+     "time_us": 25.729,
+     "tflops": 667.71,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 978.1,
+     "reps_per_timing": 11,
+     "operand_sets": 11
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 174.005,
+     "tflops": 789.85,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 578.5,
+     "reps_per_timing": 3,
+     "operand_sets": 3
+    },
+    {
+     "M": 8192,
+     "N": 8192,
+     "K": 8192,
+     "time_us": 1397.824,
+     "tflops": 786.59,
+     "ai_flop_per_byte": 2730.67,
+     "gbs_min_bytes": 288.1,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 12288,
+     "N": 12288,
+     "K": 12288,
+     "time_us": 5401.472,
+     "tflops": 687.01,
+     "ai_flop_per_byte": 4096.0,
+     "gbs_min_bytes": 167.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 16384,
+     "N": 16384,
+     "K": 16384,
+     "time_us": 11956.4,
+     "tflops": 735.68,
+     "ai_flop_per_byte": 5461.33,
+     "gbs_min_bytes": 134.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "skinny_n_k_4096_warm_l2": [
+    {
+     "M": 1,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.308,
+     "tflops": 2.97,
+     "ai_flop_per_byte": 1.0,
+     "gbs_min_bytes": 2968.9,
+     "reps_per_timing": 59,
+     "operand_sets": 1
+    },
+    {
+     "M": 2,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 10.354,
+     "tflops": 6.48,
+     "ai_flop_per_byte": 2.0,
+     "gbs_min_bytes": 3244.0,
+     "reps_per_timing": 29,
+     "operand_sets": 1
+    },
+    {
+     "M": 4,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 10.646,
+     "tflops": 12.61,
+     "ai_flop_per_byte": 3.99,
+     "gbs_min_bytes": 3158.1,
+     "reps_per_timing": 14,
+     "operand_sets": 1
+    },
+    {
+     "M": 8,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 11.349,
+     "tflops": 23.65,
+     "ai_flop_per_byte": 7.97,
+     "gbs_min_bytes": 2968.3,
+     "reps_per_timing": 7,
+     "operand_sets": 1
+    },
+    {
+     "M": 16,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 14.96,
+     "tflops": 35.89,
+     "ai_flop_per_byte": 15.88,
+     "gbs_min_bytes": 2260.5,
+     "reps_per_timing": 3,
+     "operand_sets": 1
+    },
+    {
+     "M": 32,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.016,
+     "tflops": 53.64,
+     "ai_flop_per_byte": 31.51,
+     "gbs_min_bytes": 1702.6,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 64,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 20.576,
+     "tflops": 104.37,
+     "ai_flop_per_byte": 62.06,
+     "gbs_min_bytes": 1681.7,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 128,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 24.896,
+     "tflops": 172.52,
+     "ai_flop_per_byte": 120.47,
+     "gbs_min_bytes": 1432.0,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 256,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 30.032,
+     "tflops": 286.03,
+     "ai_flop_per_byte": 227.56,
+     "gbs_min_bytes": 1257.0,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 512,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 36.288,
+     "tflops": 473.43,
+     "ai_flop_per_byte": 409.6,
+     "gbs_min_bytes": 1155.8,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 1024,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 57.008,
+     "tflops": 602.72,
+     "ai_flop_per_byte": 682.67,
+     "gbs_min_bytes": 882.9,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 2048,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 98.848,
+     "tflops": 695.2,
+     "ai_flop_per_byte": 1024.0,
+     "gbs_min_bytes": 678.9,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 4096,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 184.656,
+     "tflops": 744.3,
+     "ai_flop_per_byte": 1365.33,
+     "gbs_min_bytes": 545.1,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    },
+    {
+     "M": 8192,
+     "N": 4096,
+     "K": 4096,
+     "time_us": 350.32,
+     "tflops": 784.65,
+     "ai_flop_per_byte": 1638.4,
+     "gbs_min_bytes": 478.9,
+     "reps_per_timing": 1,
+     "operand_sets": 1
+    }
+   ],
+   "copy": [
+    {
+     "bytes_per_buffer": 67108864,
+     "time_us": 51.41,
+     "gbs": 2610.8
+    },
+    {
+     "bytes_per_buffer": 268435456,
+     "time_us": 183.74,
+     "gbs": 2921.8
+    },
+    {
+     "bytes_per_buffer": 1073741824,
+     "time_us": 717.41,
+     "gbs": 2993.4
+    },
+    {
+     "bytes_per_buffer": 4294967296,
+     "time_us": 2838.35,
+     "gbs": 3026.4
+    }
+   ],
+   "gpu_state": "1950 MHz, 2619 MHz, 588.27 W, 44, 0x0000000000000004"
+  }
+ ]
+}

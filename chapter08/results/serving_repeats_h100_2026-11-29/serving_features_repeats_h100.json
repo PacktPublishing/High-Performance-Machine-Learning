@@ -1,0 +1,727 @@
+{
+ "repeats": 3,
+ "plan_orders": [
+  [
+   "prefix_gemma",
+   "prefix_llama",
+   "budget_gemma",
+   "budget_long_gemma",
+   "spec_gemma",
+   "spec_llama"
+  ],
+  [
+   "prefix_llama",
+   "budget_gemma",
+   "budget_long_gemma",
+   "spec_gemma",
+   "spec_llama",
+   "prefix_gemma"
+  ],
+  [
+   "budget_gemma",
+   "budget_long_gemma",
+   "spec_gemma",
+   "spec_llama",
+   "prefix_gemma",
+   "prefix_llama"
+  ]
+ ],
+ "cells": {
+  "prefix_gemma_4rps_followup_ttft_ms": {
+   "prefix_on": {
+    "p50": {
+     "median": 10.605246527120471,
+     "min": 10.35365043208003,
+     "max": 11.380389565601945,
+     "values": [
+      10.605246527120471,
+      11.380389565601945,
+      10.35365043208003
+     ]
+    },
+    "p99": {
+     "median": 14.70906394533813,
+     "min": 13.71028941590339,
+     "max": 15.188716321717944,
+     "values": [
+      13.71028941590339,
+      15.188716321717944,
+      14.70906394533813
+     ]
+    }
+   },
+   "prefix_off": {
+    "p50": {
+     "median": 12.23951973952353,
+     "min": 11.37927989475429,
+     "max": 13.523687957786024,
+     "values": [
+      11.37927989475429,
+      13.523687957786024,
+      12.23951973952353
+     ]
+    },
+    "p99": {
+     "median": 18.987395581789315,
+     "min": 18.929277313873172,
+     "max": 20.826344885863357,
+     "values": [
+      18.929277313873172,
+      20.826344885863357,
+      18.987395581789315
+     ]
+    }
+   },
+   "slo_attainment": {
+    "prefix_on": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "prefix_off": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "prefix_hits": {
+    "prefix_on": [
+     {
+      "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 430350.0,
+      "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 1795978353.4542575,
+      "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 151904.0,
+      "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 1795978353.4542751
+     },
+     {
+      "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 430350.0,
+      "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 1795981651.6618314,
+      "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 151904.0,
+      "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 1795981651.6618469
+     },
+     {
+      "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 430350.0,
+      "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 1795981164.6631021,
+      "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 151904.0,
+      "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"google/gemma-2b-it\"}": 1795981164.6631181
+     }
+    ]
+   }
+  },
+  "prefix_llama_4rps_followup_ttft_ms": {
+   "prefix_on": {
+    "p50": {
+     "median": 20.150951924733818,
+     "min": 20.125922048464417,
+     "max": 20.616974914446473,
+     "values": [
+      20.616974914446473,
+      20.150951924733818,
+      20.125922048464417
+     ]
+    },
+    "p99": {
+     "median": 23.869087633211166,
+     "min": 23.329441184177995,
+     "max": 24.172269110567868,
+     "values": [
+      24.172269110567868,
+      23.869087633211166,
+      23.329441184177995
+     ]
+    }
+   },
+   "prefix_off": {
+    "p50": {
+     "median": 28.14804553054273,
+     "min": 28.097179485484958,
+     "max": 28.343899874016643,
+     "values": [
+      28.097179485484958,
+      28.343899874016643,
+      28.14804553054273
+     ]
+    },
+    "p99": {
+     "median": 42.66522728372365,
+     "min": 38.98693884722888,
+     "max": 46.76366621861234,
+     "values": [
+      42.66522728372365,
+      46.76366621861234,
+      38.98693884722888
+     ]
+    }
+   },
+   "slo_attainment": {
+    "prefix_on": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "prefix_off": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "prefix_hits": {
+    "prefix_on": [
+     {
+      "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 429414.0,
+      "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 1795978924.8630633,
+      "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 149968.0,
+      "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 1795978924.8630776
+     },
+     {
+      "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 429414.0,
+      "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 1795979425.891702,
+      "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 149968.0,
+      "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 1795979425.8917162
+     },
+     {
+      "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 429414.0,
+      "vllm:prefix_cache_queries_created{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 1795981675.7069788,
+      "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 149968.0,
+      "vllm:prefix_cache_hits_created{engine=\"0\",model_name=\"meta-llama/Llama-3.1-8B-Instruct\"}": 1795981675.7069938
+     }
+    ]
+   }
+  },
+  "budget_gemma_48rps": {
+   "budget_512": {
+    "itl_p99_ms": {
+     "median": 4.976658029481762,
+     "min": 4.931202162988483,
+     "max": 5.032484233379364,
+     "values": [
+      4.976658029481762,
+      5.032484233379364,
+      4.931202162988483
+     ]
+    },
+    "ttft_p50_ms": {
+     "median": 17.51692034304142,
+     "min": 17.218212131410837,
+     "max": 17.90143351536244,
+     "values": [
+      17.51692034304142,
+      17.90143351536244,
+      17.218212131410837
+     ]
+    },
+    "ttft_p99_ms": {
+     "median": 27.49513264745474,
+     "min": 26.62525323219597,
+     "max": 29.242529475595802,
+     "values": [
+      27.49513264745474,
+      29.242529475595802,
+      26.62525323219597
+     ]
+    },
+    "slo_attainment": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "budget_8192": {
+    "itl_p99_ms": {
+     "median": 7.532613482326267,
+     "min": 7.307340085972098,
+     "max": 7.645475789904594,
+     "values": [
+      7.532613482326267,
+      7.307340085972098,
+      7.645475789904594
+     ]
+    },
+    "ttft_p50_ms": {
+     "median": 16.378991771489382,
+     "min": 15.77677158638835,
+     "max": 16.422592801973224,
+     "values": [
+      16.422592801973224,
+      15.77677158638835,
+      16.378991771489382
+     ]
+    },
+    "ttft_p99_ms": {
+     "median": 26.705086505971845,
+     "min": 26.107040187343955,
+     "max": 26.875407299958162,
+     "values": [
+      26.875407299958162,
+      26.107040187343955,
+      26.705086505971845
+     ]
+    },
+    "slo_attainment": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "budget_long_gemma_6rps": {
+   "budget_512": {
+    "itl_p99_ms": {
+     "median": 6.656297040171926,
+     "min": 6.420239969156681,
+     "max": 6.74362989841029,
+     "values": [
+      6.420239969156681,
+      6.74362989841029,
+      6.656297040171926
+     ]
+    },
+    "ttft_p50_ms": {
+     "median": 60.296597075648606,
+     "min": 59.22915111295879,
+     "max": 61.01251789368689,
+     "values": [
+      59.22915111295879,
+      60.296597075648606,
+      61.01251789368689
+     ]
+    },
+    "ttft_p99_ms": {
+     "median": 132.2635051677936,
+     "min": 115.9208824671807,
+     "max": 138.33002502564344,
+     "values": [
+      115.9208824671807,
+      132.2635051677936,
+      138.33002502564344
+     ]
+    },
+    "slo_attainment": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "budget_8192": {
+    "itl_p99_ms": {
+     "median": 26.65108218789101,
+     "min": 26.48323489818722,
+     "max": 26.703939251601703,
+     "values": [
+      26.703939251601703,
+      26.65108218789101,
+      26.48323489818722
+     ]
+    },
+    "ttft_p50_ms": {
+     "median": 45.003669103607535,
+     "min": 43.96160296164453,
+     "max": 45.296047581359744,
+     "values": [
+      43.96160296164453,
+      45.296047581359744,
+      45.003669103607535
+     ]
+    },
+    "ttft_p99_ms": {
+     "median": 94.25209774170072,
+     "min": 92.5654766848311,
+     "max": 100.8845461625606,
+     "values": [
+      92.5654766848311,
+      100.8845461625606,
+      94.25209774170072
+     ]
+    },
+    "slo_attainment": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "spec_gemma": {
+   "no_spec": {
+    "tpot_p50_ms_0.25rps": {
+     "median": 2.4442221404705933,
+     "min": 2.3707308619481138,
+     "max": 2.448133165456765,
+     "values": [
+      2.3707308619481138,
+      2.448133165456765,
+      2.4442221404705933
+     ]
+    },
+    "output_tokens_per_s_48rps": {
+     "median": 5878.8654124129935,
+     "min": 5872.244938957507,
+     "max": 6012.032286893494,
+     "values": [
+      5878.8654124129935,
+      6012.032286893494,
+      5872.244938957507
+     ]
+    },
+    "tpot_p50_ms_48rps": {
+     "median": 3.019777559271948,
+     "min": 2.9645166268176215,
+     "max": 3.0998685855535775,
+     "values": [
+      2.9645166268176215,
+      3.019777559271948,
+      3.0998685855535775
+     ]
+    },
+    "slo_attainment_48rps": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "tpot_p50_ms_0.25rps_eos_honoured": {
+     "median": 2.419186639599502,
+     "min": 2.3478743045901256,
+     "max": 2.422630048386054,
+     "values": [
+      2.3478743045901256,
+      2.422630048386054,
+      2.419186639599502
+     ]
+    },
+    "out_tokens_mean_0.25rps_eos_honoured": {
+     "median": 29.6,
+     "min": 29.6,
+     "max": 29.6,
+     "values": [
+      29.6,
+      29.6,
+      29.6
+     ]
+    }
+   },
+   "ngram": {
+    "tpot_p50_ms_0.25rps": {
+     "median": 1.1830213113035273,
+     "min": 1.1688182680449617,
+     "max": 1.2033410896510472,
+     "values": [
+      1.1688182680449617,
+      1.2033410896510472,
+      1.1830213113035273
+     ]
+    },
+    "output_tokens_per_s_48rps": {
+     "median": 5942.843056096805,
+     "min": 5934.69422771618,
+     "max": 6077.939404204983,
+     "values": [
+      5942.843056096805,
+      6077.939404204983,
+      5934.69422771618
+     ]
+    },
+    "tpot_p50_ms_48rps": {
+     "median": 1.6154632426974342,
+     "min": 1.6146985791975588,
+     "max": 1.637611251258416,
+     "values": [
+      1.6146985791975588,
+      1.637611251258416,
+      1.6154632426974342
+     ]
+    },
+    "slo_attainment_48rps": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "tpot_p50_ms_0.25rps_eos_honoured": {
+     "median": 2.965649124234915,
+     "min": 2.9141503691789694,
+     "max": 3.029931202036096,
+     "values": [
+      2.9141503691789694,
+      3.029931202036096,
+      2.965649124234915
+     ]
+    },
+    "out_tokens_mean_0.25rps_eos_honoured": {
+     "median": 29.6,
+     "min": 29.6,
+     "max": 29.6,
+     "values": [
+      29.6,
+      29.6,
+      29.6
+     ]
+    },
+    "acceptance_0.25": {
+     "median": 0.4831183611532625,
+     "min": 0.4831183611532625,
+     "max": 0.4831183611532625,
+     "values": [
+      0.4831183611532625,
+      0.4831183611532625,
+      0.4831183611532625
+     ]
+    },
+    "tokens_per_pass_0.25": {
+     "median": 2.9324734446130503,
+     "min": 2.9324734446130503,
+     "max": 2.9324734446130503,
+     "values": [
+      2.9324734446130503,
+      2.9324734446130503,
+      2.9324734446130503
+     ]
+    },
+    "acceptance_48": {
+     "median": 0.48737902918539966,
+     "min": 0.4870605933655787,
+     "max": 0.48738711275387725,
+     "values": [
+      0.48737902918539966,
+      0.48738711275387725,
+      0.4870605933655787
+     ]
+    },
+    "tokens_per_pass_48": {
+     "median": 2.9495161167415986,
+     "min": 2.948242373462315,
+     "max": 2.949548451015509,
+     "values": [
+      2.9495161167415986,
+      2.949548451015509,
+      2.948242373462315
+     ]
+    },
+    "acceptance_0.25_eos": {
+     "median": 0.05512091038406828,
+     "min": 0.05512091038406828,
+     "max": 0.05512091038406828,
+     "values": [
+      0.05512091038406828,
+      0.05512091038406828,
+      0.05512091038406828
+     ]
+    },
+    "tokens_per_pass_0.25_eos": {
+     "median": 1.2204836415362732,
+     "min": 1.2204836415362732,
+     "max": 1.2204836415362732,
+     "values": [
+      1.2204836415362732,
+      1.2204836415362732,
+      1.2204836415362732
+     ]
+    }
+   }
+  },
+  "spec_llama": {
+   "no_spec": {
+    "tpot_p50_ms_0.25rps": {
+     "median": 6.450573316093271,
+     "min": 6.284162299487534,
+     "max": 6.464036881894343,
+     "values": [
+      6.284162299487534,
+      6.464036881894343,
+      6.450573316093271
+     ]
+    },
+    "output_tokens_per_s_32rps": {
+     "median": 3825.3860438603033,
+     "min": 3823.8963985418127,
+     "max": 3909.2491007994477,
+     "values": [
+      3823.8963985418127,
+      3909.2491007994477,
+      3825.3860438603033
+     ]
+    },
+    "tpot_p50_ms_32rps": {
+     "median": 11.164471255908683,
+     "min": 10.910037085487264,
+     "max": 11.277198074678854,
+     "values": [
+      10.910037085487264,
+      11.164471255908683,
+      11.277198074678854
+     ]
+    },
+    "slo_attainment_32rps": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "ngram": {
+    "tpot_p50_ms_0.25rps": {
+     "median": 4.115357861201477,
+     "min": 4.074438442072765,
+     "max": 4.271774605928561,
+     "values": [
+      4.074438442072765,
+      4.115357861201477,
+      4.271774605928561
+     ]
+    },
+    "output_tokens_per_s_32rps": {
+     "median": 3825.5965419693016,
+     "min": 3816.2959933191723,
+     "max": 3893.572886078411,
+     "values": [
+      3816.2959933191723,
+      3893.572886078411,
+      3825.5965419693016
+     ]
+    },
+    "tpot_p50_ms_32rps": {
+     "median": 10.939311861302556,
+     "min": 10.347869843024554,
+     "max": 11.186201414130041,
+     "values": [
+      10.347869843024554,
+      11.186201414130041,
+      10.939311861302556
+     ]
+    },
+    "slo_attainment_32rps": {
+     "median": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "acceptance_0.25": {
+     "median": 0.1829350766456267,
+     "min": 0.17666666666666667,
+     "max": 0.1829350766456267,
+     "values": [
+      0.1829350766456267,
+      0.1829350766456267,
+      0.17666666666666667
+     ]
+    },
+    "tokens_per_pass_0.25": {
+     "median": 1.7317403065825068,
+     "min": 1.7066666666666666,
+     "max": 1.7317403065825068,
+     "values": [
+      1.7317403065825068,
+      1.7317403065825068,
+      1.7066666666666666
+     ]
+    },
+    "acceptance_32": {
+     "median": 0.14111893663362307,
+     "min": 0.1392534532344959,
+     "max": 0.14146580003667555,
+     "values": [
+      0.14146580003667555,
+      0.14111893663362307,
+      0.1392534532344959
+     ]
+    },
+    "tokens_per_pass_32": {
+     "median": 1.5644757465344923,
+     "min": 1.5570138129379836,
+     "max": 1.565863200146702,
+     "values": [
+      1.565863200146702,
+      1.5644757465344923,
+      1.5570138129379836
+     ]
+    }
+   }
+  }
+ },
+ "errors": {
+  "r0": {},
+  "r1": {},
+  "r2": {}
+ },
+ "date": "2026-11-29",
+ "item": "Table 8.9 (H100 column): three repeats of the prefix-caching, token-budget and n-gram speculation studies, plus the Gemma speculation row with end-of-sequence honoured",
+ "platform": "GPU cluster, 1 x NVIDIA H100 80GB HBM3 per repeat, three jobs",
+ "env": {
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "driver_cuda": "13.1",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "serving": {
+   "vllm": "0.32.0",
+   "torch": "2.13.0+cu130",
+   "python": "3.11.18",
+   "note": "vLLM version of the chapter; per-job venv"
+  },
+  "decode": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.20.2",
+   "python": "3.11.18"
+  },
+  "models": {
+   "google/gemma-2b-it": "96988410cbdaeb8d5093d1ebdc5a8fb563e02bad (FP16)",
+   "meta-llama/Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659 (BF16)"
+  },
+  "prompts": "chapter08 prompts_single/followup/long (Modal volume copies; prompts_single sha256 095ee51ccf1e)"
+ },
+ "method": "modal_serving.py studies ported to the cluster (same models, flags, rates, request counts, offsets); fresh server per configuration; 60 s warm-up at the study's rate on prompts the study does not send; configuration order and study order rotated per repeat; arrival seed = repeat; spec_gemma also runs 30 requests at 0.25 req/s with ignore_eos off (loadgen --honor-eos)",
+ "capacity_rule": "every cell's load met both objectives for >= 90% of requests in all three repeats (slo_attainment 1.00 in every run)"
+}

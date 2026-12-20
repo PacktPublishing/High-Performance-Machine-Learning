@@ -1,0 +1,509 @@
+{
+ "date": "2026-11-29",
+ "gpu": "NVIDIA H100 80GB HBM3 (SXM, 700 W limit), one GPU",
+ "method": "GPU board energy from NVML's total-energy counter (nvmlDeviceGetTotalEnergyConsumption), read at the start and end of each window; nvidia-smi power.draw and power.draw.instant sampled every 100 ms as a check. Net = window energy minus the idle power of the same server with the model loaded (60 s, no requests) times the window length. Excludes CPU, host memory, network, cooling and power conversion, so it is not node or facility energy.",
+ "workload": "Chapter 8 prompts (prompts_single.jsonl, RAG prompts up to 512 tokens), 128 output tokens, temperature 0, ignore_eos (as chapter08/loadgen.py). vLLM 0.33.0, --max-model-len 2048, prefix caching off. Batch 1: 20 requests one after another (3 warm-up requests first), energy summed over the 20 request windows. Capacity: chapter08/loadgen.py Poisson arrivals at the Chapter 8 H100 capacity of the 16-bit model (Gemma 96 req/s, Llama 48 req/s) for 120 s after a 60 s warm-up at the same rate; window = the load generator's run including the drain.",
+ "env": {
+  "hub": {
+   "python": "3.11.18",
+   "vllm": "0.33.0",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+   "gpu_start": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 72.23 W",
+     " 700.00 W",
+     " 30",
+     " 0x0000000000000001"
+    ]
+   ],
+   "gpu_end": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 75.95 W",
+     " 700.00 W",
+     " 41",
+     " 0x0000000000000001"
+    ]
+   ],
+   "idle_no_process": {
+    "seconds": 60.0,
+    "joules": 4323.9,
+    "watts": 72.1
+   },
+   "pip_freeze_file": "energy_per_token_h100_2026-11-29_pip_freeze.txt"
+  },
+  "ckpt": {
+   "python": "3.11.18",
+   "vllm": "0.33.0",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+   "gpu_start": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 71.74 W",
+     " 700.00 W",
+     " 35",
+     " 0x0000000000000001"
+    ]
+   ],
+   "gpu_end": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 73.50 W",
+     " 700.00 W",
+     " 41",
+     " 0x0000000000000001"
+    ]
+   ],
+   "idle_no_process": {
+    "seconds": 60.0,
+    "joules": 4269.2,
+    "watts": 71.1
+   },
+   "pip_freeze_file": "energy_per_token_h100_2026-11-29_pip_freeze.txt"
+  }
+ },
+ "configs": {
+  "gemma_fp16": {
+   "config": "gemma_fp16",
+   "model": "google/gemma-2b-it",
+   "dtype": "float16",
+   "extra_vllm_args": "",
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 76.56 W, 700.00 W, 43, 0x0000000000000001",
+   "startup_s": 98.0,
+   "idle_loaded": {
+    "seconds": 60.0,
+    "joules": 7181.0,
+    "watts": 119.7
+   },
+   "batch1": {
+    "requests": 20,
+    "output_tokens": 2560,
+    "tpot_ms_median": 2.4631468425174865,
+    "tpot_ms_min_max": [
+     2.462325353674063,
+     2.46696412475325
+    ],
+    "ttft_ms_median": 12.298712506890297,
+    "energy_j_in_requests": 2621.7,
+    "request_time_s": 6.59,
+    "mean_power_w": 398.1,
+    "net_energy_j": 1833.4,
+    "j_per_output_token": 1.0241,
+    "net_j_per_output_token": 0.7162,
+    "j_per_request": 131.08,
+    "net_j_per_request": 91.67,
+    "whole_window": {
+     "seconds": 6.7,
+     "joules": 2621.7
+    }
+   },
+   "capacity": {
+    "rate_req_s": 96.0,
+    "warmup_completed": 5760,
+    "completed": 11520,
+    "failed": 0,
+    "slo_attainment": 1.0,
+    "sent_rate": 96.59381422603074,
+    "duration_s": 119.6,
+    "output_tokens": 1474560,
+    "output_token_throughput": 12325,
+    "tpot_ms_p50": 4.326249762460238,
+    "ttft_ms_p99": 64.8863332672044,
+    "energy_window_s": 121.3,
+    "energy_j": 74563.8,
+    "mean_power_w": 615.0,
+    "net_energy_j": 60052.9,
+    "j_per_output_token": 0.0506,
+    "net_j_per_output_token": 0.0407,
+    "j_per_request": 6.47,
+    "net_j_per_request": 5.21,
+    "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 289.23 W, 700.00 W, 46, 0x0000000000000000",
+    "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 136.35 W, 700.00 W, 47, 0x0000000000000000"
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 76.06 W, 700.00 W, 42, 0x0000000000000001",
+   "part": "hub",
+   "startup_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=176790) INFO 11-29 23:23:01 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=176790) INFO 11-29 23:23:35 [weight_utils.py:537] Time spent downloading weights for google/gemma-2b-it: 33.834716 seconds",
+    "(EngineCore pid=176790) INFO 11-29 23:23:36 [default_loader.py:506] Loading weights took 1.19 seconds",
+    "(EngineCore pid=176790) INFO 11-29 23:23:38 [model_runner.py:428] Model loading took 4.67 GiB memory and 37.725131 seconds",
+    "(EngineCore pid=176790) INFO 11-29 23:23:38 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=176790) INFO 11-29 23:23:53 [gpu_worker.py:772] Available KV cache memory: 62.98 GiB",
+    "ivalent to --gpu-memory-utilization=0.9130 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9270. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=176790) INFO 11-29 23:23:53 [kv_cache_utils.py:1147] GPU KV cache size: 3,669,104 tokens, Maximum concurrency for 2,048 tokens per request: 1791.55x",
+    "(APIServer pid=175602) INFO 11-29 23:25:10 [loggers.py:335] Engine 000: Avg prompt throughput: 750.9 tokens/s, Avg generation throughput: 186.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%",
+    "(APIServer pid=175602) INFO 11-29 23:25:20 [loggers.py:335] Engine 000: Avg prompt throughput: 36222.8 tokens/s, Avg generation throughput: 8853.3 tokens/s, Running: 59 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.9%"
+   ]
+  },
+  "llama_bf16": {
+   "config": "llama_bf16",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "dtype": "bfloat16",
+   "extra_vllm_args": "",
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 71.96 W, 700.00 W, 29, 0x0000000000000001",
+   "startup_s": 197.1,
+   "idle_loaded": {
+    "seconds": 60.0,
+    "joules": 7251.6,
+    "watts": 120.9
+   },
+   "batch1": {
+    "requests": 20,
+    "output_tokens": 2560,
+    "tpot_ms_median": 6.488338695824381,
+    "tpot_ms_min_max": [
+     6.483935347692234,
+     6.490316993637583
+    ],
+    "ttft_ms_median": 17.839789390563965,
+    "energy_j_in_requests": 7488.2,
+    "request_time_s": 16.95,
+    "mean_power_w": 441.9,
+    "net_energy_j": 5440.1,
+    "j_per_output_token": 2.9251,
+    "net_j_per_output_token": 2.1251,
+    "j_per_request": 374.41,
+    "net_j_per_request": 272.01,
+    "whole_window": {
+     "seconds": 17.0,
+     "joules": 7488.2
+    }
+   },
+   "capacity": {
+    "rate_req_s": 48.0,
+    "warmup_completed": 2880,
+    "completed": 5760,
+    "failed": 0,
+    "slo_attainment": 1.0,
+    "sent_rate": 47.21945284507511,
+    "duration_s": 123.0,
+    "output_tokens": 737280,
+    "output_token_throughput": 5994,
+    "tpot_ms_p50": 23.25060062557752,
+    "ttft_ms_p99": 184.32532620616254,
+    "energy_window_s": 123.8,
+    "energy_j": 84946.1,
+    "mean_power_w": 686.2,
+    "net_energy_j": 69984.3,
+    "j_per_output_token": 0.1152,
+    "net_j_per_output_token": 0.0949,
+    "j_per_request": 14.75,
+    "net_j_per_request": 12.15,
+    "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 535.76 W, 700.00 W, 52, 0x0000000000000000",
+    "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 326.87 W, 700.00 W, 50, 0x0000000000000000"
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 76.66 W, 700.00 W, 43, 0x0000000000000001",
+   "part": "hub",
+   "startup_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=140519) INFO 11-29 23:09:26 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=140519) INFO 11-29 23:10:09 [weight_utils.py:537] Time spent downloading weights for meta-llama/Llama-3.1-8B-Instruct: 42.353493 seconds",
+    "(EngineCore pid=140519) INFO 11-29 23:10:12 [default_loader.py:506] Loading weights took 2.71 seconds",
+    "(EngineCore pid=140519) INFO 11-29 23:10:13 [model_runner.py:428] Model loading took 15.0 GiB memory and 49.359856 seconds",
+    "(EngineCore pid=140519) INFO 11-29 23:10:14 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=140519) INFO 11-29 23:11:48 [gpu_worker.py:772] Available KV cache memory: 54.52 GiB",
+    "ivalent to --gpu-memory-utilization=0.9084 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9316. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=140519) INFO 11-29 23:11:48 [kv_cache_utils.py:1147] GPU KV cache size: 446,640 tokens, Maximum concurrency for 2,048 tokens per request: 218.09x",
+    "(APIServer pid=139666) INFO 11-29 23:13:08 [loggers.py:335] Engine 000: Avg prompt throughput: 246.8 tokens/s, Avg generation throughput: 60.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%",
+    "(APIServer pid=139666) INFO 11-29 23:13:18 [loggers.py:335] Engine 000: Avg prompt throughput: 609.8 tokens/s, Avg generation throughput: 150.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%"
+   ]
+  },
+  "llama_fp8": {
+   "config": "llama_fp8",
+   "model": "RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic",
+   "dtype": "bfloat16",
+   "extra_vllm_args": "",
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 76.67 W, 700.00 W, 43, 0x0000000000000001",
+   "startup_s": 84.0,
+   "idle_loaded": {
+    "seconds": 60.0,
+    "joules": 7199.9,
+    "watts": 120.0
+   },
+   "batch1": {
+    "requests": 20,
+    "output_tokens": 2560,
+    "tpot_ms_median": 4.301526108903326,
+    "tpot_ms_min_max": [
+     4.287178371482947,
+     4.3046270005815614
+    ],
+    "ttft_ms_median": 14.874734217301011,
+    "energy_j_in_requests": 4495.4,
+    "request_time_s": 11.39,
+    "mean_power_w": 394.6,
+    "net_energy_j": 3128.6,
+    "j_per_output_token": 1.756,
+    "net_j_per_output_token": 1.2221,
+    "j_per_request": 224.77,
+    "net_j_per_request": 156.43,
+    "whole_window": {
+     "seconds": 11.5,
+     "joules": 4495.4
+    }
+   },
+   "capacity": {
+    "rate_req_s": 48.0,
+    "warmup_completed": 2880,
+    "completed": 5760,
+    "failed": 0,
+    "slo_attainment": 1.0,
+    "sent_rate": 47.219374129459695,
+    "duration_s": 122.7,
+    "output_tokens": 737280,
+    "output_token_throughput": 6010,
+    "tpot_ms_p50": 12.730045583260459,
+    "ttft_ms_p99": 88.58763217926025,
+    "energy_window_s": 123.5,
+    "energy_j": 82130.2,
+    "mean_power_w": 665.2,
+    "net_energy_j": 67316.5,
+    "j_per_output_token": 0.1114,
+    "net_j_per_output_token": 0.0913,
+    "j_per_request": 14.26,
+    "net_j_per_request": 11.69,
+    "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 413.35 W, 700.00 W, 50, 0x0000000000000000",
+    "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 284.24 W, 700.00 W, 50, 0x0000000000000000"
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 76.56 W, 700.00 W, 43, 0x0000000000000001",
+   "part": "hub",
+   "startup_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=154652) INFO 11-29 23:16:58 [__init__.py:817] Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8",
+    "(EngineCore pid=154652) INFO 11-29 23:16:59 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=154652) INFO 11-29 23:17:13 [weight_utils.py:537] Time spent downloading weights for RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic: 13.229977 seconds",
+    "(EngineCore pid=154652) INFO 11-29 23:17:14 [default_loader.py:506] Loading weights took 1.52 seconds",
+    "(EngineCore pid=154652) INFO 11-29 23:17:16 [model_runner.py:428] Model loading took 8.52 GiB memory and 18.193059 seconds",
+    "(EngineCore pid=154652) INFO 11-29 23:17:16 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=154652) INFO 11-29 23:17:47 [gpu_worker.py:772] Available KV cache memory: 61.05 GiB",
+    "ivalent to --gpu-memory-utilization=0.9089 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9311. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=154652) INFO 11-29 23:17:47 [kv_cache_utils.py:1147] GPU KV cache size: 500,112 tokens, Maximum concurrency for 2,048 tokens per request: 244.20x",
+    "(APIServer pid=154203) INFO 11-29 23:19:06 [loggers.py:335] Engine 000: Avg prompt throughput: 390.8 tokens/s, Avg generation throughput: 102.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%"
+   ]
+  },
+  "gemma_fp8": {
+   "config": "gemma_fp8",
+   "model": "<tmp>/ckpt/gemma-fp8_dynamic",
+   "dtype": "float16",
+   "extra_vllm_args": "",
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.57 W, 700.00 W, 44, 0x0000000000000001",
+   "startup_s": 75.0,
+   "idle_loaded": {
+    "seconds": 60.0,
+    "joules": 7512.7,
+    "watts": 125.2
+   },
+   "batch1": {
+    "requests": 20,
+    "output_tokens": 2560,
+    "tpot_ms_median": 1.8630295104574501,
+    "tpot_ms_min_max": [
+     1.861454024324267,
+     1.867578669238513
+    ],
+    "ttft_ms_median": 13.023164821788669,
+    "energy_j_in_requests": 1797.5,
+    "request_time_s": 5.07,
+    "mean_power_w": 354.3,
+    "net_energy_j": 1162.3,
+    "j_per_output_token": 0.7021,
+    "net_j_per_output_token": 0.454,
+    "j_per_request": 89.87,
+    "net_j_per_request": 58.11,
+    "whole_window": {
+     "seconds": 5.2,
+     "joules": 1797.5
+    }
+   },
+   "capacity": {
+    "rate_req_s": 96.0,
+    "warmup_completed": 5760,
+    "completed": 11520,
+    "failed": 0,
+    "slo_attainment": 1.0,
+    "sent_rate": 96.59396965237411,
+    "duration_s": 119.6,
+    "output_tokens": 1474560,
+    "output_token_throughput": 12332,
+    "tpot_ms_p50": 3.558370303069278,
+    "ttft_ms_p99": 60.11837631464,
+    "energy_window_s": 121.1,
+    "energy_j": 62759.1,
+    "mean_power_w": 518.1,
+    "net_energy_j": 47593.6,
+    "j_per_output_token": 0.0426,
+    "net_j_per_output_token": 0.0323,
+    "j_per_request": 5.45,
+    "net_j_per_request": 4.13,
+    "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 285.53 W, 700.00 W, 45, 0x0000000000000000",
+    "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 132.32 W, 700.00 W, 49, 0x0000000000000000"
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.51 W, 700.00 W, 44, 0x0000000000000001",
+   "part": "ckpt",
+   "startup_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=3331320) INFO 11-29 23:25:16 [__init__.py:817] Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8",
+    "(EngineCore pid=3331320) INFO 11-29 23:25:17 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=3331320) INFO 11-29 23:25:18 [default_loader.py:506] Loading weights took 0.64 seconds",
+    "(EngineCore pid=3331320) INFO 11-29 23:25:19 [model_runner.py:428] Model loading took 2.83 GiB memory and 3.064814 seconds",
+    "(EngineCore pid=3331320) INFO 11-29 23:25:19 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=3331320) INFO 11-29 23:25:43 [gpu_worker.py:772] Available KV cache memory: 64.9 GiB",
+    "ivalent to --gpu-memory-utilization=0.9137 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9263. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=3331320) INFO 11-29 23:25:43 [kv_cache_utils.py:1147] GPU KV cache size: 3,780,848 tokens, Maximum concurrency for 2,048 tokens per request: 1846.12x",
+    "(APIServer pid=3330857) INFO 11-29 23:27:03 [loggers.py:335] Engine 000: Avg prompt throughput: 904.8 tokens/s, Avg generation throughput: 230.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%",
+    "(APIServer pid=3330857) INFO 11-29 23:27:13 [loggers.py:335] Engine 000: Avg prompt throughput: 43978.7 tokens/s, Avg generation throughput: 10810.1 tokens/s, Running: 49 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.7%"
+   ]
+  },
+  "llama_awq": {
+   "config": "llama_awq",
+   "model": "<tmp>/ckpt/llama-w4a16_awq_rag",
+   "dtype": "bfloat16",
+   "extra_vllm_args": "",
+   "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 70.67 W, 700.00 W, 30, 0x0000000000000001",
+   "startup_s": 152.1,
+   "idle_loaded": {
+    "seconds": 60.0,
+    "joules": 7242.2,
+    "watts": 120.7
+   },
+   "batch1": {
+    "requests": 20,
+    "output_tokens": 2560,
+    "tpot_ms_median": 4.22518081985062,
+    "tpot_ms_min_max": [
+     4.2197412525223,
+     4.234152101713606
+    ],
+    "ttft_ms_median": 19.282347289845347,
+    "energy_j_in_requests": 4153.6,
+    "request_time_s": 11.25,
+    "mean_power_w": 369.1,
+    "net_energy_j": 2795.4,
+    "j_per_output_token": 1.6225,
+    "net_j_per_output_token": 1.0919,
+    "j_per_request": 207.68,
+    "net_j_per_request": 139.77,
+    "whole_window": {
+     "seconds": 11.3,
+     "joules": 4153.6
+    }
+   },
+   "capacity": {
+    "rate_req_s": 48.0,
+    "warmup_completed": 2880,
+    "completed": 5760,
+    "failed": 0,
+    "slo_attainment": 0.8611111111111112,
+    "sent_rate": 47.21945437931946,
+    "duration_s": 123.0,
+    "output_tokens": 737280,
+    "output_token_throughput": 5995,
+    "tpot_ms_p50": 36.95519069965019,
+    "ttft_ms_p99": 258.5569810168817,
+    "energy_window_s": 123.7,
+    "energy_j": 84858.0,
+    "mean_power_w": 685.7,
+    "net_energy_j": 69922.3,
+    "j_per_output_token": 0.1151,
+    "net_j_per_output_token": 0.0948,
+    "j_per_request": 14.73,
+    "net_j_per_request": 12.14,
+    "gpu_start": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 495.41 W, 700.00 W, 49, 0x0000000000000000",
+    "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 318.48 W, 700.00 W, 50, 0x0000000000000000"
+   },
+   "gpu_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.68 W, 700.00 W, 44, 0x0000000000000001",
+   "part": "ckpt",
+   "startup_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=3319737) INFO 11-29 23:18:19 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=3319737) INFO 11-29 23:18:20 [default_loader.py:506] Loading weights took 0.98 seconds",
+    "(EngineCore pid=3319737) INFO 11-29 23:18:22 [model_runner.py:428] Model loading took 5.47 GiB memory and 4.204377 seconds",
+    "(EngineCore pid=3319737) INFO 11-29 23:18:22 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=3319737) INFO 11-29 23:19:58 [gpu_worker.py:772] Available KV cache memory: 64.03 GiB",
+    "ivalent to --gpu-memory-utilization=0.9082 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9318. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+    "(EngineCore pid=3319737) INFO 11-29 23:19:58 [kv_cache_utils.py:1147] GPU KV cache size: 524,512 tokens, Maximum concurrency for 2,048 tokens per request: 256.11x",
+    "(APIServer pid=3319073) INFO 11-29 23:21:19 [loggers.py:335] Engine 000: Avg prompt throughput: 390.8 tokens/s, Avg generation throughput: 90.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.1%",
+    "(APIServer pid=3319073) INFO 11-29 23:21:29 [loggers.py:335] Engine 000: Avg prompt throughput: 2676.8 tokens/s, Avg generation throughput: 267.9 tokens/s, Running: 40 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.0%",
+    "(APIServer pid=3319073) INFO 11-29 23:21:39 [loggers.py:335] Engine 000: Avg prompt throughput: 25600.8 tokens/s, Avg generation throughput: 4854.5 tokens/s, Running: 271 reqs, Waiting: 0 reqs, GPU KV cache usage: 29.1%"
+   ]
+  }
+ },
+ "power_samples_100ms": {
+  "hub": {
+   "samples": 12391,
+   "max_w": 887.42,
+   "median_w": 124.13
+  },
+  "ckpt": {
+   "samples": 8343,
+   "max_w": 859.0,
+   "median_w": 125.62
+  }
+ }
+}

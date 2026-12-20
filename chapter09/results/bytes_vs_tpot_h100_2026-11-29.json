@@ -1,0 +1,213 @@
+{
+ "date": "2026-11-29",
+ "gpu": "NVIDIA H100 80GB HBM3 (SXM), datasheet bandwidth 3.35 TB/s",
+ "method": "Batch-1 decode in vLLM 0.33.0, 20 requests one after another, 128 output tokens (Chapter 8 prompts, ignore_eos), TPOT = (end-to-end - TTFT) / (tokens - 1) per request, median of 20. These are the same runs as the batch-1 rows of energy_per_token_h100_2026-11-29.json. Bytes per token from the safetensors headers: every tensor except the input embedding table (one row per token is read); Chapter 9's Code 9.1 convention, which counts the table, is given as floor_ms_chapter_convention.",
+ "formats": {
+  "llama_bf16": {
+   "model_source": "meta-llama/Llama-3.1-8B-Instruct",
+   "quantization": null,
+   "bytes_read_per_token_GB": 15.01,
+   "file_tensor_GB": 16.061,
+   "lm_head_GB": 1.051,
+   "bytes_by_dtype_GB": {
+    "BF16": 16.061
+   },
+   "floor_ms": 4.481,
+   "floor_ms_chapter_convention": 4.794,
+   "tpot_ms_median": 6.488,
+   "tpot_ms_min_max": [
+    6.484,
+    6.49
+   ],
+   "achieved_fraction_of_floor": 0.691,
+   "effective_bandwidth_TB_s": 2.313,
+   "tpot_minus_floor_ms": 2.007,
+   "kernel_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=140519) INFO 11-29 23:09:26 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']."
+   ],
+   "speedup_vs_bf16": 1.0,
+   "byte_bound_speedup": 1.0
+  },
+  "llama_fp8": {
+   "model_source": "RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic",
+   "quantization": "compressed-tensors",
+   "bytes_read_per_token_GB": 8.033,
+   "file_tensor_GB": 9.084,
+   "lm_head_GB": 1.051,
+   "bytes_by_dtype_GB": {
+    "BF16": 2.105,
+    "F8_E4M3": 6.979
+   },
+   "floor_ms": 2.398,
+   "floor_ms_chapter_convention": 2.712,
+   "tpot_ms_median": 4.302,
+   "tpot_ms_min_max": [
+    4.287,
+    4.305
+   ],
+   "achieved_fraction_of_floor": 0.557,
+   "effective_bandwidth_TB_s": 1.868,
+   "tpot_minus_floor_ms": 1.904,
+   "kernel_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=154652) INFO 11-29 23:16:58 [__init__.py:817] Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8",
+    "(EngineCore pid=154652) INFO 11-29 23:16:59 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']."
+   ],
+   "speedup_vs_bf16": 1.508,
+   "byte_bound_speedup": 1.869
+  },
+  "llama_awq": {
+   "model_source": "llama-w4a16_awq_rag",
+   "quantization": "compressed-tensors",
+   "bytes_read_per_token_GB": 4.677,
+   "file_tensor_GB": 5.728,
+   "lm_head_GB": 1.051,
+   "bytes_by_dtype_GB": {
+    "I64": 0.0,
+    "I32": 3.517,
+    "BF16": 2.211
+   },
+   "floor_ms": 1.396,
+   "floor_ms_chapter_convention": 1.71,
+   "tpot_ms_median": 4.225,
+   "tpot_ms_min_max": [
+    4.22,
+    4.234
+   ],
+   "achieved_fraction_of_floor": 0.33,
+   "effective_bandwidth_TB_s": 1.107,
+   "tpot_minus_floor_ms": 2.829,
+   "kernel_lines": [
+    "er_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+    "(EngineCore pid=3319737) INFO 11-29 23:18:19 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION']."
+   ],
+   "speedup_vs_bf16": 1.536,
+   "byte_bound_speedup": 3.209
+  }
+ },
+ "env": {
+  "hub": {
+   "python": "3.11.18",
+   "vllm": "0.33.0",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+   "gpu_start": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 72.23 W",
+     " 700.00 W",
+     " 30",
+     " 0x0000000000000001"
+    ]
+   ],
+   "gpu_end": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 75.95 W",
+     " 700.00 W",
+     " 41",
+     " 0x0000000000000001"
+    ]
+   ],
+   "idle_no_process": {
+    "seconds": 60.0,
+    "joules": 4323.9,
+    "watts": 72.1
+   },
+   "pip_freeze_file": "energy_per_token_h100_2026-11-29_pip_freeze.txt"
+  },
+  "ckpt": {
+   "python": "3.11.18",
+   "vllm": "0.33.0",
+   "torch": "2.14.0+cu130",
+   "torch_cuda": "13.0",
+   "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+   "gpu_start": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 71.74 W",
+     " 700.00 W",
+     " 35",
+     " 0x0000000000000001"
+    ]
+   ],
+   "gpu_end": [
+    [
+     "name",
+     " driver_version",
+     " clocks.current.sm [MHz]",
+     " clocks.max.sm [MHz]",
+     " clocks.current.memory [MHz]",
+     " power.draw [W]",
+     " power.limit [W]",
+     " temperature.gpu",
+     " clocks_event_reasons.active"
+    ],
+    [
+     "NVIDIA H100 80GB HBM3",
+     " 590.48.01",
+     " 345 MHz",
+     " 1980 MHz",
+     " 2619 MHz",
+     " 73.50 W",
+     " 700.00 W",
+     " 41",
+     " 0x0000000000000001"
+    ]
+   ],
+   "idle_no_process": {
+    "seconds": 60.0,
+    "joules": 4269.2,
+    "watts": 71.1
+   },
+   "pip_freeze_file": "energy_per_token_h100_2026-11-29_pip_freeze.txt"
+  }
+ }
+}

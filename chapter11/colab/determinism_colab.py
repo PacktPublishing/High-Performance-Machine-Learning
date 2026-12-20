@@ -18,6 +18,7 @@ MODEL = os.environ.get("CH11_MODEL", "meta-llama/Llama-3.1-8B-Instruct")
 CONC = [int(c) for c in os.environ.get("CH11_CONC", "1,16,64").split(",")]
 PROBES = int(os.environ.get("CH11_PROBES", "100"))
 NEW = 128
+PORT = os.environ.get("CH11_PORT", "8000")   # a free port when several jobs share a node
 mode = sys.argv[1] if len(sys.argv) > 1 else "default"
 inv = mode == "invariant"
 
@@ -41,14 +42,14 @@ def main():
     log = open(f"vllm_server_{mode}.log", "w")
     env = dict(os.environ, VLLM_BATCH_INVARIANT="1" if inv else "0")
     t0 = time.time()
-    srv = subprocess.Popen(["vllm", "serve", MODEL, "--max-model-len", "4096", "--port", "8000",
+    srv = subprocess.Popen(["vllm", "serve", MODEL, "--max-model-len", "4096", "--port", PORT,
                             "--no-enable-prefix-caching", "--max-num-seqs", "64"], env=env, stdout=log, stderr=log)
     ok = False
     for _ in range(450):
         if srv.poll() is not None:
             break
         try:
-            if httpx.get("http://localhost:8000/health", timeout=2).status_code == 200:
+            if httpx.get(f"http://localhost:{PORT}/health", timeout=2).status_code == 200:
                 ok = True
                 break
         except Exception:
@@ -63,7 +64,7 @@ def main():
         print(tail[-1500:])
         return
     startup = time.time() - t0
-    url = "http://localhost:8000/v1/completions"
+    url = f"http://localhost:{PORT}/v1/completions"
 
     async def one(client, p):
         r = await client.post(url, json={"model": MODEL, "prompt": p, "max_tokens": NEW, "min_tokens": NEW,

@@ -1,0 +1,127 @@
+{
+ "date": "2026-11-29",
+ "item": "Chapter 7: the all-reduce sweep repeated three times on one 8 x H100 SXM node, with NCCL's algorithm choice logged",
+ "platform": "GPU cluster, 8 x NVIDIA H100 80GB HBM3 SXM, all pairs NV18 through NVSwitch (nvidia-smi topo -m), NVLS multicast available, driver 590.48.01, Intel Xeon Platinum 8468",
+ "env": {
+  "torch": "2.14.1+cu130",
+  "nccl": "2.30.7",
+  "python": "3.11.18"
+ },
+ "method": "chapter07/allreduce_sweep.py = case_study/experiments_extra.py _allreduce_worker under torchrun: FP16 torch.ones, 5 warm-up + 20 timed all-reduces per size, busbw = algbw x 2(P-1)/P; three default runs (separate processes), then NCCL_ALGO=Ring and NCCL_ALGO=NVLS; NCCL_DEBUG=INFO, NCCL_DEBUG_SUBSYS=INIT,TUNING,COLL",
+ "by_size_mib": {
+  "1": {
+   "busbw_gbs": {
+    "median": 47.0,
+    "min": 45.0,
+    "max": 48.8,
+    "values": [
+     48.8,
+     47.0,
+     45.0
+    ]
+   },
+   "time_ms_median": 0.039,
+   "nccl_choice_default": "RING/LL",
+   "forced_ring_busbw_gbs": 47.2,
+   "forced_ring_choice": "RING/LL",
+   "forced_nvls_busbw_gbs": 29.0
+  },
+  "4": {
+   "busbw_gbs": {
+    "median": 137.6,
+    "min": 110.0,
+    "max": 138.9,
+    "values": [
+     110.0,
+     138.9,
+     137.6
+    ]
+   },
+   "time_ms_median": 0.053,
+   "nccl_choice_default": "NVLS/SIMPLE",
+   "forced_ring_busbw_gbs": 131.6,
+   "forced_ring_choice": "RING/LL128",
+   "forced_nvls_busbw_gbs": 141.0
+  },
+  "16": {
+   "busbw_gbs": {
+    "median": 246.3,
+    "min": 244.8,
+    "max": 247.6,
+    "values": [
+     246.3,
+     244.8,
+     247.6
+    ]
+   },
+   "time_ms_median": 0.119,
+   "nccl_choice_default": "NVLS/SIMPLE",
+   "forced_ring_busbw_gbs": 228.6,
+   "forced_ring_choice": "RING/LL128",
+   "forced_nvls_busbw_gbs": 247.4
+  },
+  "64": {
+   "busbw_gbs": {
+    "median": 361.7,
+    "min": 361.7,
+    "max": 361.8,
+    "values": [
+     361.8,
+     361.7,
+     361.7
+    ]
+   },
+   "time_ms_median": 0.325,
+   "nccl_choice_default": "NVLS/SIMPLE",
+   "forced_ring_busbw_gbs": 324.1,
+   "forced_ring_choice": "RING/SIMPLE",
+   "forced_nvls_busbw_gbs": 361.8
+  },
+  "256": {
+   "busbw_gbs": {
+    "median": 433.2,
+    "min": 433.0,
+    "max": 433.2,
+    "values": [
+     433.2,
+     433.0,
+     433.2
+    ]
+   },
+   "time_ms_median": 1.084,
+   "nccl_choice_default": "NVLS/SIMPLE",
+   "forced_ring_busbw_gbs": 349.6,
+   "forced_ring_choice": "RING/SIMPLE",
+   "forced_nvls_busbw_gbs": 431.6
+  },
+  "1024": {
+   "busbw_gbs": {
+    "median": 467.8,
+    "min": 467.4,
+    "max": 468.0,
+    "values": [
+     467.4,
+     468.0,
+     467.8
+    ]
+   },
+   "time_ms_median": 4.016,
+   "nccl_choice_default": "NVLS/SIMPLE",
+   "forced_ring_busbw_gbs": 361.4,
+   "forced_ring_choice": "RING/SIMPLE",
+   "forced_nvls_busbw_gbs": 467.5
+  }
+ },
+ "choice_identical_in_all_three_repeats": true,
+ "published_one_run_busbw_gbs": {
+  "1": 62.0,
+  "4": 108.7,
+  "16": 247.3,
+  "64": 363.4,
+  "256": 433.9,
+  "1024": 469.1
+ },
+ "published_platform": "Modal 8 x H100 80GB HBM3, 2026-10-23, NCCL 2.30.7 (one run per size, algorithm not recorded)",
+ "verdict": "NCCL selects NVLS (SIMPLE protocol) for every size from 4 MiB to 1 GiB and Ring/LL at 1 MiB. At 1 GiB the default reaches 467.4-468.0 GB/s, NVLS forced 467.5 and Ring forced 361.4, so NVLS (reduction in the NVSwitch) accounts for the bus bandwidth above the 450 GB/s link figure; a ring cannot exceed it.",
+ "gpu_hours": "part of the 8-GPU job (about 1.5 min of 16.3)"
+}

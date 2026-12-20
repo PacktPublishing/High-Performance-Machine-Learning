@@ -1,0 +1,278 @@
+{
+ "experiment": "Chapter 1 and 3: FAISS index scaling from the 2,000 lab passages to 100K and 1M BGE-M3 vectors",
+ "scripts": [
+  "chapter01/scripts/index_scaling.py",
+  "chapter01/scripts/gpu_bruteforce_search.py"
+ ],
+ "corpus": {
+  "passages": 1000000,
+  "queries": 1000,
+  "dim": 1024,
+  "corpus_sha256_16": "537a916989b83e06",
+  "lab_prefix": 2000,
+  "corpus_build_s": 26.1,
+  "encode_s": 368.5,
+  "encode_passages_per_s": 2713.9,
+  "mean_tokens_first_20000": 116.8,
+  "chars_mean": 445.4,
+  "embedder": "BAAI/bge-m3",
+  "dtype": "float16",
+  "max_seq_length": 512,
+  "batch_size": 128,
+  "query_rule": "first sentence of each held-out passage",
+  "rule": "first 2,000 = Chapter 1 lab passages (WikiText-2 train, 200-800 characters); then WikiText-103 train paragraphs of 200-800 characters, longer paragraphs split at sentence ends into pieces of 200-500 characters, headings and duplicates dropped, dataset order. All vectors are real BGE-M3 embeddings; nothing synthetic.",
+  "storage": "FP16 on disk, FP32 in every index"
+ },
+ "cpu": {
+  "backend": "cpu",
+  "faiss": "1.16.0",
+  "omp_threads": 32,
+  "queries": 1000,
+  "dim": 1024,
+  "sizes": {
+   "2000": {
+    "flat": {
+     "build_s": 0.005,
+     "p50_ms_batch1": 0.3,
+     "p50_ms_batch64_call": 0.7956,
+     "p50_ms_batch64_per_query": 0.0124,
+     "recall_at_10": 1.0,
+     "memory_mb": 8.2
+    },
+    "ivf_nprobe1": {
+     "nlist": 179,
+     "train_vectors": 2000,
+     "train_s": 0.032,
+     "build_s": 0.035,
+     "p50_ms_batch1": 0.0192,
+     "p50_ms_batch64_call": 0.3909,
+     "p50_ms_batch64_per_query": 0.0061,
+     "recall_at_10": 0.2682,
+     "memory_mb": 8.9
+    },
+    "ivf_nprobe8": {
+     "nlist": 179,
+     "train_vectors": 2000,
+     "train_s": 0.032,
+     "build_s": 0.035,
+     "p50_ms_batch1": 0.0304,
+     "p50_ms_batch64_call": 0.4021,
+     "p50_ms_batch64_per_query": 0.0063,
+     "recall_at_10": 0.7393,
+     "memory_mb": 8.9
+    },
+    "ivf_nprobe32": {
+     "nlist": 179,
+     "train_vectors": 2000,
+     "train_s": 0.032,
+     "build_s": 0.035,
+     "p50_ms_batch1": 0.0803,
+     "p50_ms_batch64_call": 0.4873,
+     "p50_ms_batch64_per_query": 0.0076,
+     "recall_at_10": 0.949,
+     "memory_mb": 8.9
+    },
+    "hnsw_M32_ef64": {
+     "build_s": 0.171,
+     "efConstruction": 40,
+     "p50_ms_batch1": 0.1766,
+     "p50_ms_batch64_call": 0.4935,
+     "p50_ms_batch64_per_query": 0.0077,
+     "recall_at_10": 0.997,
+     "memory_mb": 8.7
+    }
+   },
+   "100000": {
+    "flat": {
+     "build_s": 0.209,
+     "p50_ms_batch1": 3.5167,
+     "p50_ms_batch64_call": 104.3985,
+     "p50_ms_batch64_per_query": 1.6312,
+     "recall_at_10": 1.0,
+     "memory_mb": 409.6
+    },
+    "ivf_nprobe1": {
+     "nlist": 1265,
+     "train_vectors": 80960,
+     "train_s": 3.677,
+     "build_s": 4.138,
+     "p50_ms_batch1": 0.1484,
+     "p50_ms_batch64_call": 0.8213,
+     "p50_ms_batch64_per_query": 0.0128,
+     "recall_at_10": 0.3639,
+     "memory_mb": 415.6
+    },
+    "ivf_nprobe8": {
+     "nlist": 1265,
+     "train_vectors": 80960,
+     "train_s": 3.677,
+     "build_s": 4.138,
+     "p50_ms_batch1": 0.3286,
+     "p50_ms_batch64_call": 1.3571,
+     "p50_ms_batch64_per_query": 0.0212,
+     "recall_at_10": 0.7473,
+     "memory_mb": 415.6
+    },
+    "ivf_nprobe32": {
+     "nlist": 1265,
+     "train_vectors": 80960,
+     "train_s": 3.677,
+     "build_s": 4.138,
+     "p50_ms_batch1": 0.7355,
+     "p50_ms_batch64_call": 3.6041,
+     "p50_ms_batch64_per_query": 0.0563,
+     "recall_at_10": 0.9109,
+     "memory_mb": 415.6
+    },
+    "hnsw_M32_ef64": {
+     "build_s": 1.86,
+     "efConstruction": 40,
+     "p50_ms_batch1": 0.3954,
+     "p50_ms_batch64_call": 2.0067,
+     "p50_ms_batch64_per_query": 0.0314,
+     "recall_at_10": 0.9504,
+     "memory_mb": 436.8
+    }
+   },
+   "1000000": {
+    "flat": {
+     "build_s": 2.031,
+     "p50_ms_batch1": 32.4597,
+     "p50_ms_batch64_call": 1511.2079,
+     "p50_ms_batch64_per_query": 23.6126,
+     "recall_at_10": 1.0,
+     "memory_mb": 4096.0
+    },
+    "ivf_nprobe1": {
+     "nlist": 4000,
+     "train_vectors": 256000,
+     "train_s": 28.601,
+     "build_s": 39.805,
+     "p50_ms_batch1": 0.655,
+     "p50_ms_batch64_call": 2.1122,
+     "p50_ms_batch64_per_query": 0.033,
+     "recall_at_10": 0.3386,
+     "memory_mb": 4120.4
+    },
+    "ivf_nprobe8": {
+     "nlist": 4000,
+     "train_vectors": 256000,
+     "train_s": 28.601,
+     "build_s": 39.805,
+     "p50_ms_batch1": 1.1318,
+     "p50_ms_batch64_call": 5.1325,
+     "p50_ms_batch64_per_query": 0.0802,
+     "recall_at_10": 0.7189,
+     "memory_mb": 4120.4
+    },
+    "ivf_nprobe32": {
+     "nlist": 4000,
+     "train_vectors": 256000,
+     "train_s": 28.601,
+     "build_s": 39.805,
+     "p50_ms_batch1": 2.5458,
+     "p50_ms_batch64_call": 13.2614,
+     "p50_ms_batch64_per_query": 0.2072,
+     "recall_at_10": 0.8814,
+     "memory_mb": 4120.4
+    },
+    "hnsw_M32_ef64": {
+     "build_s": 34.117,
+     "efConstruction": 40,
+     "p50_ms_batch1": 0.5926,
+     "p50_ms_batch64_call": 2.7377,
+     "p50_ms_batch64_per_query": 0.0428,
+     "recall_at_10": 0.9189,
+     "memory_mb": 4368.1
+    }
+   }
+  },
+  "note": "faiss-cpu 1.16.0 (pip wheel), 32 OpenMP threads on 32 allocated cores of an Intel Xeon Platinum 8468 (2 sockets, 96 cores). Ran in the GPU job. During the 1M IVF and HNSW measurements a 2 GB file copy and the GPU search below ran on the same node (one core each). The 1M flat batch-64 value (1.5 s per call, about 87 GFLOP/s) is far below the host's BLAS rate and was not investigated."
+ },
+ "gpu_faiss": {
+  "status": "not measured",
+  "reason": "faiss-gpu-cu12 1.14.1.post1 (PyPI) aborted on the first GPU search: CUDA error 209, no kernel image is available for execution on the device (H100, sm_90)."
+ },
+ "gpu_torch_exact": {
+  "method": "torch matmul + topk(k=10), database resident on the GPU",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "sizes": {
+   "2000": {
+    "float32": {
+     "upload_s": 0.192,
+     "p50_ms_batch1": 0.0642,
+     "p50_ms_batch64_call": 0.0875,
+     "p50_ms_batch64_per_query": 0.0014,
+     "recall_at_10_vs_fp32": 1.0,
+     "database_mb": 45.8
+    },
+    "float16": {
+     "upload_s": 0.001,
+     "p50_ms_batch1": 0.0759,
+     "p50_ms_batch64_call": 0.0806,
+     "p50_ms_batch64_per_query": 0.0013,
+     "recall_at_10_vs_fp32": 0.9974,
+     "database_mb": 6.1
+    }
+   },
+   "100000": {
+    "float32": {
+     "upload_s": 0.031,
+     "p50_ms_batch1": 0.25,
+     "p50_ms_batch64_call": 0.5395,
+     "p50_ms_batch64_per_query": 0.0084,
+     "recall_at_10_vs_fp32": 1.0,
+     "database_mb": 413.7
+    },
+    "float16": {
+     "upload_s": 0.022,
+     "p50_ms_batch1": 0.1712,
+     "p50_ms_batch64_call": 0.2318,
+     "p50_ms_batch64_per_query": 0.0036,
+     "recall_at_10_vs_fp32": 0.9955,
+     "database_mb": 207.6
+    }
+   },
+   "1000000": {
+    "float32": {
+     "upload_s": 0.206,
+     "p50_ms_batch1": 1.5011,
+     "p50_ms_batch64_call": 3.5727,
+     "p50_ms_batch64_per_query": 0.0558,
+     "recall_at_10_vs_fp32": 1.0,
+     "database_mb": 4100.1
+    },
+    "float16": {
+     "upload_s": 0.314,
+     "p50_ms_batch1": 0.839,
+     "p50_ms_batch64_call": 1.3951,
+     "p50_ms_batch64_per_query": 0.0218,
+     "recall_at_10_vs_fp32": 0.994,
+     "database_mb": 2051.0
+    }
+   }
+  },
+  "note": "Exact search as a stand-in for GpuIndexFlatIP: one matmul + topk per call, database resident on the GPU, results copied to the host. FP16 recall against FP32 on the GPU. Weight-read floor of the 1M FP32 database at 3.35 TB/s: 1.22 ms."
+ },
+ "env": {
+  "date_utc": "2026-11-29",
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "cuda_driver": "13.1",
+  "host_cpu": "Intel Xeon Platinum 8468",
+  "python": "3.11.18",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "transformers": "5.20.2",
+  "sentence_transformers": "6.2.0",
+  "numpy": "2.4.6",
+  "embedder": "BAAI/bge-m3",
+  "embedder_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "gpu_state_header": "name, driver, sm MHz, max sm MHz, mem MHz, power W, power limit W, temp C, clock event reasons",
+  "pip_freeze": "pip freeze in the _pip_freeze.txt file next to this one",
+  "faiss_cpu": "1.16.0",
+  "gpu_state_start": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 125.49 W, 700.00 W, 47, 0x0000000000000000",
+  "gpu_state_end": "NVIDIA H100 80GB HBM3, 590.48.01, 1980 MHz, 1980 MHz, 2619 MHz, 130.10 W, 700.00 W, 50, 0x0000000000000000"
+ }
+}

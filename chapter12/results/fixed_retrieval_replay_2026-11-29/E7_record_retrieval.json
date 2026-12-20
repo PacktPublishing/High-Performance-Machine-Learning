@@ -1,0 +1,3710 @@
+{
+ "hr:131": [
+  {
+   "tool": "search_text",
+   "query": "percentage of EU healthcare movers female compared to national workers",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:348",
+     "score": 0.7745193839073181
+    },
+    {
+     "page_id": "hr:346",
+     "score": 0.7701312303543091
+    },
+    {
+     "page_id": "hr:347",
+     "score": 0.7680901288986206
+    },
+    {
+     "page_id": "hr:422",
+     "score": 0.7411347031593323
+    },
+    {
+     "page_id": "hr:334",
+     "score": 0.7405656576156616
+    }
+   ]
+  }
+ ],
+ "hr:177": [
+  {
+   "tool": "search_text",
+   "query": "targeted policies for workers and economic transformation EU sustainability",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:867",
+     "score": 0.6699389219284058
+    },
+    {
+     "page_id": "hr:170",
+     "score": 0.6652145385742188
+    },
+    {
+     "page_id": "hr:835",
+     "score": 0.6486015319824219
+    },
+    {
+     "page_id": "hr:45",
+     "score": 0.6467021703720093
+    },
+    {
+     "page_id": "hr:636",
+     "score": 0.6463384628295898
+    }
+   ]
+  }
+ ],
+ "cs:155": [
+  {
+   "tool": "search_text",
+   "query": "five key stages of data science life cycle",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:289",
+     "score": 0.6966124773025513
+    },
+    {
+     "page_id": "cs:347",
+     "score": 0.6686272621154785
+    },
+    {
+     "page_id": "cs:288",
+     "score": 0.6518881916999817
+    },
+    {
+     "page_id": "cs:317",
+     "score": 0.5775516033172607
+    },
+    {
+     "page_id": "cs:791",
+     "score": 0.5614216327667236
+    }
+   ]
+  }
+ ],
+ "finance_en:261": [
+  {
+   "tool": "search_text",
+   "query": "stress models for liquidity framework Goldman Sachs",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:445",
+     "score": 0.7077237367630005
+    },
+    {
+     "page_id": "finance_en:443",
+     "score": 0.6280889511108398
+    },
+    {
+     "page_id": "finance_en:2373",
+     "score": 0.6248659491539001
+    },
+    {
+     "page_id": "finance_en:470",
+     "score": 0.5946479439735413
+    },
+    {
+     "page_id": "finance_en:1043",
+     "score": 0.582652747631073
+    }
+   ]
+  }
+ ],
+ "hr:238": [
+  {
+   "tool": "search_text",
+   "query": "key self-employment sectors of EU nationals in 2023",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:482",
+     "score": 0.765332818031311
+    },
+    {
+     "page_id": "hr:409",
+     "score": 0.7438408136367798
+    },
+    {
+     "page_id": "hr:501",
+     "score": 0.6967323422431946
+    },
+    {
+     "page_id": "hr:476",
+     "score": 0.6915059089660645
+    },
+    {
+     "page_id": "hr:483",
+     "score": 0.6906408071517944
+    }
+   ]
+  }
+ ],
+ "hr:220": [
+  {
+   "tool": "search_text",
+   "query": "female employment EU",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:492",
+     "score": 0.689165472984314
+    },
+    {
+     "page_id": "hr:493",
+     "score": 0.6803180575370789
+    },
+    {
+     "page_id": "hr:491",
+     "score": 0.6758983731269836
+    },
+    {
+     "page_id": "hr:60",
+     "score": 0.6653395891189575
+    },
+    {
+     "page_id": "hr:117",
+     "score": 0.6620761156082153
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "employment rate 2023",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:751",
+     "score": 0.6890051364898682
+    },
+    {
+     "page_id": "hr:618",
+     "score": 0.6800659894943237
+    },
+    {
+     "page_id": "hr:758",
+     "score": 0.6729662418365479
+    },
+    {
+     "page_id": "hr:617",
+     "score": 0.6725677251815796
+    },
+    {
+     "page_id": "hr:633",
+     "score": 0.6668269038200378
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "employment growth 2022-2023",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:617",
+     "score": 0.7243009805679321
+    },
+    {
+     "page_id": "hr:618",
+     "score": 0.7150076031684875
+    },
+    {
+     "page_id": "hr:758",
+     "score": 0.7047698497772217
+    },
+    {
+     "page_id": "hr:751",
+     "score": 0.6834682822227478
+    },
+    {
+     "page_id": "hr:619",
+     "score": 0.6817407608032227
+    }
+   ]
+  }
+ ],
+ "hr:156": [
+  {
+   "tool": "search_text",
+   "query": "Native students in the European Union vs. Foreign-born students",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:499",
+     "score": 0.6017251014709473
+    },
+    {
+     "page_id": "hr:756",
+     "score": 0.600059449672699
+    },
+    {
+     "page_id": "hr:498",
+     "score": 0.5973947048187256
+    },
+    {
+     "page_id": "hr:497",
+     "score": 0.595245361328125
+    },
+    {
+     "page_id": "hr:153",
+     "score": 0.5870136022567749
+    }
+   ]
+  }
+ ],
+ "finance_en:48": [
+  {
+   "tool": "search_text",
+   "query": "Bank of America net income 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.7492870092391968
+    },
+    {
+     "page_id": "finance_en:2937",
+     "score": 0.7278544902801514
+    },
+    {
+     "page_id": "finance_en:2874",
+     "score": 0.6465812921524048
+    },
+    {
+     "page_id": "finance_en:2935",
+     "score": 0.6465325951576233
+    },
+    {
+     "page_id": "finance_en:2878",
+     "score": 0.6452970504760742
+    }
+   ]
+  }
+ ],
+ "hr:213": [
+  {
+   "tool": "search_text",
+   "query": "maximum percentage of workers experiencing discrimination in future-oriented, high digital intensity occupations",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:893",
+     "score": 0.6952292323112488
+    },
+    {
+     "page_id": "hr:873",
+     "score": 0.6684308648109436
+    },
+    {
+     "page_id": "hr:898",
+     "score": 0.6426891684532166
+    },
+    {
+     "page_id": "hr:905",
+     "score": 0.642609715461731
+    },
+    {
+     "page_id": "hr:884",
+     "score": 0.6415462493896484
+    }
+   ]
+  }
+ ],
+ "finance_en:87": [
+  {
+   "tool": "search_text",
+   "query": "vesting conditions Performance Share Units government office full career eligibility JPMorgan Chase",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:295",
+     "score": 0.6760104894638062
+    },
+    {
+     "page_id": "finance_en:294",
+     "score": 0.6722179651260376
+    },
+    {
+     "page_id": "finance_en:338",
+     "score": 0.6660101413726807
+    },
+    {
+     "page_id": "finance_en:333",
+     "score": 0.6631463766098022
+    },
+    {
+     "page_id": "finance_en:318",
+     "score": 0.6551918983459473
+    }
+   ]
+  }
+ ],
+ "hr:53": [
+  {
+   "tool": "search_text",
+   "query": "green jobs labour shortages job strain earnings predictability",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:906",
+     "score": 0.6754903793334961
+    },
+    {
+     "page_id": "hr:887",
+     "score": 0.6741337776184082
+    },
+    {
+     "page_id": "hr:888",
+     "score": 0.6685605049133301
+    },
+    {
+     "page_id": "hr:885",
+     "score": 0.6621581315994263
+    },
+    {
+     "page_id": "hr:921",
+     "score": 0.6517667770385742
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "digital-intensive roles job strain earnings predictability",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:884",
+     "score": 0.6350075602531433
+    },
+    {
+     "page_id": "hr:887",
+     "score": 0.6240652203559875
+    },
+    {
+     "page_id": "hr:885",
+     "score": 0.6238205432891846
+    },
+    {
+     "page_id": "hr:898",
+     "score": 0.6195698380470276
+    },
+    {
+     "page_id": "hr:888",
+     "score": 0.6180967092514038
+    }
+   ]
+  }
+ ],
+ "finance_en:229": [
+  {
+   "tool": "search_text",
+   "query": "Bank of America efficiency ratio 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.644153356552124
+    },
+    {
+     "page_id": "finance_en:2937",
+     "score": 0.630264401435852
+    },
+    {
+     "page_id": "finance_en:2890",
+     "score": 0.5872063636779785
+    },
+    {
+     "page_id": "finance_en:2689",
+     "score": 0.584858775138855
+    },
+    {
+     "page_id": "finance_en:2203",
+     "score": 0.583486020565033
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "efficiency ratio Bank of America 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.6191128492355347
+    },
+    {
+     "page_id": "finance_en:2937",
+     "score": 0.6054357290267944
+    },
+    {
+     "page_id": "finance_en:2203",
+     "score": 0.6004639267921448
+    },
+    {
+     "page_id": "finance_en:2335",
+     "score": 0.5837507247924805
+    },
+    {
+     "page_id": "finance_en:2038",
+     "score": 0.5835513472557068
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "efficiency ratio definition Bank of America",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.5159810781478882
+    },
+    {
+     "page_id": "finance_en:2937",
+     "score": 0.5136417150497437
+    },
+    {
+     "page_id": "finance_en:2890",
+     "score": 0.511466383934021
+    },
+    {
+     "page_id": "finance_en:2827",
+     "score": 0.509440541267395
+    },
+    {
+     "page_id": "finance_en:2936",
+     "score": 0.5068314671516418
+    }
+   ]
+  }
+ ],
+ "hr:235": [
+  {
+   "tool": "search_text",
+   "query": "EU union-related policy first and second sections differences",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:1041",
+     "score": 0.5269731283187866
+    },
+    {
+     "page_id": "hr:112",
+     "score": 0.5262699723243713
+    },
+    {
+     "page_id": "hr:1060",
+     "score": 0.523011326789856
+    },
+    {
+     "page_id": "hr:92",
+     "score": 0.5200754404067993
+    },
+    {
+     "page_id": "hr:87",
+     "score": 0.5199660658836365
+    }
+   ]
+  }
+ ],
+ "finance_en:139": [
+  {
+   "tool": "search_text",
+   "query": "Bank of America loan losses due to improved macroeconomic conditions",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2937",
+     "score": 0.579302191734314
+    },
+    {
+     "page_id": "finance_en:2936",
+     "score": 0.5589691400527954
+    },
+    {
+     "page_id": "finance_en:2838",
+     "score": 0.5541932582855225
+    },
+    {
+     "page_id": "finance_en:2443",
+     "score": 0.5526171922683716
+    },
+    {
+     "page_id": "finance_en:1198",
+     "score": 0.5506892204284668
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "provision for credit losses Bank of America",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:397",
+     "score": 0.6724755167961121
+    },
+    {
+     "page_id": "finance_en:45",
+     "score": 0.6367611885070801
+    },
+    {
+     "page_id": "finance_en:2914",
+     "score": 0.6286150813102722
+    },
+    {
+     "page_id": "finance_en:2861",
+     "score": 0.6235738396644592
+    },
+    {
+     "page_id": "finance_en:188",
+     "score": 0.6170133352279663
+    }
+   ]
+  }
+ ],
+ "finance_en:29": [
+  {
+   "tool": "search_text",
+   "query": "inflation and interest rate volatility impact Bank of America credit risk",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2651",
+     "score": 0.6132737398147583
+    },
+    {
+     "page_id": "finance_en:2639",
+     "score": 0.6055221557617188
+    },
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.6032469272613525
+    },
+    {
+     "page_id": "finance_en:2672",
+     "score": 0.596217155456543
+    },
+    {
+     "page_id": "finance_en:2241",
+     "score": 0.5925405025482178
+    }
+   ]
+  }
+ ],
+ "hr:54": [
+  {
+   "tool": "search_text",
+   "query": "percentage of workers in AI-exposed and highly digital occupations with permanent contracts",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:873",
+     "score": 0.6557978391647339
+    },
+    {
+     "page_id": "hr:884",
+     "score": 0.6475971937179565
+    },
+    {
+     "page_id": "hr:883",
+     "score": 0.6277430057525635
+    },
+    {
+     "page_id": "hr:878",
+     "score": 0.6016630530357361
+    },
+    {
+     "page_id": "hr:880",
+     "score": 0.6002344489097595
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "EU average percentage of workers with permanent contracts",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:486",
+     "score": 0.6880064010620117
+    },
+    {
+     "page_id": "hr:394",
+     "score": 0.6832870244979858
+    },
+    {
+     "page_id": "hr:418",
+     "score": 0.6730766892433167
+    },
+    {
+     "page_id": "hr:357",
+     "score": 0.6696754693984985
+    },
+    {
+     "page_id": "hr:485",
+     "score": 0.6688998937606812
+    }
+   ]
+  }
+ ],
+ "cs:46": [
+  {
+   "tool": "search_text",
+   "query": "time complexity O(N) vs O(N\u00b2) scalability comparison",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:441",
+     "score": 0.5871191024780273
+    },
+    {
+     "page_id": "cs:437",
+     "score": 0.527066707611084
+    },
+    {
+     "page_id": "cs:440",
+     "score": 0.5103106498718262
+    },
+    {
+     "page_id": "cs:452",
+     "score": 0.5080779194831848
+    },
+    {
+     "page_id": "cs:470",
+     "score": 0.48643502593040466
+    }
+   ]
+  }
+ ],
+ "finance_en:255": [
+  {
+   "tool": "search_text",
+   "query": "MS&Co. and MSSB registered jurisdictions",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2053",
+     "score": 0.5198259353637695
+    },
+    {
+     "page_id": "finance_en:2271",
+     "score": 0.5113006830215454
+    },
+    {
+     "page_id": "finance_en:1858",
+     "score": 0.4772653579711914
+    },
+    {
+     "page_id": "finance_en:2146",
+     "score": 0.4715236723423004
+    },
+    {
+     "page_id": "finance_en:2044",
+     "score": 0.4708439111709595
+    }
+   ]
+  }
+ ],
+ "hr:266": [
+  {
+   "tool": "search_text",
+   "query": "AROP rate reduction due to housing allowances in 2022 EU countries",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:148",
+     "score": 0.7054351568222046
+    },
+    {
+     "page_id": "hr:509",
+     "score": 0.6302885413169861
+    },
+    {
+     "page_id": "hr:507",
+     "score": 0.6228845715522766
+    },
+    {
+     "page_id": "hr:101",
+     "score": 0.6227617263793945
+    },
+    {
+     "page_id": "hr:534",
+     "score": 0.6206992268562317
+    }
+   ]
+  }
+ ],
+ "finance_en:148": [
+  {
+   "tool": "search_text",
+   "query": "Goldman Sachs or an affiliate purchase a Limited Partner's interest after their death",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:925",
+     "score": 0.6280927658081055
+    },
+    {
+     "page_id": "finance_en:921",
+     "score": 0.6206938028335571
+    },
+    {
+     "page_id": "finance_en:969",
+     "score": 0.6205716729164124
+    },
+    {
+     "page_id": "finance_en:922",
+     "score": 0.6163809299468994
+    },
+    {
+     "page_id": "finance_en:987",
+     "score": 0.6153138875961304
+    }
+   ]
+  }
+ ],
+ "finance_en:64": [
+  {
+   "tool": "search_text",
+   "query": "credit card charge-off ratio exceeding 3.5% in 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:32",
+     "score": 0.6575901508331299
+    },
+    {
+     "page_id": "finance_en:2366",
+     "score": 0.6253980994224548
+    },
+    {
+     "page_id": "finance_en:1252",
+     "score": 0.625110387802124
+    },
+    {
+     "page_id": "finance_en:2903",
+     "score": 0.6241527199745178
+    },
+    {
+     "page_id": "finance_en:174",
+     "score": 0.6209344863891602
+    }
+   ]
+  }
+ ],
+ "cs:72": [
+  {
+   "tool": "search_text",
+   "query": "relational databases vs NoSQL data consistency high-volume transactions",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:762",
+     "score": 0.695183277130127
+    },
+    {
+     "page_id": "cs:759",
+     "score": 0.6637596487998962
+    },
+    {
+     "page_id": "cs:753",
+     "score": 0.6426109075546265
+    },
+    {
+     "page_id": "cs:760",
+     "score": 0.6339817643165588
+    },
+    {
+     "page_id": "cs:789",
+     "score": 0.6293241381645203
+    }
+   ]
+  }
+ ],
+ "cs:19": [
+  {
+   "tool": "search_text",
+   "query": "sandwich-making analogy TCP handshake diagram robot class example procedural and object-oriented programming",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:490",
+     "score": 0.6299713850021362
+    },
+    {
+     "page_id": "cs:195",
+     "score": 0.6183615326881409
+    },
+    {
+     "page_id": "cs:489",
+     "score": 0.596966028213501
+    },
+    {
+     "page_id": "cs:491",
+     "score": 0.5715224742889404
+    },
+    {
+     "page_id": "cs:938",
+     "score": 0.5714018940925598
+    }
+   ]
+  },
+  {
+   "tool": "search_pages",
+   "query": "Figure 4.14 robot class example",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:491",
+     "score": 12.13720703125
+    },
+    {
+     "page_id": "cs:884",
+     "score": 10.8497314453125
+    },
+    {
+     "page_id": "cs:490",
+     "score": 10.79833984375
+    },
+    {
+     "page_id": "cs:344",
+     "score": 10.5194091796875
+    },
+    {
+     "page_id": "cs:259",
+     "score": 10.28759765625
+    }
+   ]
+  }
+ ],
+ "finance_en:73": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup valuation allowances deferred tax assets 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1101",
+     "score": 0.6225409507751465
+    },
+    {
+     "page_id": "finance_en:2698",
+     "score": 0.6216655969619751
+    },
+    {
+     "page_id": "finance_en:1102",
+     "score": 0.6095839738845825
+    },
+    {
+     "page_id": "finance_en:1397",
+     "score": 0.6019546985626221
+    },
+    {
+     "page_id": "finance_en:1374",
+     "score": 0.6000155210494995
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "valuation allowances for deferred tax assets Citigroup 2024 reasons",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2698",
+     "score": 0.6088323593139648
+    },
+    {
+     "page_id": "finance_en:1397",
+     "score": 0.5880850553512573
+    },
+    {
+     "page_id": "finance_en:1103",
+     "score": 0.5876801013946533
+    },
+    {
+     "page_id": "finance_en:1374",
+     "score": 0.5865060091018677
+    },
+    {
+     "page_id": "finance_en:1101",
+     "score": 0.581983745098114
+    }
+   ]
+  }
+ ],
+ "hr:21": [
+  {
+   "tool": "search_text",
+   "query": "adult learning participation rates tertiary-educated vs lower education EU",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:518",
+     "score": 0.7138669490814209
+    },
+    {
+     "page_id": "hr:98",
+     "score": 0.7063949108123779
+    },
+    {
+     "page_id": "hr:653",
+     "score": 0.7062125205993652
+    },
+    {
+     "page_id": "hr:97",
+     "score": 0.6933413743972778
+    },
+    {
+     "page_id": "hr:130",
+     "score": 0.6894581317901611
+    }
+   ]
+  }
+ ],
+ "hr:296": [
+  {
+   "tool": "search_text",
+   "query": "youth unemployment Italy Portugal Romania",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:595",
+     "score": 0.6563143134117126
+    },
+    {
+     "page_id": "hr:591",
+     "score": 0.6480264067649841
+    },
+    {
+     "page_id": "hr:656",
+     "score": 0.6474623084068298
+    },
+    {
+     "page_id": "hr:597",
+     "score": 0.6361551284790039
+    },
+    {
+     "page_id": "hr:481",
+     "score": 0.6312425136566162
+    }
+   ]
+  }
+ ],
+ "finance_en:85": [
+  {
+   "tool": "search_text",
+   "query": "Bank of America commercial real estate office loans risk exposure 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2907",
+     "score": 0.6384701728820801
+    },
+    {
+     "page_id": "finance_en:2247",
+     "score": 0.6163908243179321
+    },
+    {
+     "page_id": "finance_en:2651",
+     "score": 0.609758734703064
+    },
+    {
+     "page_id": "finance_en:2906",
+     "score": 0.6036628484725952
+    },
+    {
+     "page_id": "finance_en:2905",
+     "score": 0.6024457216262817
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "Bank of America consumer loans risk exposure 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2651",
+     "score": 0.6259805560112
+    },
+    {
+     "page_id": "finance_en:2665",
+     "score": 0.6018085479736328
+    },
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.6004694700241089
+    },
+    {
+     "page_id": "finance_en:2893",
+     "score": 0.5994828939437866
+    },
+    {
+     "page_id": "finance_en:2900",
+     "score": 0.5979123115539551
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "credit quality trends Bank of America commercial real estate office loans 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2907",
+     "score": 0.6005574464797974
+    },
+    {
+     "page_id": "finance_en:2662",
+     "score": 0.5982732772827148
+    },
+    {
+     "page_id": "finance_en:2031",
+     "score": 0.5913714170455933
+    },
+    {
+     "page_id": "finance_en:2663",
+     "score": 0.5848531723022461
+    },
+    {
+     "page_id": "finance_en:2659",
+     "score": 0.5825179815292358
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "credit quality trends Bank of America consumer loans 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2336",
+     "score": 0.5931832790374756
+    },
+    {
+     "page_id": "finance_en:2662",
+     "score": 0.5835739374160767
+    },
+    {
+     "page_id": "finance_en:2659",
+     "score": 0.582857608795166
+    },
+    {
+     "page_id": "finance_en:2663",
+     "score": 0.5779863595962524
+    },
+    {
+     "page_id": "finance_en:2900",
+     "score": 0.5760765671730042
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "risk management strategies Bank of America commercial real estate office loans 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2907",
+     "score": 0.6256601214408875
+    },
+    {
+     "page_id": "finance_en:2247",
+     "score": 0.6069773435592651
+    },
+    {
+     "page_id": "finance_en:2827",
+     "score": 0.6064836978912354
+    },
+    {
+     "page_id": "finance_en:2031",
+     "score": 0.5971270203590393
+    },
+    {
+     "page_id": "finance_en:2805",
+     "score": 0.58295738697052
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "risk management strategies Bank of America consumer loans 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2827",
+     "score": 0.643608808517456
+    },
+    {
+     "page_id": "finance_en:2900",
+     "score": 0.6248807907104492
+    },
+    {
+     "page_id": "finance_en:2651",
+     "score": 0.6012408137321472
+    },
+    {
+     "page_id": "finance_en:2368",
+     "score": 0.5940158367156982
+    },
+    {
+     "page_id": "finance_en:1696",
+     "score": 0.5890249609947205
+    }
+   ]
+  }
+ ],
+ "hr:1806": [
+  {
+   "tool": "search_text",
+   "query": "decennial milestone PES Network",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:1048",
+     "score": 0.6252870559692383
+    },
+    {
+     "page_id": "hr:1054",
+     "score": 0.6150749325752258
+    },
+    {
+     "page_id": "hr:1047",
+     "score": 0.5877825021743774
+    },
+    {
+     "page_id": "hr:1040",
+     "score": 0.5660374760627747
+    },
+    {
+     "page_id": "hr:1046",
+     "score": 0.558242678642273
+    }
+   ]
+  }
+ ],
+ "finance_en:65": [
+  {
+   "tool": "search_text",
+   "query": "Goldman Sachs Value at Risk 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:486",
+     "score": 0.6907739639282227
+    },
+    {
+     "page_id": "finance_en:484",
+     "score": 0.6907739639282227
+    },
+    {
+     "page_id": "finance_en:460",
+     "score": 0.6907739639282227
+    },
+    {
+     "page_id": "finance_en:453",
+     "score": 0.6118115186691284
+    },
+    {
+     "page_id": "finance_en:595",
+     "score": 0.5963370203971863
+    }
+   ]
+  }
+ ],
+ "finance_en:2": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup interest rate risk management banking book",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1057",
+     "score": 0.6479686498641968
+    },
+    {
+     "page_id": "finance_en:1752",
+     "score": 0.6422592401504517
+    },
+    {
+     "page_id": "finance_en:1408",
+     "score": 0.6156243681907654
+    },
+    {
+     "page_id": "finance_en:1441",
+     "score": 0.5992023348808289
+    },
+    {
+     "page_id": "finance_en:1058",
+     "score": 0.5964901447296143
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "Citigroup foreign exchange risk management banking book",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1238",
+     "score": 0.5939846634864807
+    },
+    {
+     "page_id": "finance_en:1226",
+     "score": 0.590477705001831
+    },
+    {
+     "page_id": "finance_en:1112",
+     "score": 0.5881423950195312
+    },
+    {
+     "page_id": "finance_en:1274",
+     "score": 0.5818448066711426
+    },
+    {
+     "page_id": "finance_en:1057",
+     "score": 0.5775960087776184
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "impact of interest rate and foreign exchange risks on Citigroup financial metrics",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1056",
+     "score": 0.6553092002868652
+    },
+    {
+     "page_id": "finance_en:1385",
+     "score": 0.644525945186615
+    },
+    {
+     "page_id": "finance_en:1238",
+     "score": 0.6397790908813477
+    },
+    {
+     "page_id": "finance_en:1452",
+     "score": 0.6332465410232544
+    },
+    {
+     "page_id": "finance_en:1718",
+     "score": 0.6246262788772583
+    }
+   ]
+  }
+ ],
+ "hr:75": [
+  {
+   "tool": "search_text",
+   "query": "ILO Convention C189 ratification by EU countries",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:256",
+     "score": 0.5555785298347473
+    },
+    {
+     "page_id": "hr:293",
+     "score": 0.5455063581466675
+    },
+    {
+     "page_id": "hr:681",
+     "score": 0.5362840294837952
+    },
+    {
+     "page_id": "hr:310",
+     "score": 0.5353014469146729
+    },
+    {
+     "page_id": "hr:705",
+     "score": 0.5307602286338806
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "EU countries providing domestic workers same labour and social protection as other workers",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:231",
+     "score": 0.7234251499176025
+    },
+    {
+     "page_id": "hr:275",
+     "score": 0.7173755168914795
+    },
+    {
+     "page_id": "hr:304",
+     "score": 0.716598629951477
+    },
+    {
+     "page_id": "hr:239",
+     "score": 0.7047138214111328
+    },
+    {
+     "page_id": "hr:244",
+     "score": 0.6826106309890747
+    }
+   ]
+  }
+ ],
+ "hr:191": [
+  {
+   "tool": "search_text",
+   "query": "EU young vs. old workers' employment, shortage, higher digital intensity",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:494",
+     "score": 0.7419856786727905
+    },
+    {
+     "page_id": "hr:829",
+     "score": 0.7352049350738525
+    },
+    {
+     "page_id": "hr:819",
+     "score": 0.724960446357727
+    },
+    {
+     "page_id": "hr:818",
+     "score": 0.724168598651886
+    },
+    {
+     "page_id": "hr:822",
+     "score": 0.723379909992218
+    }
+   ]
+  }
+ ],
+ "hr:88": [
+  {
+   "tool": "search_text",
+   "query": "AI-exposed roles permanent employment EU average",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:73",
+     "score": 0.6151809692382812
+    },
+    {
+     "page_id": "hr:136",
+     "score": 0.6104043126106262
+    },
+    {
+     "page_id": "hr:594",
+     "score": 0.604541540145874
+    },
+    {
+     "page_id": "hr:757",
+     "score": 0.6014469861984253
+    },
+    {
+     "page_id": "hr:884",
+     "score": 0.5989434123039246
+    }
+   ]
+  }
+ ],
+ "cs:169": [],
+ "cs:105": [
+  {
+   "tool": "search_text",
+   "query": "Scrum framework roles and key events",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:839",
+     "score": 0.594874382019043
+    },
+    {
+     "page_id": "cs:869",
+     "score": 0.5693039894104004
+    },
+    {
+     "page_id": "cs:812",
+     "score": 0.54224693775177
+    },
+    {
+     "page_id": "cs:814",
+     "score": 0.5397725701332092
+    },
+    {
+     "page_id": "cs:1225",
+     "score": 0.5292597413063049
+    }
+   ]
+  }
+ ],
+ "cs:4": [
+  {
+   "tool": "search_text",
+   "query": "software engineering ethics blockchain applications",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:864",
+     "score": 0.6348135471343994
+    },
+    {
+     "page_id": "cs:1271",
+     "score": 0.6199146509170532
+    },
+    {
+     "page_id": "cs:842",
+     "score": 0.5983749032020569
+    },
+    {
+     "page_id": "cs:1327",
+     "score": 0.5885927677154541
+    },
+    {
+     "page_id": "cs:943",
+     "score": 0.5878533124923706
+    }
+   ]
+  }
+ ],
+ "hr:145": [
+  {
+   "tool": "search_text",
+   "query": "proportion of EU movers with low education levels 2018 to 2023",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:497",
+     "score": 0.7509370446205139
+    },
+    {
+     "page_id": "hr:496",
+     "score": 0.7321583032608032
+    },
+    {
+     "page_id": "hr:505",
+     "score": 0.7237778902053833
+    },
+    {
+     "page_id": "hr:420",
+     "score": 0.7224543690681458
+    },
+    {
+     "page_id": "hr:383",
+     "score": 0.7131537795066833
+    }
+   ]
+  }
+ ],
+ "hr:267": [
+  {
+   "tool": "search_text",
+   "query": "green and digital jobs wage premiums EU scarcity productivity",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:803",
+     "score": 0.7287851572036743
+    },
+    {
+     "page_id": "hr:638",
+     "score": 0.6886572241783142
+    },
+    {
+     "page_id": "hr:773",
+     "score": 0.6813316941261292
+    },
+    {
+     "page_id": "hr:814",
+     "score": 0.6764018535614014
+    },
+    {
+     "page_id": "hr:810",
+     "score": 0.6687095165252686
+    }
+   ]
+  }
+ ],
+ "hr:166": [
+  {
+   "tool": "search_text",
+   "query": "youths aged 15 to 29 employed educated or in training percentage",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:591",
+     "score": 0.6810089349746704
+    },
+    {
+     "page_id": "hr:709",
+     "score": 0.6500926613807678
+    },
+    {
+     "page_id": "hr:618",
+     "score": 0.6408112049102783
+    },
+    {
+     "page_id": "hr:581",
+     "score": 0.6388092041015625
+    },
+    {
+     "page_id": "hr:603",
+     "score": 0.6386822462081909
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "percentage of youths aged 15-29 employed educated or in training",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:591",
+     "score": 0.6621326208114624
+    },
+    {
+     "page_id": "hr:618",
+     "score": 0.6247924566268921
+    },
+    {
+     "page_id": "hr:10",
+     "score": 0.6125473976135254
+    },
+    {
+     "page_id": "hr:709",
+     "score": 0.6067581176757812
+    },
+    {
+     "page_id": "hr:629",
+     "score": 0.6049199104309082
+    }
+   ]
+  }
+ ],
+ "hr:138": [
+  {
+   "tool": "search_text",
+   "query": "digital competencies employment training differences between older and younger workers EU",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:829",
+     "score": 0.7338884472846985
+    },
+    {
+     "page_id": "hr:828",
+     "score": 0.6885228753089905
+    },
+    {
+     "page_id": "hr:827",
+     "score": 0.6873791813850403
+    },
+    {
+     "page_id": "hr:831",
+     "score": 0.6755093336105347
+    },
+    {
+     "page_id": "hr:99",
+     "score": 0.6746745109558105
+    }
+   ]
+  }
+ ],
+ "finance_en:75": [
+  {
+   "tool": "search_text",
+   "query": "Corporate Sustainability Reporting Directive climate risk management",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:62",
+     "score": 0.7140734195709229
+    },
+    {
+     "page_id": "finance_en:2255",
+     "score": 0.6764342784881592
+    },
+    {
+     "page_id": "finance_en:471",
+     "score": 0.6376311182975769
+    },
+    {
+     "page_id": "finance_en:2794",
+     "score": 0.6271257400512695
+    },
+    {
+     "page_id": "finance_en:1078",
+     "score": 0.6247487664222717
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "Goldman Sachs Corporate Sustainability Reporting Directive",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:450",
+     "score": 0.646794319152832
+    },
+    {
+     "page_id": "finance_en:672",
+     "score": 0.6463502645492554
+    },
+    {
+     "page_id": "finance_en:607",
+     "score": 0.6298805475234985
+    },
+    {
+     "page_id": "finance_en:1009",
+     "score": 0.6284530162811279
+    },
+    {
+     "page_id": "finance_en:609",
+     "score": 0.6271716952323914
+    }
+   ]
+  }
+ ],
+ "hr:253": [
+  {
+   "tool": "search_text",
+   "query": "domestic workers EU-27",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:243",
+     "score": 0.6520581245422363
+    },
+    {
+     "page_id": "hr:319",
+     "score": 0.6457086801528931
+    },
+    {
+     "page_id": "hr:244",
+     "score": 0.6405788660049438
+    },
+    {
+     "page_id": "hr:239",
+     "score": 0.6399044990539551
+    },
+    {
+     "page_id": "hr:298",
+     "score": 0.6393907070159912
+    }
+   ]
+  }
+ ],
+ "cs:0": [
+  {
+   "tool": "search_text",
+   "query": "variable name naming conventions Python digit",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:157",
+     "score": 0.5788057446479797
+    },
+    {
+     "page_id": "cs:168",
+     "score": 0.5177580118179321
+    },
+    {
+     "page_id": "cs:78",
+     "score": 0.5020977258682251
+    },
+    {
+     "page_id": "cs:110",
+     "score": 0.4946892261505127
+    },
+    {
+     "page_id": "cs:212",
+     "score": 0.4944380521774292
+    }
+   ]
+  }
+ ],
+ "finance_en:57": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup net income 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1097",
+     "score": 0.6980197429656982
+    },
+    {
+     "page_id": "finance_en:1285",
+     "score": 0.6977337598800659
+    },
+    {
+     "page_id": "finance_en:1099",
+     "score": 0.6898491978645325
+    },
+    {
+     "page_id": "finance_en:1119",
+     "score": 0.6871792674064636
+    },
+    {
+     "page_id": "finance_en:1105",
+     "score": 0.6744698286056519
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "Bank of America net income 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.7492870092391968
+    },
+    {
+     "page_id": "finance_en:2937",
+     "score": 0.7278544902801514
+    },
+    {
+     "page_id": "finance_en:2874",
+     "score": 0.6465812921524048
+    },
+    {
+     "page_id": "finance_en:2935",
+     "score": 0.6465325951576233
+    },
+    {
+     "page_id": "finance_en:2878",
+     "score": 0.6452970504760742
+    }
+   ]
+  }
+ ],
+ "finance_en:239": [
+  {
+   "tool": "search_text",
+   "query": "Liquidity Risk function first line of defense Goldman Sachs",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:431",
+     "score": 0.6214025020599365
+    },
+    {
+     "page_id": "finance_en:1049",
+     "score": 0.6192506551742554
+    },
+    {
+     "page_id": "finance_en:443",
+     "score": 0.6043373346328735
+    },
+    {
+     "page_id": "finance_en:1719",
+     "score": 0.5924639701843262
+    },
+    {
+     "page_id": "finance_en:14",
+     "score": 0.5756903886795044
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "first line of defense Goldman Sachs Liquidity Risk",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1049",
+     "score": 0.6138690710067749
+    },
+    {
+     "page_id": "finance_en:443",
+     "score": 0.5983242988586426
+    },
+    {
+     "page_id": "finance_en:431",
+     "score": 0.5851353406906128
+    },
+    {
+     "page_id": "finance_en:1719",
+     "score": 0.5765732526779175
+    },
+    {
+     "page_id": "finance_en:938",
+     "score": 0.5556270480155945
+    }
+   ]
+  }
+ ],
+ "hr:223": [
+  {
+   "tool": "search_text",
+   "query": "VET employment greater than 90% in the EU",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:651",
+     "score": 0.6859488487243652
+    },
+    {
+     "page_id": "hr:821",
+     "score": 0.6244441270828247
+    },
+    {
+     "page_id": "hr:659",
+     "score": 0.6166412234306335
+    },
+    {
+     "page_id": "hr:818",
+     "score": 0.61376953125
+    },
+    {
+     "page_id": "hr:819",
+     "score": 0.6110430955886841
+    }
+   ]
+  }
+ ],
+ "hr:45": [
+  {
+   "tool": "search_text",
+   "query": "age distribution digital vs green jobs",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:881",
+     "score": 0.7361393570899963
+    },
+    {
+     "page_id": "hr:880",
+     "score": 0.6677228808403015
+    },
+    {
+     "page_id": "hr:928",
+     "score": 0.6355094909667969
+    },
+    {
+     "page_id": "hr:876",
+     "score": 0.6198985576629639
+    },
+    {
+     "page_id": "hr:875",
+     "score": 0.6149632334709167
+    }
+   ]
+  }
+ ],
+ "finance_en:1754": [
+  {
+   "tool": "search_text",
+   "query": "regulatory SLR requirements for the Corporation and its subsidiaries",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:6",
+     "score": 0.6419087648391724
+    },
+    {
+     "page_id": "finance_en:505",
+     "score": 0.6161458492279053
+    },
+    {
+     "page_id": "finance_en:11",
+     "score": 0.6026168465614319
+    },
+    {
+     "page_id": "finance_en:2381",
+     "score": 0.5860866904258728
+    },
+    {
+     "page_id": "finance_en:538",
+     "score": 0.5821617245674133
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "consequences of not meeting SLR requirements",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:813",
+     "score": 0.5558809041976929
+    },
+    {
+     "page_id": "finance_en:11",
+     "score": 0.5479264259338379
+    },
+    {
+     "page_id": "finance_en:505",
+     "score": 0.5433124899864197
+    },
+    {
+     "page_id": "finance_en:923",
+     "score": 0.5360535383224487
+    },
+    {
+     "page_id": "finance_en:984",
+     "score": 0.5347592830657959
+    }
+   ]
+  }
+ ],
+ "finance_en:115": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup funded VIE commitments exposure types",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1213",
+     "score": 0.6366790533065796
+    },
+    {
+     "page_id": "finance_en:1214",
+     "score": 0.6208724975585938
+    },
+    {
+     "page_id": "finance_en:1216",
+     "score": 0.579218864440918
+    },
+    {
+     "page_id": "finance_en:1225",
+     "score": 0.5790726542472839
+    },
+    {
+     "page_id": "finance_en:194",
+     "score": 0.5602623820304871
+    }
+   ]
+  }
+ ],
+ "finance_en:96": [
+  {
+   "tool": "search_text",
+   "query": "Morgan Stanley common stock dividends and preferred stock dividends",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2083",
+     "score": 0.7145452499389648
+    },
+    {
+     "page_id": "finance_en:2091",
+     "score": 0.6815688610076904
+    },
+    {
+     "page_id": "finance_en:2088",
+     "score": 0.6791926622390747
+    },
+    {
+     "page_id": "finance_en:2085",
+     "score": 0.6770774126052856
+    },
+    {
+     "page_id": "finance_en:2087",
+     "score": 0.6699859499931335
+    }
+   ]
+  }
+ ],
+ "finance_en:173": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup RWA standardized approach 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2379",
+     "score": 0.5950721502304077
+    },
+    {
+     "page_id": "finance_en:568",
+     "score": 0.5854756832122803
+    },
+    {
+     "page_id": "finance_en:2889",
+     "score": 0.57865309715271
+    },
+    {
+     "page_id": "finance_en:1408",
+     "score": 0.5732042193412781
+    },
+    {
+     "page_id": "finance_en:1363",
+     "score": 0.5662473440170288
+    }
+   ]
+  }
+ ],
+ "hr:224": [
+  {
+   "tool": "search_text",
+   "query": "EU funds per student 2022",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:652",
+     "score": 0.5892626047134399
+    },
+    {
+     "page_id": "hr:133",
+     "score": 0.5862957239151001
+    },
+    {
+     "page_id": "hr:131",
+     "score": 0.5757157802581787
+    },
+    {
+     "page_id": "hr:136",
+     "score": 0.564439594745636
+    },
+    {
+     "page_id": "hr:574",
+     "score": 0.564193844795227
+    }
+   ]
+  }
+ ],
+ "hr:197": [
+  {
+   "tool": "search_text",
+   "query": "Romania employment rate aged 15 to 24 2020",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:739",
+     "score": 0.6519825458526611
+    },
+    {
+     "page_id": "hr:751",
+     "score": 0.622161865234375
+    },
+    {
+     "page_id": "hr:73",
+     "score": 0.6211223602294922
+    },
+    {
+     "page_id": "hr:571",
+     "score": 0.618221640586853
+    },
+    {
+     "page_id": "hr:784",
+     "score": 0.6168104410171509
+    }
+   ]
+  }
+ ],
+ "cs:1197": [
+  {
+   "tool": "search_text",
+   "query": "prerequisite versions of technologies and tools for Todo application",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:1011",
+     "score": 0.7163907289505005
+    },
+    {
+     "page_id": "cs:1046",
+     "score": 0.6447693109512329
+    },
+    {
+     "page_id": "cs:964",
+     "score": 0.6424683928489685
+    },
+    {
+     "page_id": "cs:1017",
+     "score": 0.6311909556388855
+    },
+    {
+     "page_id": "cs:969",
+     "score": 0.6196351647377014
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "impacts of React Native usage",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:1023",
+     "score": 0.56646728515625
+    },
+    {
+     "page_id": "cs:1020",
+     "score": 0.5639336109161377
+    },
+    {
+     "page_id": "cs:1015",
+     "score": 0.5639030337333679
+    },
+    {
+     "page_id": "cs:1025",
+     "score": 0.5422942638397217
+    },
+    {
+     "page_id": "cs:1260",
+     "score": 0.5417261123657227
+    }
+   ]
+  }
+ ],
+ "hr:50": [
+  {
+   "tool": "search_text",
+   "query": "EU movers vs third-country nationals fixed-term contracts 2023 comparison",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:486",
+     "score": 0.7442448735237122
+    },
+    {
+     "page_id": "hr:352",
+     "score": 0.7375278472900391
+    },
+    {
+     "page_id": "hr:351",
+     "score": 0.7250822186470032
+    },
+    {
+     "page_id": "hr:426",
+     "score": 0.7173985242843628
+    },
+    {
+     "page_id": "hr:412",
+     "score": 0.713003933429718
+    }
+   ]
+  }
+ ],
+ "hr:7": [
+  {
+   "tool": "search_text",
+   "query": "labor productivity growth EU vs US Q4 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:863",
+     "score": 0.7136666774749756
+    },
+    {
+     "page_id": "hr:749",
+     "score": 0.710403323173523
+    },
+    {
+     "page_id": "hr:861",
+     "score": 0.7077529430389404
+    },
+    {
+     "page_id": "hr:767",
+     "score": 0.7032440900802612
+    },
+    {
+     "page_id": "hr:748",
+     "score": 0.6948867440223694
+    }
+   ]
+  }
+ ],
+ "cs:84": [
+  {
+   "tool": "search_text",
+   "query": "Python exception handling specific vs broad except clause debugging effectiveness",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:280",
+     "score": 0.5545163154602051
+    },
+    {
+     "page_id": "cs:277",
+     "score": 0.5123181939125061
+    },
+    {
+     "page_id": "cs:1275",
+     "score": 0.5056542158126831
+    },
+    {
+     "page_id": "cs:782",
+     "score": 0.499904990196228
+    },
+    {
+     "page_id": "cs:787",
+     "score": 0.4955746531486511
+    }
+   ]
+  }
+ ],
+ "finance_en:100": [
+  {
+   "tool": "search_text",
+   "query": "Morgan Stanley Average Management VaR 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2193",
+     "score": 0.6108481884002686
+    },
+    {
+     "page_id": "finance_en:2240",
+     "score": 0.5968985557556152
+    },
+    {
+     "page_id": "finance_en:2203",
+     "score": 0.5889441967010498
+    },
+    {
+     "page_id": "finance_en:2072",
+     "score": 0.5795841217041016
+    },
+    {
+     "page_id": "finance_en:2919",
+     "score": 0.5774783492088318
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "Average Management VaR",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:53",
+     "score": 0.6355968713760376
+    },
+    {
+     "page_id": "finance_en:2239",
+     "score": 0.6159287095069885
+    },
+    {
+     "page_id": "finance_en:52",
+     "score": 0.5864423513412476
+    },
+    {
+     "page_id": "finance_en:2919",
+     "score": 0.5841810703277588
+    },
+    {
+     "page_id": "finance_en:2371",
+     "score": 0.5816759467124939
+    }
+   ]
+  }
+ ],
+ "hr:23": [
+  {
+   "tool": "search_text",
+   "query": "employment conditions digital-intensive occupations EU",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:867",
+     "score": 0.7159258723258972
+    },
+    {
+     "page_id": "hr:891",
+     "score": 0.6504257321357727
+    },
+    {
+     "page_id": "hr:916",
+     "score": 0.647267758846283
+    },
+    {
+     "page_id": "hr:890",
+     "score": 0.6397440433502197
+    },
+    {
+     "page_id": "hr:883",
+     "score": 0.6397320032119751
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "employment conditions green economy-focused occupations EU",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:867",
+     "score": 0.7140582799911499
+    },
+    {
+     "page_id": "hr:43",
+     "score": 0.6381039619445801
+    },
+    {
+     "page_id": "hr:26",
+     "score": 0.6301393508911133
+    },
+    {
+     "page_id": "hr:890",
+     "score": 0.6293230056762695
+    },
+    {
+     "page_id": "hr:28",
+     "score": 0.625786542892456
+    }
+   ]
+  }
+ ],
+ "hr:287": [
+  {
+   "tool": "search_text",
+   "query": "benefits of reasonably priced and good-quality housing facilities",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:144",
+     "score": 0.6039450764656067
+    },
+    {
+     "page_id": "hr:145",
+     "score": 0.5956887006759644
+    },
+    {
+     "page_id": "hr:146",
+     "score": 0.5739983320236206
+    },
+    {
+     "page_id": "hr:152",
+     "score": 0.5651706457138062
+    },
+    {
+     "page_id": "hr:612",
+     "score": 0.5452893376350403
+    }
+   ]
+  }
+ ],
+ "hr:207": [
+  {
+   "tool": "search_text",
+   "query": "Quantitative and Qualitative PES benchmarking structured analysis process differences",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:1045",
+     "score": 0.6005929112434387
+    },
+    {
+     "page_id": "hr:1046",
+     "score": 0.5913741588592529
+    },
+    {
+     "page_id": "hr:1058",
+     "score": 0.5457653999328613
+    },
+    {
+     "page_id": "hr:1042",
+     "score": 0.5249015092849731
+    },
+    {
+     "page_id": "cs:841",
+     "score": 0.5217521786689758
+    }
+   ]
+  }
+ ],
+ "finance_en:274": [
+  {
+   "tool": "search_text",
+   "query": "privacy laws and data breach regulations impact on Wells Fargo",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2398",
+     "score": 0.6187959313392639
+    },
+    {
+     "page_id": "finance_en:2604",
+     "score": 0.612319827079773
+    },
+    {
+     "page_id": "finance_en:2468",
+     "score": 0.6062183380126953
+    },
+    {
+     "page_id": "finance_en:2607",
+     "score": 0.6006628274917603
+    },
+    {
+     "page_id": "finance_en:2563",
+     "score": 0.5917423963546753
+    }
+   ]
+  }
+ ],
+ "finance_en:231": [
+  {
+   "tool": "search_text",
+   "query": "Goldman Sachs government obligations amortized costs December 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:548",
+     "score": 0.6208065748214722
+    },
+    {
+     "page_id": "finance_en:486",
+     "score": 0.6127403378486633
+    },
+    {
+     "page_id": "finance_en:484",
+     "score": 0.6127403378486633
+    },
+    {
+     "page_id": "finance_en:460",
+     "score": 0.6127403378486633
+    },
+    {
+     "page_id": "finance_en:1170",
+     "score": 0.6095181703567505
+    }
+   ]
+  }
+ ],
+ "cs:159": [],
+ "hr:9": [
+  {
+   "tool": "search_text",
+   "query": "factors contributing to variation in per-person training costs across EU countries for renewable energy expansion",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:22",
+     "score": 0.6800218820571899
+    },
+    {
+     "page_id": "hr:827",
+     "score": 0.6365073919296265
+    },
+    {
+     "page_id": "hr:15",
+     "score": 0.6280757188796997
+    },
+    {
+     "page_id": "hr:20",
+     "score": 0.6239914894104004
+    },
+    {
+     "page_id": "hr:25",
+     "score": 0.6225174069404602
+    }
+   ]
+  }
+ ],
+ "finance_en:166": [
+  {
+   "tool": "search_text",
+   "query": "Trust XIII HITS holders vs Trust XIII Common Securities rights appointing removing trustees Bank of America",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2806",
+     "score": 0.701870322227478
+    },
+    {
+     "page_id": "finance_en:2810",
+     "score": 0.6619545221328735
+    },
+    {
+     "page_id": "finance_en:2807",
+     "score": 0.6616643667221069
+    },
+    {
+     "page_id": "finance_en:2808",
+     "score": 0.6590217351913452
+    },
+    {
+     "page_id": "finance_en:2801",
+     "score": 0.6511821746826172
+    }
+   ]
+  }
+ ],
+ "finance_en:260": [
+  {
+   "tool": "search_text",
+   "query": "Wells Fargo dividends subsidiaries federal state laws",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2520",
+     "score": 0.6271014213562012
+    },
+    {
+     "page_id": "finance_en:2428",
+     "score": 0.6034075021743774
+    },
+    {
+     "page_id": "finance_en:2398",
+     "score": 0.5910451412200928
+    },
+    {
+     "page_id": "finance_en:2581",
+     "score": 0.5886013507843018
+    },
+    {
+     "page_id": "finance_en:2468",
+     "score": 0.588371753692627
+    }
+   ]
+  }
+ ],
+ "finance_en:237": [
+  {
+   "tool": "search_text",
+   "query": "benchmarking to market transactions Level 3 monitoring procedures Wells Fargo",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2479",
+     "score": 0.6371039152145386
+    },
+    {
+     "page_id": "finance_en:2430",
+     "score": 0.6066787838935852
+    },
+    {
+     "page_id": "finance_en:2557",
+     "score": 0.5933637619018555
+    },
+    {
+     "page_id": "finance_en:2468",
+     "score": 0.5705252885818481
+    },
+    {
+     "page_id": "finance_en:2334",
+     "score": 0.569097638130188
+    }
+   ]
+  }
+ ],
+ "cs:164": [
+  {
+   "tool": "search_text",
+   "query": "What values do Booleans represent?",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:4",
+     "score": 0.632584810256958
+    },
+    {
+     "page_id": "cs:32",
+     "score": 0.6147215962409973
+    },
+    {
+     "page_id": "cs:327",
+     "score": 0.6073275804519653
+    },
+    {
+     "page_id": "cs:5",
+     "score": 0.6071516871452332
+    },
+    {
+     "page_id": "cs:6",
+     "score": 0.5885192155838013
+    }
+   ]
+  }
+ ],
+ "finance_en:156": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup risk-weighted assets 2024 standardized approach advanced approaches",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2379",
+     "score": 0.6200598478317261
+    },
+    {
+     "page_id": "finance_en:1408",
+     "score": 0.6198350787162781
+    },
+    {
+     "page_id": "finance_en:1352",
+     "score": 0.606296718120575
+    },
+    {
+     "page_id": "finance_en:1419",
+     "score": 0.604521632194519
+    },
+    {
+     "page_id": "finance_en:1238",
+     "score": 0.595718502998352
+    }
+   ]
+  }
+ ],
+ "finance_en:281": [
+  {
+   "tool": "search_text",
+   "query": "Bank of America human capital focus 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2937",
+     "score": 0.584606409072876
+    },
+    {
+     "page_id": "finance_en:2934",
+     "score": 0.5717462301254272
+    },
+    {
+     "page_id": "finance_en:2724",
+     "score": 0.5608092546463013
+    },
+    {
+     "page_id": "finance_en:2849",
+     "score": 0.5579087734222412
+    },
+    {
+     "page_id": "finance_en:2890",
+     "score": 0.5548824667930603
+    }
+   ]
+  }
+ ],
+ "hr:32": [
+  {
+   "tool": "search_text",
+   "query": "age composition of mobile EU citizens in Sweden Slovenia Switzerland 2021 to 2022",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:454",
+     "score": 0.6685028076171875
+    },
+    {
+     "page_id": "hr:460",
+     "score": 0.6568735837936401
+    },
+    {
+     "page_id": "hr:371",
+     "score": 0.6505840420722961
+    },
+    {
+     "page_id": "hr:450",
+     "score": 0.6496321558952332
+    },
+    {
+     "page_id": "hr:458",
+     "score": 0.6469600200653076
+    }
+   ]
+  },
+  {
+   "tool": "search_pages",
+   "query": "age composition of mobile EU citizens in Sweden Slovenia Switzerland 2021 to 2022",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:371",
+     "score": 19.9835205078125
+    },
+    {
+     "page_id": "hr:460",
+     "score": 19.85205078125
+    },
+    {
+     "page_id": "hr:444",
+     "score": 19.8367919921875
+    },
+    {
+     "page_id": "hr:458",
+     "score": 19.7978515625
+    },
+    {
+     "page_id": "hr:377",
+     "score": 19.6412353515625
+    }
+   ]
+  }
+ ],
+ "hr:1812": [
+  {
+   "tool": "search_text",
+   "query": "rate of old-aged people employed",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:821",
+     "score": 0.6752824783325195
+    },
+    {
+     "page_id": "hr:819",
+     "score": 0.6578431129455566
+    },
+    {
+     "page_id": "hr:832",
+     "score": 0.6540672779083252
+    },
+    {
+     "page_id": "hr:823",
+     "score": 0.6448726654052734
+    },
+    {
+     "page_id": "hr:818",
+     "score": 0.6445531845092773
+    }
+   ]
+  }
+ ],
+ "hr:86": [
+  {
+   "tool": "search_text",
+   "query": "gender gap in part-time employment EU movers 2023",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:418",
+     "score": 0.7402338981628418
+    },
+    {
+     "page_id": "hr:365",
+     "score": 0.7314998507499695
+    },
+    {
+     "page_id": "hr:660",
+     "score": 0.7308064103126526
+    },
+    {
+     "page_id": "hr:494",
+     "score": 0.7305753231048584
+    },
+    {
+     "page_id": "hr:491",
+     "score": 0.7287122011184692
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "factors contributing to gender gap in part-time employment",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:851",
+     "score": 0.6871617436408997
+    },
+    {
+     "page_id": "hr:660",
+     "score": 0.6700986623764038
+    },
+    {
+     "page_id": "hr:853",
+     "score": 0.667079508304596
+    },
+    {
+     "page_id": "hr:849",
+     "score": 0.6638472080230713
+    },
+    {
+     "page_id": "hr:850",
+     "score": 0.6636315584182739
+    }
+   ]
+  }
+ ],
+ "hr:192": [
+  {
+   "tool": "search_text",
+   "query": "unemployment in the EU lowest point 2025",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:750",
+     "score": 0.6868659257888794
+    },
+    {
+     "page_id": "hr:74",
+     "score": 0.6786080598831177
+    },
+    {
+     "page_id": "hr:864",
+     "score": 0.6742103099822998
+    },
+    {
+     "page_id": "hr:622",
+     "score": 0.6703689098358154
+    },
+    {
+     "page_id": "hr:704",
+     "score": 0.6565843820571899
+    }
+   ]
+  }
+ ],
+ "hr:196": [
+  {
+   "tool": "search_text",
+   "query": "ICT employment 2030 target EU",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:622",
+     "score": 0.6692294478416443
+    },
+    {
+     "page_id": "hr:638",
+     "score": 0.6604840755462646
+    },
+    {
+     "page_id": "hr:21",
+     "score": 0.6463121771812439
+    },
+    {
+     "page_id": "hr:651",
+     "score": 0.6417523622512817
+    },
+    {
+     "page_id": "hr:623",
+     "score": 0.6359817385673523
+    }
+   ]
+  }
+ ],
+ "hr:81": [
+  {
+   "tool": "search_text",
+   "query": "percentage of individuals with digital skills in Bulgaria",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:548",
+     "score": 0.7033048272132874
+    },
+    {
+     "page_id": "hr:99",
+     "score": 0.618877112865448
+    },
+    {
+     "page_id": "hr:655",
+     "score": 0.6154353022575378
+    },
+    {
+     "page_id": "hr:572",
+     "score": 0.6083189249038696
+    },
+    {
+     "page_id": "hr:716",
+     "score": 0.5967862606048584
+    }
+   ]
+  }
+ ],
+ "cs:74": [
+  {
+   "tool": "search_text",
+   "query": "example database language commands for data control",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:731",
+     "score": 0.6716220378875732
+    },
+    {
+     "page_id": "cs:784",
+     "score": 0.602630615234375
+    },
+    {
+     "page_id": "cs:737",
+     "score": 0.5902619361877441
+    },
+    {
+     "page_id": "cs:730",
+     "score": 0.5878512263298035
+    },
+    {
+     "page_id": "cs:755",
+     "score": 0.5817241668701172
+    }
+   ]
+  }
+ ],
+ "hr:78": [
+  {
+   "tool": "search_text",
+   "query": "Sweden's labor force participation approach",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:1013",
+     "score": 0.6565114259719849
+    },
+    {
+     "page_id": "hr:836",
+     "score": 0.6176075339317322
+    },
+    {
+     "page_id": "hr:687",
+     "score": 0.6154567003250122
+    },
+    {
+     "page_id": "hr:1012",
+     "score": 0.6153234243392944
+    },
+    {
+     "page_id": "hr:681",
+     "score": 0.6145015954971313
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "EU workforce reduction",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:1022",
+     "score": 0.6445603370666504
+    },
+    {
+     "page_id": "hr:1023",
+     "score": 0.6346108913421631
+    },
+    {
+     "page_id": "hr:759",
+     "score": 0.6307073831558228
+    },
+    {
+     "page_id": "hr:452",
+     "score": 0.6296438574790955
+    },
+    {
+     "page_id": "hr:865",
+     "score": 0.6277676820755005
+    }
+   ]
+  }
+ ],
+ "finance_en:81": [
+  {
+   "tool": "search_text",
+   "query": "JPMorgan Chase CIB vs CCB segment performance 2024 revenue and structure changes",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:395",
+     "score": 0.6780056953430176
+    },
+    {
+     "page_id": "finance_en:391",
+     "score": 0.5875478982925415
+    },
+    {
+     "page_id": "finance_en:409",
+     "score": 0.574559211730957
+    },
+    {
+     "page_id": "finance_en:428",
+     "score": 0.5551540851593018
+    },
+    {
+     "page_id": "finance_en:417",
+     "score": 0.5447092056274414
+    }
+   ]
+  }
+ ],
+ "finance_en:45": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup Services and Markets net income 2023",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1097",
+     "score": 0.6993532180786133
+    },
+    {
+     "page_id": "finance_en:1099",
+     "score": 0.6915349960327148
+    },
+    {
+     "page_id": "finance_en:1119",
+     "score": 0.6915033459663391
+    },
+    {
+     "page_id": "finance_en:1285",
+     "score": 0.6802810430526733
+    },
+    {
+     "page_id": "finance_en:1105",
+     "score": 0.6556750535964966
+    }
+   ]
+  }
+ ],
+ "finance_en:147": [
+  {
+   "tool": "search_text",
+   "query": "Citigroup CET1 ratio 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1352",
+     "score": 0.6807131767272949
+    },
+    {
+     "page_id": "finance_en:1374",
+     "score": 0.6716760396957397
+    },
+    {
+     "page_id": "finance_en:1363",
+     "score": 0.659015417098999
+    },
+    {
+     "page_id": "finance_en:1397",
+     "score": 0.6546206474304199
+    },
+    {
+     "page_id": "finance_en:1108",
+     "score": 0.6449460387229919
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "Citigroup leverage ratio 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1430",
+     "score": 0.6641654372215271
+    },
+    {
+     "page_id": "finance_en:1108",
+     "score": 0.6307002305984497
+    },
+    {
+     "page_id": "finance_en:1352",
+     "score": 0.6281815767288208
+    },
+    {
+     "page_id": "finance_en:1441",
+     "score": 0.6269551515579224
+    },
+    {
+     "page_id": "finance_en:1102",
+     "score": 0.6236810684204102
+    }
+   ]
+  }
+ ],
+ "finance_en:230": [
+  {
+   "tool": "search_text",
+   "query": "Morgan Stanley net interest 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2193",
+     "score": 0.6953201293945312
+    },
+    {
+     "page_id": "finance_en:2064",
+     "score": 0.6725695133209229
+    },
+    {
+     "page_id": "finance_en:2203",
+     "score": 0.655753493309021
+    },
+    {
+     "page_id": "finance_en:2258",
+     "score": 0.6532893180847168
+    },
+    {
+     "page_id": "finance_en:2209",
+     "score": 0.6411036252975464
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "Morgan Stanley net interest 2023",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2064",
+     "score": 0.7057150602340698
+    },
+    {
+     "page_id": "finance_en:2193",
+     "score": 0.6907058954238892
+    },
+    {
+     "page_id": "finance_en:2258",
+     "score": 0.666754424571991
+    },
+    {
+     "page_id": "finance_en:2066",
+     "score": 0.6624878644943237
+    },
+    {
+     "page_id": "finance_en:2209",
+     "score": 0.6485798358917236
+    }
+   ]
+  }
+ ],
+ "hr:85": [
+  {
+   "tool": "search_text",
+   "query": "labour market transitions green transition EU sectoral changes skill demands",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:43",
+     "score": 0.7987344264984131
+    },
+    {
+     "page_id": "hr:12",
+     "score": 0.7892884016036987
+    },
+    {
+     "page_id": "hr:32",
+     "score": 0.7553881406784058
+    },
+    {
+     "page_id": "hr:921",
+     "score": 0.7540718913078308
+    },
+    {
+     "page_id": "hr:28",
+     "score": 0.7496930956840515
+    }
+   ]
+  }
+ ],
+ "finance_en:46": [
+  {
+   "tool": "search_text",
+   "query": "CET1 ratio Citigroup 2024 above 12%",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1363",
+     "score": 0.6730378270149231
+    },
+    {
+     "page_id": "finance_en:1352",
+     "score": 0.6675815582275391
+    },
+    {
+     "page_id": "finance_en:1374",
+     "score": 0.631216287612915
+    },
+    {
+     "page_id": "finance_en:1397",
+     "score": 0.6227574944496155
+    },
+    {
+     "page_id": "finance_en:1430",
+     "score": 0.6073452830314636
+    }
+   ]
+  }
+ ],
+ "finance_en:196": [
+  {
+   "tool": "search_text",
+   "query": "GSBE CET1 capital 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1046",
+     "score": 0.5864659547805786
+    },
+    {
+     "page_id": "finance_en:1363",
+     "score": 0.5544326305389404
+    },
+    {
+     "page_id": "finance_en:1352",
+     "score": 0.5478572845458984
+    },
+    {
+     "page_id": "finance_en:8",
+     "score": 0.5457803606987
+    },
+    {
+     "page_id": "finance_en:565",
+     "score": 0.5305212736129761
+    }
+   ]
+  }
+ ],
+ "hr:94": [
+  {
+   "tool": "search_text",
+   "query": "Benchlearning initiative public employment services Europe advancement modernization",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:1045",
+     "score": 0.6507043838500977
+    },
+    {
+     "page_id": "hr:1029",
+     "score": 0.6471786499023438
+    },
+    {
+     "page_id": "hr:867",
+     "score": 0.6419047713279724
+    },
+    {
+     "page_id": "hr:1050",
+     "score": 0.6350436806678772
+    },
+    {
+     "page_id": "hr:1049",
+     "score": 0.6331379413604736
+    }
+   ]
+  }
+ ],
+ "finance_en:4": [
+  {
+   "tool": "search_text",
+   "query": "mortgage servicing rights valuation techniques Bank of America",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2457",
+     "score": 0.6379662156105042
+    },
+    {
+     "page_id": "finance_en:205",
+     "score": 0.6198243498802185
+    },
+    {
+     "page_id": "finance_en:2525",
+     "score": 0.6099658012390137
+    },
+    {
+     "page_id": "finance_en:1244",
+     "score": 0.6055934429168701
+    },
+    {
+     "page_id": "finance_en:2278",
+     "score": 0.5887102484703064
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "derivatives valuation techniques Bank of America",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2938",
+     "score": 0.6274325847625732
+    },
+    {
+     "page_id": "finance_en:97",
+     "score": 0.6191792488098145
+    },
+    {
+     "page_id": "finance_en:2279",
+     "score": 0.612847089767456
+    },
+    {
+     "page_id": "finance_en:1243",
+     "score": 0.6067122220993042
+    },
+    {
+     "page_id": "finance_en:2478",
+     "score": 0.5869621634483337
+    }
+   ]
+  }
+ ],
+ "hr:171": [
+  {
+   "tool": "search_text",
+   "query": "residual green occupations of interest in the EU27 age group representation before 2021",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:883",
+     "score": 0.6615114808082581
+    },
+    {
+     "page_id": "hr:881",
+     "score": 0.6483849287033081
+    },
+    {
+     "page_id": "hr:4",
+     "score": 0.6315937042236328
+    },
+    {
+     "page_id": "hr:758",
+     "score": 0.6298587322235107
+    },
+    {
+     "page_id": "hr:809",
+     "score": 0.6278509497642517
+    }
+   ]
+  }
+ ],
+ "finance_en:90": [
+  {
+   "tool": "search_text",
+   "query": "Bank of America preferred stock series GG and HH dividend rates and payment dates",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2754",
+     "score": 0.6886869668960571
+    },
+    {
+     "page_id": "finance_en:2758",
+     "score": 0.6840453147888184
+    },
+    {
+     "page_id": "finance_en:2787",
+     "score": 0.6574097871780396
+    },
+    {
+     "page_id": "finance_en:274",
+     "score": 0.6569980382919312
+    },
+    {
+     "page_id": "finance_en:2756",
+     "score": 0.6487431526184082
+    }
+   ]
+  }
+ ],
+ "hr:231": [
+  {
+   "tool": "search_text",
+   "query": "working hours 24-hour home care workers Austria on-call time 128 hours consecutive weeks",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:276",
+     "score": 0.6147068738937378
+    },
+    {
+     "page_id": "hr:277",
+     "score": 0.5771051645278931
+    },
+    {
+     "page_id": "hr:254",
+     "score": 0.5686346292495728
+    },
+    {
+     "page_id": "hr:191",
+     "score": 0.5675026178359985
+    },
+    {
+     "page_id": "hr:245",
+     "score": 0.561791181564331
+    }
+   ]
+  }
+ ],
+ "hr:18": [
+  {
+   "tool": "search_text",
+   "query": "EU mobile workers risk of poverty compared to local workers",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:504",
+     "score": 0.7016401886940002
+    },
+    {
+     "page_id": "hr:512",
+     "score": 0.6987875699996948
+    },
+    {
+     "page_id": "hr:508",
+     "score": 0.6867608428001404
+    },
+    {
+     "page_id": "hr:510",
+     "score": 0.6715956330299377
+    },
+    {
+     "page_id": "hr:383",
+     "score": 0.659826934337616
+    }
+   ]
+  }
+ ],
+ "hr:298": [
+  {
+   "tool": "search_text",
+   "query": "dip in inflow of EU citizens in EFTA countries 2020",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:448",
+     "score": 0.697176456451416
+    },
+    {
+     "page_id": "hr:446",
+     "score": 0.6631855964660645
+    },
+    {
+     "page_id": "hr:453",
+     "score": 0.6437047719955444
+    },
+    {
+     "page_id": "hr:450",
+     "score": 0.6212655305862427
+    },
+    {
+     "page_id": "hr:452",
+     "score": 0.6166234016418457
+    }
+   ]
+  }
+ ],
+ "cs:116": [
+  {
+   "tool": "search_text",
+   "query": "reading and writing files in Python",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:264",
+     "score": 0.7325105667114258
+    },
+    {
+     "page_id": "cs:269",
+     "score": 0.6982802152633667
+    },
+    {
+     "page_id": "cs:345",
+     "score": 0.6962647438049316
+    },
+    {
+     "page_id": "cs:286",
+     "score": 0.6935925483703613
+    },
+    {
+     "page_id": "cs:265",
+     "score": 0.6843124628067017
+    }
+   ]
+  }
+ ],
+ "finance_en:133": [
+  {
+   "tool": "search_text",
+   "query": "Goldman Sachs credit card borrowers FICO score 660 2024",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:1863",
+     "score": 0.6181229948997498
+    },
+    {
+     "page_id": "finance_en:1188",
+     "score": 0.6122263073921204
+    },
+    {
+     "page_id": "finance_en:1187",
+     "score": 0.5785510540008545
+    },
+    {
+     "page_id": "finance_en:602",
+     "score": 0.5775021314620972
+    },
+    {
+     "page_id": "finance_en:2451",
+     "score": 0.5769244432449341
+    }
+   ]
+  }
+ ],
+ "finance_en:235": [
+  {
+   "tool": "search_text",
+   "query": "fair value hierarchy retained securitization residuals",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:100",
+     "score": 0.6086742877960205
+    },
+    {
+     "page_id": "finance_en:2480",
+     "score": 0.5961774587631226
+    },
+    {
+     "page_id": "finance_en:524",
+     "score": 0.5823836326599121
+    },
+    {
+     "page_id": "finance_en:2481",
+     "score": 0.5821397304534912
+    },
+    {
+     "page_id": "finance_en:2485",
+     "score": 0.5782192349433899
+    }
+   ]
+  },
+  {
+   "tool": "search_text",
+   "query": "fair value hierarchy",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "finance_en:2266",
+     "score": 0.6323097944259644
+    },
+    {
+     "page_id": "finance_en:351",
+     "score": 0.6302076578140259
+    },
+    {
+     "page_id": "finance_en:1240",
+     "score": 0.6267979741096497
+    },
+    {
+     "page_id": "finance_en:95",
+     "score": 0.6170705556869507
+    },
+    {
+     "page_id": "finance_en:1150",
+     "score": 0.6041760444641113
+    }
+   ]
+  }
+ ],
+ "hr:180": [
+  {
+   "tool": "search_text",
+   "query": "primary aim STR partnership",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:947",
+     "score": 0.5855028033256531
+    },
+    {
+     "page_id": "finance_en:951",
+     "score": 0.4782959818840027
+    },
+    {
+     "page_id": "finance_en:888",
+     "score": 0.476810097694397
+    },
+    {
+     "page_id": "finance_en:832",
+     "score": 0.476810097694397
+    },
+    {
+     "page_id": "finance_en:479",
+     "score": 0.476810097694397
+    }
+   ]
+  }
+ ],
+ "hr:248": [
+  {
+   "tool": "search_text",
+   "query": "PES network actions labor shortages Memorandum EU leadership",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "hr:1055",
+     "score": 0.6990306377410889
+    },
+    {
+     "page_id": "hr:1034",
+     "score": 0.6836905479431152
+    },
+    {
+     "page_id": "hr:1049",
+     "score": 0.6545442342758179
+    },
+    {
+     "page_id": "hr:1050",
+     "score": 0.644219696521759
+    },
+    {
+     "page_id": "hr:1051",
+     "score": 0.6357694864273071
+    }
+   ]
+  }
+ ],
+ "cs:173": [
+  {
+   "tool": "search_text",
+   "query": "hierarchical inheritance object-oriented programming subclasses",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:252",
+     "score": 0.6273206472396851
+    },
+    {
+     "page_id": "cs:195",
+     "score": 0.6260563135147095
+    },
+    {
+     "page_id": "cs:238",
+     "score": 0.6080096960067749
+    },
+    {
+     "page_id": "cs:253",
+     "score": 0.6065139770507812
+    },
+    {
+     "page_id": "cs:692",
+     "score": 0.6045488119125366
+    }
+   ]
+  }
+ ],
+ "cs:191": [
+  {
+   "tool": "search_text",
+   "query": "Linux file path syntax in Python",
+   "k": 5,
+   "result": [
+    {
+     "page_id": "cs:274",
+     "score": 0.6204562187194824
+    },
+    {
+     "page_id": "cs:965",
+     "score": 0.5553423762321472
+    },
+    {
+     "page_id": "cs:273",
+     "score": 0.5483230948448181
+    },
+    {
+     "page_id": "cs:93",
+     "score": 0.5438225865364075
+    },
+    {
+     "page_id": "cs:350",
+     "score": 0.5398460626602173
+    }
+   ]
+  }
+ ]
+}

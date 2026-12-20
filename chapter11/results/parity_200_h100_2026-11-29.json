@@ -1,0 +1,453 @@
+{
+ "date": "2026-11-29",
+ "item": "Chapter 11, Table 11.15 parity on 256 prompts: FP8 weights against BF16 in vLLM 0.33.0 on the H100",
+ "platform": "GPU cluster, 1 x NVIDIA H100 80GB HBM3; two jobs (natural length; forced 32 positions)",
+ "env": {
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "driver_cuda": "13.1",
+  "vllm": "0.33.0",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.20.2",
+  "flashinfer-python": "0.7.2.post1",
+  "compressed-tensors": "0.17.0",
+  "datasets": "5.2.0",
+  "httpx": "0.28.1",
+  "python": "3.11.18",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "CUDA_HOME": "CUDA 13.0 toolkit (FlashInfer JIT for FP8)",
+  "models": {
+   "google/gemma-2b-it": "96988410cbdaeb8d5093d1ebdc5a8fb563e02bad",
+   "meta-llama/Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "pip_freeze": "parity_200_h100_2026-11-29_pip_freeze.txt"
+ },
+ "method": {
+  "script": "chapter11/parity/parity_200.py (the agreement method of colab/gpu_reference_v3.py, unchanged)",
+  "prompts": "256 unique SQuAD validation contexts from the first 4,000 rows, in order, common.py's template and the chat template rendered as text; the first 22 are the published prompts",
+  "reference": "the BF16 model's greedy continuation (vLLM, max_model_len 2048, prefix caching off, gpu_memory_utilization 0.85)",
+  "agreement": "teacher-forced: prompt + reference tokens scored with prompt_logprobs=1; a position agrees when the reference token has rank 1; BF16 rows score the BF16 model against its own greedy continuation (prefill against decode numerics)",
+  "natural_length": "reference of up to 32 tokens; generation stops at EOS (as published), so short answers give fewer positions",
+  "forced_32_positions": "reference forced to 32 tokens with min_tokens=32; vLLM masks the stop tokens while generating it, so the stop-masked count also accepts a rank-2 reference token behind a stop token (the rule that produced the reference); the unmasked count is reported for completeness",
+  "intervals": "Wilson 95% over positions; prompt-level bootstrap 95% (10,000 resamples of prompts), since positions within a prompt are correlated",
+  "note": "Gemma prompts start with two BOS tokens (the chat template's and the one vLLM adds to text prompts), as in the published runs"
+ },
+ "results": {
+  "natural_length": {
+   "gemma2b_bf16": {
+    "model": "google/gemma-2b-it",
+    "config": "vLLM bf16",
+    "reference": "vLLM BF16 greedy, 32 tokens",
+    "prompt_tokens": {
+     "min": 66,
+     "max": 469,
+     "median": 166
+    },
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 6552,
+     "agree": 6542,
+     "top1_agreement": 0.99847,
+     "wilson95": [
+      0.99719,
+      0.99917
+     ],
+     "prompt_bootstrap95": [
+      0.99751,
+      0.99937
+     ],
+     "prompts_all_positions_agree": 246
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 574,
+     "agree": 574,
+     "top1_agreement": 1.0,
+     "wilson95": [
+      0.99335,
+      1.0
+     ],
+     "prompt_bootstrap95": [
+      1.0,
+      1.0
+     ],
+     "prompts_all_positions_agree": 22
+    }
+   },
+   "gemma2b_fp8": {
+    "model": "google/gemma-2b-it",
+    "config": "vLLM fp8",
+    "reference": "vLLM BF16 greedy, 32 tokens",
+    "prompt_tokens": {
+     "min": 66,
+     "max": 469,
+     "median": 166
+    },
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 6552,
+     "agree": 6460,
+     "top1_agreement": 0.98596,
+     "wilson95": [
+      0.98281,
+      0.98854
+     ],
+     "prompt_bootstrap95": [
+      0.98311,
+      0.98872
+     ],
+     "prompts_all_positions_agree": 178
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 574,
+     "agree": 565,
+     "top1_agreement": 0.98432,
+     "wilson95": [
+      0.97047,
+      0.99173
+     ],
+     "prompt_bootstrap95": [
+      0.97393,
+      0.99314
+     ],
+     "prompts_all_positions_agree": 14
+    }
+   },
+   "llama8b_bf16": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "config": "vLLM bf16",
+    "reference": "vLLM BF16 greedy, 32 tokens",
+    "prompt_tokens": {
+     "min": 88,
+     "max": 481,
+     "median": 187
+    },
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 2379,
+     "agree": 2376,
+     "top1_agreement": 0.99874,
+     "wilson95": [
+      0.9963,
+      0.99957
+     ],
+     "prompt_bootstrap95": [
+      0.99717,
+      1.0
+     ],
+     "prompts_all_positions_agree": 253
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 242,
+     "agree": 241,
+     "top1_agreement": 0.99587,
+     "wilson95": [
+      0.97697,
+      0.99927
+     ],
+     "prompt_bootstrap95": [
+      0.98565,
+      1.0
+     ],
+     "prompts_all_positions_agree": 21
+    }
+   },
+   "llama8b_fp8": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "config": "vLLM fp8",
+    "reference": "vLLM BF16 greedy, 32 tokens",
+    "prompt_tokens": {
+     "min": 88,
+     "max": 481,
+     "median": 187
+    },
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 2379,
+     "agree": 2352,
+     "top1_agreement": 0.98865,
+     "wilson95": [
+      0.98354,
+      0.99219
+     ],
+     "prompt_bootstrap95": [
+      0.98393,
+      0.99305
+     ],
+     "prompts_all_positions_agree": 235
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 242,
+     "agree": 238,
+     "top1_agreement": 0.98347,
+     "wilson95": [
+      0.95828,
+      0.99355
+     ],
+     "prompt_bootstrap95": [
+      0.96629,
+      1.0
+     ],
+     "prompts_all_positions_agree": 19
+    }
+   }
+  },
+  "forced_32_positions": {
+   "gemma2b_min32_bf16": {
+    "model": "google/gemma-2b-it",
+    "config": "vLLM bf16",
+    "reference": "vLLM BF16 greedy, up to 32 tokens, min_tokens=32",
+    "stop_token_ids_masked": [
+     1
+    ],
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 8192,
+     "agree": 7948,
+     "top1_agreement": 0.97021,
+     "wilson95": [
+      0.96631,
+      0.97368
+     ],
+     "prompt_bootstrap95": [
+      0.96765,
+      0.97278
+     ],
+     "prompts_all_positions_agree": 57,
+     "agree_stop_masked": 8173,
+     "top1_agreement_stop_masked": 0.99768,
+     "wilson95_stop_masked": [
+      0.99638,
+      0.99851
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.9967,
+      0.99866
+     ]
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 704,
+     "agree": 684,
+     "top1_agreement": 0.97159,
+     "wilson95": [
+      0.95653,
+      0.98154
+     ],
+     "prompt_bootstrap95": [
+      0.96307,
+      0.98011
+     ],
+     "prompts_all_positions_agree": 6,
+     "agree_stop_masked": 702,
+     "top1_agreement_stop_masked": 0.99716,
+     "wilson95_stop_masked": [
+      0.9897,
+      0.99922
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.9929,
+      1.0
+     ]
+    }
+   },
+   "gemma2b_min32_fp8": {
+    "model": "google/gemma-2b-it",
+    "config": "vLLM fp8",
+    "reference": "vLLM BF16 greedy, up to 32 tokens, min_tokens=32",
+    "stop_token_ids_masked": [
+     1
+    ],
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 8192,
+     "agree": 7816,
+     "top1_agreement": 0.9541,
+     "wilson95": [
+      0.94935,
+      0.95842
+     ],
+     "prompt_bootstrap95": [
+      0.95044,
+      0.95776
+     ],
+     "prompts_all_positions_agree": 34,
+     "agree_stop_masked": 8035,
+     "top1_agreement_stop_masked": 0.98083,
+     "wilson95_stop_masked": [
+      0.97763,
+      0.98359
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.97803,
+      0.98364
+     ]
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 704,
+     "agree": 675,
+     "top1_agreement": 0.95881,
+     "wilson95": [
+      0.94147,
+      0.97117
+     ],
+     "prompt_bootstrap95": [
+      0.94886,
+      0.97017
+     ],
+     "prompts_all_positions_agree": 4,
+     "agree_stop_masked": 692,
+     "top1_agreement_stop_masked": 0.98295,
+     "wilson95_stop_masked": [
+      0.97044,
+      0.99022
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.97585,
+      0.99006
+     ]
+    }
+   },
+   "llama8b_min32_bf16": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "config": "vLLM bf16",
+    "reference": "vLLM BF16 greedy, up to 32 tokens, min_tokens=32",
+    "stop_token_ids_masked": [
+     128001,
+     128008,
+     128009
+    ],
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 8192,
+     "agree": 7618,
+     "top1_agreement": 0.92993,
+     "wilson95": [
+      0.9242,
+      0.93526
+     ],
+     "prompt_bootstrap95": [
+      0.92554,
+      0.93433
+     ],
+     "prompts_all_positions_agree": 11,
+     "agree_stop_masked": 8166,
+     "top1_agreement_stop_masked": 0.99683,
+     "wilson95_stop_masked": [
+      0.99535,
+      0.99783
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.99561,
+      0.99792
+     ]
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 704,
+     "agree": 650,
+     "top1_agreement": 0.9233,
+     "wilson95": [
+      0.90126,
+      0.94074
+     ],
+     "prompt_bootstrap95": [
+      0.90483,
+      0.94176
+     ],
+     "prompts_all_positions_agree": 3,
+     "agree_stop_masked": 702,
+     "top1_agreement_stop_masked": 0.99716,
+     "wilson95_stop_masked": [
+      0.9897,
+      0.99922
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.9929,
+      1.0
+     ]
+    }
+   },
+   "llama8b_min32_fp8": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "config": "vLLM fp8",
+    "reference": "vLLM BF16 greedy, up to 32 tokens, min_tokens=32",
+    "stop_token_ids_masked": [
+     128001,
+     128008,
+     128009
+    ],
+    "all_256_prompts": {
+     "prompts": 256,
+     "positions": 8192,
+     "agree": 7400,
+     "top1_agreement": 0.90332,
+     "wilson95": [
+      0.89673,
+      0.90953
+     ],
+     "prompt_bootstrap95": [
+      0.89783,
+      0.90881
+     ],
+     "prompts_all_positions_agree": 8,
+     "agree_stop_masked": 7884,
+     "top1_agreement_stop_masked": 0.9624,
+     "wilson95_stop_masked": [
+      0.95806,
+      0.96631
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.95825,
+      0.96631
+     ]
+    },
+    "first_22_prompts": {
+     "prompts": 22,
+     "positions": 704,
+     "agree": 634,
+     "top1_agreement": 0.90057,
+     "wilson95": [
+      0.87624,
+      0.92055
+     ],
+     "prompt_bootstrap95": [
+      0.88068,
+      0.92045
+     ],
+     "prompts_all_positions_agree": 2,
+     "agree_stop_masked": 685,
+     "top1_agreement_stop_masked": 0.97301,
+     "wilson95_stop_masked": [
+      0.95823,
+      0.98266
+     ],
+     "prompt_bootstrap95_stop_masked": [
+      0.96449,
+      0.98153
+     ]
+    }
+   }
+  }
+ },
+ "published_for_comparison": {
+  "table_11_15_modal_22_prompts": {
+   "gemma2b_fp8": 0.986,
+   "llama8b_fp8": 0.984
+  },
+  "cluster_2026-11-23_22_prompts": {
+   "gemma2b_fp8": 0.9845,
+   "llama8b_fp8": 0.9835
+  }
+ },
+ "gpu_hours": {
+  "natural_length_part_of_job": "about 0.10 (in the 0.74 GPU-h Chapter 11 job)",
+  "forced_32_job_1": 0.11,
+  "forced_32_job_2_masked": 0.11
+ },
+ "raw_files": "per-prompt counts, references and logs kept with the book sources (not in this repository)"
+}

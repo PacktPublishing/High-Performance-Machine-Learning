@@ -1,18 +1,18 @@
 """Chapter 11 follow-ups on Modal (2026-11-16), after the independent review.
 
-  cd chapter11 && modal run h100/modal_ch11_fixups.py
+  cd chapter11 && modal run h100/modal_onnx_dtensor.py
 
 1. onnx_timing: Code 11.4 timing with outputs kept on the GPU (ONNX Runtime IO binding) next to the earlier
    host-copy timing, and PyTorch with and without copying the logits to the host, so both sides do the same work.
 2. dtensor: the PyTorch half of Code 11.2 on 2 H100s with torchrun (DTensor placements and collective counts).
-Writes results/modal_fixups_<date>.json.
+Writes results/modal_onnx_dtensor_<date>.json.
 """
 import json, os, time
 import modal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.join(HERE, "..")
-app = modal.App("hpml-ch11-fixups")
+app = modal.App("hpml-ch11-onnx-dtensor")
 hf = modal.Volume.from_name("hf-cache", create_if_missing=True)
 SECRETS = [modal.Secret.from_name("huggingface")]
 img = (modal.Image.debian_slim(python_version="3.11")
@@ -79,9 +79,9 @@ def dtensor():
 @app.local_entrypoint()
 def main():
     a, b = onnx_timing.spawn(), dtensor.spawn()
-    out = {"source": "Modal H100 (modal_ch11_fixups.py)", "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
+    out = {"source": "Modal H100 (modal_onnx_dtensor.py)", "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "onnx_timing": a.get(), "dtensor": b.get()}
-    path = os.path.join(CH, "results", f"modal_fixups_{time.strftime('%Y-%m-%d_%H%M')}.json")
+    path = os.path.join(CH, "results", f"modal_onnx_dtensor_{time.strftime('%Y-%m-%d_%H%M')}.json")
     json.dump(out, open(path, "w"), indent=1, default=str)
     print(json.dumps({k: v for k, v in out.items() if k != "onnx_timing"} | {"onnx": {k: v for k, v in out["onnx_timing"].items() if k != "env"}}, indent=1, default=str)[:3000])
     print("saved", path)

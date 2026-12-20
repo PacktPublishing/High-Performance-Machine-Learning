@@ -1,0 +1,388 @@
+{
+ "date": "2026-11-29",
+ "item": "Chapter 12: E7 replay with fixed retrieval; E3 and E7 at the rate between the last passing and the first failing rate",
+ "platform": "GPU cluster, NVIDIA H100 80GB HBM3 (SXM, 700 W): E7 on 1 GPU (retriever colocated), E3 on 2 GPUs (retriever on the second)",
+ "env": {
+  "driver": "590.48.01",
+  "driver_cuda": "13.1",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "server_env": {
+   "vllm": "0.33.0",
+   "torch": "2.14.0+cu130",
+   "transformers": "5.20.2",
+   "flashinfer-python": "0.7.2.post1",
+   "compressed-tensors": "0.17.0",
+   "openai": "3.56.0",
+   "python": "3.11.18"
+  },
+  "retriever_env": {
+   "torch": "2.14.1",
+   "transformers": "5.23.0",
+   "autoawq": "0.2.9",
+   "FlagEmbedding": "1.4.2",
+   "faiss-cpu": "1.16.0",
+   "sentence-transformers": "6.3.0"
+  },
+  "models": {
+   "E7": "Qwen/Qwen3-VL-8B-Instruct-FP8 @ 9cdc6310a8cb770ce18efaf4e9935334512aee45, FP8 KV cache, gpu-memory-utilization 0.80; page retriever TomoroAI/tomoro-ai-colqwen3-embed-4b-awq (compiled, colocated)",
+   "E3": "Qwen/Qwen3-VL-8B-Instruct @ 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b, BF16; page retriever TomoroAI/tomoro-colqwen3-embed-4b FP16 on a second GPU"
+  },
+  "configs": "configs/experiments.yaml (unchanged)",
+  "pip_freeze": [
+   "pip_freeze_server_env.txt",
+   "pip_freeze_retriever_env.txt"
+  ]
+ },
+ "replay": {
+  "script": "replay_fixed_retrieval.py --exp E7 --questions 100",
+  "questions": "100, random.Random(0).sample of the questions answered in at least two of the published 0.5 tasks/s repeats",
+  "runs": {
+   "record": {
+    "tasks": 100,
+    "ok": 100,
+    "wall_s": 203.7,
+    "task_p50_s": 1.7695622444152832,
+    "searches": 130
+   },
+   "replay_a": {
+    "tasks": 100,
+    "ok": 100,
+    "wall_s": 203.3,
+    "task_p50_s": 1.6012530326843262,
+    "searches": 134
+   },
+   "replay_b": {
+    "tasks": 100,
+    "ok": 100,
+    "wall_s": 203.4,
+    "task_p50_s": 1.5598657131195068,
+    "searches": 132
+   },
+   "seq_a": {
+    "tasks": 100,
+    "ok": 100,
+    "wall_s": 158.7,
+    "task_p50_s": 1.5317461490631104,
+    "searches": 134
+   },
+   "seq_b": {
+    "tasks": 100,
+    "ok": 100,
+    "wall_s": 157.5,
+    "task_p50_s": 1.5339558124542236,
+    "searches": 134
+   },
+   "unfixed": {
+    "tasks": 100,
+    "ok": 100,
+    "wall_s": 204.5,
+    "task_p50_s": 1.7511506080627441,
+    "searches": 132
+   }
+  },
+  "retrieval_sources_in_replays": {
+   "replay_a": {
+    "ordinal": 22,
+    "exact": 102,
+    "empty": 2,
+    "last": 8
+   },
+   "replay_b": {
+    "ordinal": 22,
+    "exact": 103,
+    "empty": 1,
+    "last": 6
+   },
+   "seq_a": {
+    "ordinal": 22,
+    "exact": 103,
+    "empty": 1,
+    "last": 8
+   },
+   "seq_b": {
+    "ordinal": 22,
+    "exact": 103,
+    "empty": 1,
+    "last": 8
+   }
+  },
+  "service_requery": {
+   "calls": 130,
+   "identical_results": 130,
+   "different_results": 0,
+   "different_ranking": 0
+  },
+  "agreement": {
+   "replay_a_vs_replay_b": {
+    "questions": 100,
+    "identical": 41,
+    "pct": 41.0,
+    "wilson95_pct": [
+     31.9,
+     50.8
+    ]
+   },
+   "seq_a_vs_seq_b": {
+    "questions": 100,
+    "identical": 91,
+    "pct": 91.0,
+    "wilson95_pct": [
+     83.8,
+     95.2
+    ]
+   },
+   "replay_a_vs_seq_a": {
+    "questions": 100,
+    "identical": 36,
+    "pct": 36.0,
+    "wilson95_pct": [
+     27.3,
+     45.8
+    ]
+   },
+   "record_vs_unfixed": {
+    "questions": 100,
+    "identical": 19,
+    "pct": 19.0,
+    "wilson95_pct": [
+     12.5,
+     27.8
+    ]
+   },
+   "record_vs_replay_a": {
+    "questions": 100,
+    "identical": 19,
+    "pct": 19.0,
+    "wilson95_pct": [
+     12.5,
+     27.8
+    ]
+   },
+   "record_vs_replay_b": {
+    "questions": 100,
+    "identical": 20,
+    "pct": 20.0,
+    "wilson95_pct": [
+     13.3,
+     28.9
+    ]
+   },
+   "published_repeats_pairwise": [
+    {
+     "questions": 60,
+     "identical": 14,
+     "pct": 23.3,
+     "wilson95_pct": [
+      14.4,
+      35.4
+     ]
+    },
+    {
+     "questions": 76,
+     "identical": 11,
+     "pct": 14.5,
+     "wilson95_pct": [
+      8.3,
+      24.1
+     ]
+    },
+    {
+     "questions": 56,
+     "identical": 14,
+     "pct": 25.0,
+     "wilson95_pct": [
+      15.5,
+      37.7
+     ]
+    }
+   ],
+   "published_repeats_pairwise_these_questions": [
+    {
+     "questions": 40,
+     "identical": 10,
+     "pct": 25.0,
+     "wilson95_pct": [
+      14.2,
+      40.2
+     ]
+    },
+    {
+     "questions": 45,
+     "identical": 10,
+     "pct": 22.2,
+     "wilson95_pct": [
+      12.5,
+      36.3
+     ]
+    },
+    {
+     "questions": 29,
+     "identical": 6,
+     "pct": 20.7,
+     "wilson95_pct": [
+      9.8,
+      38.4
+     ]
+    }
+   ],
+   "record_vs_published": [
+    {
+     "questions": 78,
+     "identical": 18,
+     "pct": 23.1,
+     "wilson95_pct": [
+      15.1,
+      33.6
+     ]
+    },
+    {
+     "questions": 62,
+     "identical": 17,
+     "pct": 27.4,
+     "wilson95_pct": [
+      17.9,
+      39.6
+     ]
+    },
+    {
+     "questions": 67,
+     "identical": 15,
+     "pct": 22.4,
+     "wilson95_pct": [
+      14.1,
+      33.7
+     ]
+    }
+   ],
+   "replay_a_vs_published": [
+    {
+     "questions": 78,
+     "identical": 16,
+     "pct": 20.5,
+     "wilson95_pct": [
+      13.0,
+      30.8
+     ]
+    },
+    {
+     "questions": 62,
+     "identical": 8,
+     "pct": 12.9,
+     "wilson95_pct": [
+      6.7,
+      23.4
+     ]
+    },
+    {
+     "questions": 67,
+     "identical": 10,
+     "pct": 14.9,
+     "wilson95_pct": [
+      8.3,
+      25.3
+     ]
+    }
+   ]
+  },
+  "reading": [
+   "The retrieval service is deterministic: the 130 recorded search calls sent again returned identical results (130 of 130).",
+   "Two runs with the live service at 0.5 tasks/s agreed on 19% of answers (Wilson 95% 12.5-27.8%), as the published E7 repeats (20.3%).",
+   "Two replays with retrieval fixed at 0.5 tasks/s agreed on 41% (31.9-50.8%). The increase comes from the replay rule, which returns the recorded result to a search whose query differs from the recorded one (about 24% of the searches in each replay), not from a nondeterministic service.",
+   "Two replays with retrieval fixed and one task at a time agreed on 91% (83.8-95.2%): most of the variation comes from the generator when tasks share batches (FP8 weights and KV cache, default kernels)."
+  ]
+ },
+ "knees": {
+  "published_sweep": {
+   "E3": {
+    "4.0": "1.00, 1.00, 1.00 met (pass)",
+    "8.0": "0.005, 0.011, 0.012 met (fail)"
+   },
+   "E7": {
+    "4.0": "1.00, 1.00, 1.00 (pass)",
+    "8.0": "0.103, 0.059, 0.043 (fail)"
+   },
+   "goodput_published": {
+    "E3": 4.0,
+    "E7": 4.0
+   }
+  },
+  "method": "loadgen_agent.run_rate and summarize unchanged (600 s of arrivals, 60 s warm-up excluded, seeds 1234 + repeat, 20 s task objective, >= 90% of tasks in all 3 repeats); fresh server per job",
+  "E3": {
+   "rate_tasks_per_s": 6.0,
+   "met_objective": [
+    0.966,
+    0.9699,
+    0.9857
+   ],
+   "passes_all_repeats": true,
+   "task_p50_s": [
+    8.35,
+    8.58,
+    7.8
+   ],
+   "task_p95_s": [
+    18.29,
+    18.41,
+    16.51
+   ],
+   "steps": [
+    4.21,
+    4.17,
+    4.16
+   ],
+   "hit_rate_pct": [
+    70.8,
+    70.6,
+    70.7
+   ],
+   "tasks": [
+    3263,
+    3324,
+    3227
+   ]
+  },
+  "E7": {
+   "rate_tasks_per_s": 6.0,
+   "met_objective": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "passes_all_repeats": true,
+   "task_p50_s": [
+    5.75,
+    5.73,
+    5.19
+   ],
+   "task_p95_s": [
+    12.22,
+    11.98,
+    11.36
+   ],
+   "steps": [
+    4.25,
+    4.23,
+    4.19
+   ],
+   "hit_rate_pct": [
+    70.8,
+    71.0,
+    71.3
+   ],
+   "tasks": [
+    3263,
+    3324,
+    3227
+   ]
+  },
+  "goodput_resolved": {
+   "E3": ">= 6 tasks/s (6 passes, 8 fails)",
+   "E7": ">= 6 tasks/s (6 passes, 8 fails)"
+  }
+ },
+ "gpu_hours": {
+  "E7_job": 1.05,
+  "E3_job_2_gpus": 1.15
+ },
+ "raw_files": "server and retriever logs kept with the book sources (not in this repository)"
+}

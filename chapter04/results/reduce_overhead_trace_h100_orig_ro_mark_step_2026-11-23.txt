@@ -43,17 +43,17 @@ W1123 17:23:34.484000 1125027 site-packages/torch/_inductor/cudagraph_utils.py:4
 [W1123 17:23:34.837956619 Module.cpp:208] symbolizing C++ stack trace for exception; if this hangs, rerun with TORCH_DISABLE_ADDR2LINE=1...
 
 Traceback (most recent call last):
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 157, in <module>
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 157, in <module>
     main()
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 120, in main
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 120, in main
     return child(*a.child)
            ^^^^^^^^^^^^^^^
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 94, in child
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 94, in child
     measure("result", model, cache_implementation="static", **off)
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/../../case_study/experiments.py", line 191, in measure
+  File "<project>/chapter04/chapter04/scripts/../../case_study/experiments.py", line 191, in measure
     gen(m, cfg.NEW_TOKENS, **kw)()          # first call: includes any compilation
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/../../case_study/experiments.py", line 184, in <lambda>
+  File "<project>/chapter04/chapter04/scripts/../../case_study/experiments.py", line 184, in <lambda>
     return lambda: m.generate(**inputs, max_new_tokens=n, min_new_tokens=n, do_sample=False,
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/tmp/job/py/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
@@ -71,7 +71,7 @@ Traceback (most recent call last):
   File "/tmp/job/py/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
     return forward_call(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/bv_projects/bv_ch4/chapter04/scripts/reduce_overhead_retest.py", line 92, in fwd
+  File "<project>/chapter04/chapter04/scripts/reduce_overhead_retest.py", line 92, in fwd
     return compiled(*a, **k)
            ^^^^^^^^^^^^^^^^^
   File "/tmp/job/py/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1261, in compile_wrapper

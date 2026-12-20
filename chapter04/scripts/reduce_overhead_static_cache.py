@@ -1,4 +1,4 @@
-"""Chapter 4: re-test of torch.compile(mode="reduce-overhead") on a hand-compiled forward with a static cache.
+"""Chapter 4: torch.compile(mode="reduce-overhead") on a hand-compiled forward with a static cache.
 
 Uses the case study's decode setup (case_study/experiments.py: Gemma-2B-IT in FP16, 512-token prompt,
 20 new tokens, greedy). Decode time per token = (time for 20 tokens - time for 1 token) / 19, each
@@ -7,8 +7,8 @@ time the median of 10 generate() calls after 2 warm-up calls.
 Every variant runs in its own child interpreter, so a native crash (SIGSEGV) in one variant is recorded
 as an error with its trace and does not stop the others.
 
-    python reduce_overhead_retest.py --out result.json [--variants eager_dynamic,reduce_overhead,...]
-    python reduce_overhead_retest.py --child <variant> <out.json>      # used internally
+    python reduce_overhead_static_cache.py --out result.json [--variants eager_dynamic,reduce_overhead,...]
+    python reduce_overhead_static_cache.py --child <variant> <out.json>      # used internally
 
 Variants:
     eager_dynamic          eager, dynamic cache (Table 4.1 row 1)

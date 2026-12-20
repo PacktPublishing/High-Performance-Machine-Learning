@@ -1,0 +1,186 @@
+{
+ "title": "Chapter 8: KV cache capacity against the bytes-per-token formula, and Little's law at the capacity load",
+ "date": "2026-11-29",
+ "script": "chapter08/kv_littles_law.py",
+ "environment": {
+  "gpu": "1 x NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "cuda_runtime_torch": "13.0",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "python": "3.11.18",
+  "torch": "2.14.0",
+  "vllm": "0.33.0",
+  "transformers": "5.20.2",
+  "aiohttp": "3.14.5",
+  "flashinfer-python": "0.7.2.post1",
+  "pip_freeze": "kv_littles_law_h100_2026-11-29_pip_freeze.txt",
+  "gpu_state_start": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 71.64 W, 700.00 W, 28, 0x0000000000000001",
+  "gpu_state_end": "NVIDIA H100 80GB HBM3, 590.48.01, 345 MHz, 1980 MHz, 2619 MHz, 74.75 W, 700.00 W, 41, 0x0000000000000001",
+  "query": "name, driver_version, clocks.current.sm, clocks.max.sm, clocks.current.memory, power.draw, power.limit, temperature.gpu, clocks_event_reasons.active"
+ },
+ "model": {
+  "id": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dtype": "bfloat16"
+ },
+ "prediction_written_before_run": {
+  "bytes_per_token": 131072,
+  "kv_cache_tokens": "410,000-420,000 (assumed 4-5 GiB for activations and CUDA graphs)",
+  "sequences": {
+   "1024": 400,
+   "4096": 100,
+   "8192": 50,
+   "16384": 25,
+   "32768": 12
+  },
+  "little_law": "about 120 in flight at 48 req/s, measured within 5% of lambda x W"
+ },
+ "capacity": {
+  "method": "One server (--max-model-len 32832, --max-num-seqs 1024, prefix caching off, default --gpu-memory-utilization 0.9). Per context L, 1.25 x (KV tokens / L) requests sent at once, each L-64 random token ids (distinct, no shared blocks) plus 64 output tokens with ignore_eos, so every sequence ends at L tokens. /metrics sampled every 100 ms (num_requests_running, num_requests_waiting, kv_cache_usage_perc, num_preemptions).",
+  "vllm_args": [
+   "--revision",
+   "0e9e39f249a16976918f6564b8830bc894c89659",
+   "--dtype",
+   "bfloat16",
+   "--max-model-len",
+   "32832",
+   "--max-num-seqs",
+   "1024",
+   "--no-enable-prefix-caching"
+  ],
+  "bytes_per_token_formula": 131072,
+  "kv_cache_memory_gib_startup": 55.21,
+  "model_weights_gib_startup": 15.0,
+  "kv_cache_tokens_formula": 452280,
+  "kv_cache_tokens_startup": 452240,
+  "attention_backend": "FLASH_ATTN",
+  "max_num_batched_tokens": 8192,
+  "cuda_graph_pool_gib": 0.45,
+  "startup_lines": [
+   "0 [startup.py:96] non-default args: {'model_tag': 'meta-llama/Llama-3.1-8B-Instruct', 'port': 56695, 'model': 'meta-llama/Llama-3.1-8B-Instruct', 'dtype': 'bfloat16', 'revision': '0e9e39f249a16976918f6564b8830bc894c89659', 'max_model_len': 32832, 'enable_prefix_caching': False, 'max_num_seqs': 1024}",
+   "(APIServer pid=2751836) INFO 11-29 23:09:21 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.",
+   ", gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+   "(EngineCore pid=2752465) INFO 11-29 23:09:38 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+   "(EngineCore pid=2752465) INFO 11-29 23:10:23 [model_runner.py:428] Model loading took 15.0 GiB memory and 46.765924 seconds",
+   "(EngineCore pid=2752465) INFO 11-29 23:10:23 [utils.py:381] Using LBNHC KV cache layout.",
+   "(EngineCore pid=2752465) INFO 11-29 23:10:49 [gpu_worker.py:772] Available KV cache memory: 55.21 GiB",
+   "v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9084 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9316. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+   "(EngineCore pid=2752465) INFO 11-29 23:10:49 [kv_cache_utils.py:1147] GPU KV cache size: 452,240 tokens, Maximum concurrency for 32,832 tokens per request: 13.77x",
+   "(EngineCore pid=2752465) INFO 11-29 23:11:02 [gpu_worker.py:1003] CUDA graph pool memory: 0.45 GiB (actual), 0.92 GiB (estimated), difference: 0.47 GiB (104.3%).",
+   "96 GiB for peak activation, and 0.45 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=58636614104` (54.61 GiB) to fit into requested memory, or `--kv-cache-memory=64682333696` (60.24 GiB) to fully utilize gpu memory. Current kv cache memory in use is 55.21 GiB."
+  ],
+  "contexts": [
+   {
+    "context_tokens": 1024,
+    "formula_sequences": 441.7,
+    "startup_kv_tokens_over_L": 441.6,
+    "requests_sent": 553,
+    "peak_running_before_first_preemption": 454.0,
+    "peak_running": 454.0,
+    "preemptions": 4.0,
+    "first_preemption_s": 11.37,
+    "peak_kv_usage_pct": 99.9,
+    "all_completed": true,
+    "wall_s": 15.4
+   },
+   {
+    "context_tokens": 4096,
+    "formula_sequences": 110.4,
+    "startup_kv_tokens_over_L": 110.4,
+    "requests_sent": 139,
+    "peak_running_before_first_preemption": 111.0,
+    "peak_running": 111.0,
+    "preemptions": 1.0,
+    "first_preemption_s": 11.93,
+    "peak_kv_usage_pct": 99.9,
+    "all_completed": true,
+    "wall_s": 16.0
+   },
+   {
+    "context_tokens": 8192,
+    "formula_sequences": 55.2,
+    "startup_kv_tokens_over_L": 55.2,
+    "requests_sent": 70,
+    "peak_running_before_first_preemption": 55.0,
+    "peak_running": 55.0,
+    "preemptions": 0.0,
+    "first_preemption_s": null,
+    "peak_kv_usage_pct": 99.4,
+    "all_completed": true,
+    "wall_s": 17.1
+   },
+   {
+    "context_tokens": 16384,
+    "formula_sequences": 27.6,
+    "startup_kv_tokens_over_L": 27.6,
+    "requests_sent": 35,
+    "peak_running_before_first_preemption": 27.0,
+    "peak_running": 27.0,
+    "preemptions": 0.0,
+    "first_preemption_s": null,
+    "peak_kv_usage_pct": 97.7,
+    "all_completed": true,
+    "wall_s": 19.2
+   },
+   {
+    "context_tokens": 32768,
+    "formula_sequences": 13.8,
+    "startup_kv_tokens_over_L": 13.8,
+    "requests_sent": 18,
+    "peak_running_before_first_preemption": 13.0,
+    "peak_running": 13.0,
+    "preemptions": 0.0,
+    "first_preemption_s": null,
+    "peak_kv_usage_pct": 94.1,
+    "all_completed": true,
+    "wall_s": 23.8
+   }
+  ]
+ },
+ "littles_law": {
+  "method": "Chapter 8 load-study settings (--max-model-len 2048, prefix caching off), loadgen.py, 512-token prompts, 128 output tokens (ignore_eos), Poisson arrivals at 48 req/s: 60 s warm-up, then 120 s (5,760 requests). Requests in the system = num_requests_running + num_requests_waiting sampled every 100 ms from 10 s after the start to the last arrival; W from the client (mean E2E) and from the server histogram vllm:e2e_request_latency_seconds.",
+  "vllm_args": [
+   "--revision",
+   "0e9e39f249a16976918f6564b8830bc894c89659",
+   "--dtype",
+   "bfloat16",
+   "--max-model-len",
+   "2048",
+   "--no-enable-prefix-caching"
+  ],
+  "offered_rate_req_s": 48,
+  "arrival_rate_sent": 47.22,
+  "completed": 5760,
+  "failed": 0,
+  "within_objectives_pct": 100.0,
+  "ttft_p99_ms": 172.8,
+  "tpot_p99_ms": 34.31,
+  "w_client_s": 2.963,
+  "w_server_s": 2.96,
+  "mean_running": 140.6,
+  "mean_waiting": 0.0,
+  "mean_in_system": 140.6,
+  "median_in_system": 136.0,
+  "lambda_x_w_client": 139.9,
+  "lambda_x_w_server": 139.8,
+  "measured_over_lambda_w": 1.005,
+  "window_s": [
+   10,
+   122.0
+  ],
+  "samples": 1119,
+  "startup_lines": [
+   "699) INFO 11-29 23:13:03 [startup.py:96] non-default args: {'model_tag': 'meta-llama/Llama-3.1-8B-Instruct', 'port': 44085, 'model': 'meta-llama/Llama-3.1-8B-Instruct', 'dtype': 'bfloat16', 'revision': '0e9e39f249a16976918f6564b8830bc894c89659', 'max_model_len': 2048, 'enable_prefix_caching': False}",
+   "(APIServer pid=2756699) INFO 11-29 23:13:03 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=8192.",
+   ", gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)",
+   "(EngineCore pid=2756905) INFO 11-29 23:13:17 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+   "(EngineCore pid=2756905) INFO 11-29 23:13:22 [model_runner.py:428] Model loading took 15.0 GiB memory and 5.508992 seconds",
+   "(EngineCore pid=2756905) INFO 11-29 23:13:22 [utils.py:381] Using LBNHC KV cache layout.",
+   "(EngineCore pid=2756905) INFO 11-29 23:13:40 [gpu_worker.py:772] Available KV cache memory: 55.21 GiB",
+   "v0.21.0). The current --gpu-memory-utilization=0.9200 is equivalent to --gpu-memory-utilization=0.9084 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9316. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.",
+   "(EngineCore pid=2756905) INFO 11-29 23:13:40 [kv_cache_utils.py:1147] GPU KV cache size: 452,240 tokens, Maximum concurrency for 2,048 tokens per request: 220.82x",
+   "(EngineCore pid=2756905) INFO 11-29 23:13:46 [gpu_worker.py:1003] CUDA graph pool memory: 0.45 GiB (actual), 0.92 GiB (estimated), difference: 0.47 GiB (104.3%).",
+   "96 GiB for peak activation, and 0.45 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=58636614104` (54.61 GiB) to fit into requested memory, or `--kv-cache-memory=64682333696` (60.24 GiB) to fully utilize gpu memory. Current kv cache memory in use is 55.21 GiB."
+  ]
+ }
+}

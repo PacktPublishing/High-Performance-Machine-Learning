@@ -1,8 +1,9 @@
 """Shared helpers for the Chapter 11 case study.
 
-Prompts: the 32 RAG prompts of up to 512 tokens from the Chapter 8 workload (JSONL with a "prompt" field).
-If that file is not available, build_prompts() makes 32 RAG-style prompts from SQuAD validation contexts so the
-scripts can run on their own. The Hugging Face token is read from the environment (HF_TOKEN), which Modal and
+Prompts: up to N_PROMPTS RAG prompts of up to 512 tokens from the Chapter 8 workload (JSONL with a "prompt" field).
+If that file is not available, build_prompts() makes one RAG-style prompt per distinct context in the first 400
+SQuAD validation rows, so the scripts can run on their own. Those rows hold 22 distinct contexts, so it returns
+22 prompts, fewer than N_PROMPTS (32); the case-study results use these 22 prompts. The Hugging Face token is read from the environment (HF_TOKEN), which Modal and
 Colab provide from their secret stores; it is never written into code or results.
 """
 import json, os, platform, subprocess, sys, time

@@ -1,0 +1,226 @@
+{
+ "rows": [
+  {
+   "model": "Llama-3.1-8B",
+   "variant": "base",
+   "run": "llama-3.1-8b-base",
+   "items": 1000,
+   "em": 35.7,
+   "f1": 47.42,
+   "contain": 47.2,
+   "pred_words_mean": 3.67
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "variant": "LoRA r=16",
+   "run": "llama-3.1-8b-lora-r16-s0-H100",
+   "items": 1000,
+   "em": 62.1,
+   "f1": 76.9,
+   "contain": 68.1,
+   "pred_words_mean": 2.23,
+   "vs_base_pp": {
+    "em": [
+     26.4,
+     1.73
+    ],
+    "f1": [
+     29.48,
+     1.55
+    ],
+    "contain": [
+     20.9,
+     1.74
+    ]
+   }
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "variant": "LoRA r=16 + 10% general",
+   "run": "llama-3.1-8b-lora-r16-mix-s0-H100",
+   "items": 1000,
+   "em": 61.7,
+   "f1": 76.79,
+   "contain": 68.0,
+   "pred_words_mean": 2.2,
+   "vs_base_pp": {
+    "em": [
+     26.0,
+     1.72
+    ],
+    "f1": [
+     29.37,
+     1.53
+    ],
+    "contain": [
+     20.8,
+     1.72
+    ]
+   }
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "variant": "QLoRA r=16",
+   "run": "llama-3.1-8b-qlora-r16-s0-H100",
+   "items": 1000,
+   "em": 62.1,
+   "f1": 76.71,
+   "contain": 68.6,
+   "pred_words_mean": 2.18,
+   "vs_base_pp": {
+    "em": [
+     26.4,
+     1.73
+    ],
+    "f1": [
+     29.29,
+     1.55
+    ],
+    "contain": [
+     21.4,
+     1.75
+    ]
+   }
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "variant": "Full FT (2 H100, merged; the 65.6% run of the text)",
+   "run": "llama-3.1-8b-full-s0-H100x2-p2eval-merged",
+   "items": 1000,
+   "em": 65.6,
+   "f1": 80.4,
+   "contain": 72.2,
+   "pred_words_mean": 2.3,
+   "vs_base_pp": {
+    "em": [
+     29.9,
+     1.76
+    ],
+    "f1": [
+     32.98,
+     1.55
+    ],
+    "contain": [
+     25.0,
+     1.75
+    ]
+   }
+  },
+  {
+   "model": "Gemma-2B",
+   "variant": "base",
+   "run": "gemma-2b-base",
+   "items": 1000,
+   "em": 0.1,
+   "f1": 6.24,
+   "contain": 19.1,
+   "pred_words_mean": 19.63
+  },
+  {
+   "model": "Gemma-2B",
+   "variant": "LoRA r=16",
+   "run": "gemma-2b-lora-r16-s0-H100",
+   "items": 1000,
+   "em": 52.7,
+   "f1": 66.73,
+   "contain": 59.4,
+   "pred_words_mean": 2.22,
+   "vs_base_pp": {
+    "em": [
+     52.6,
+     1.59
+    ],
+    "f1": [
+     60.49,
+     1.36
+    ],
+    "contain": [
+     40.3,
+     1.91
+    ]
+   }
+  },
+  {
+   "model": "Gemma-2B",
+   "variant": "QLoRA r=16",
+   "run": "gemma-2b-qlora-r16-s0-H100",
+   "items": 1000,
+   "em": 50.1,
+   "f1": 65.78,
+   "contain": 59.2,
+   "pred_words_mean": 2.41,
+   "vs_base_pp": {
+    "em": [
+     50.0,
+     1.59
+    ],
+    "f1": [
+     59.53,
+     1.34
+    ],
+    "contain": [
+     40.1,
+     1.9
+    ]
+   }
+  },
+  {
+   "model": "Gemma-2B",
+   "variant": "Full FT",
+   "run": "gemma-2b-full-r16-s0-H100",
+   "items": 1000,
+   "em": 55.2,
+   "f1": 69.25,
+   "contain": 60.8,
+   "pred_words_mean": 2.23,
+   "vs_base_pp": {
+    "em": [
+     55.1,
+     1.58
+    ],
+    "f1": [
+     63.01,
+     1.32
+    ],
+    "contain": [
+     41.7,
+     1.9
+    ]
+   }
+  },
+  {
+   "model": "Gemma-2B",
+   "variant": "LoRA r=16, answer-only loss",
+   "run": "gemma-2b-lora-r16-ansloss-s0-H100",
+   "items": 1000,
+   "em": 58.7,
+   "f1": 71.82,
+   "contain": 64.4,
+   "pred_words_mean": 2.25,
+   "vs_base_pp": {
+    "em": [
+     58.6,
+     1.56
+    ],
+    "f1": [
+     65.58,
+     1.28
+    ],
+    "contain": [
+     45.3,
+     1.8
+    ]
+   }
+  }
+ ],
+ "n_items": 1000,
+ "metrics": {
+  "exact_match": "eval_quality.em",
+  "token_f1": "eval_quality.f1",
+  "containment": "normalized gold is a whole-word substring of the normalized prediction"
+ },
+ "date": "2026-11-29",
+ "item": "Chapter 10 quality table (Table 10.13): exact match, token F1 and answer containment for every HotpotQA row, from the saved predictions (no generation)",
+ "data": "eval.jsonl[:1000] (sha256 52efd49abaac665b), gold = 'answer'",
+ "script": "chapter10/hotpot_metrics.py"
+}

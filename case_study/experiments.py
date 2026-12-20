@@ -87,9 +87,31 @@ def _generator():
     return tok, model
 
 
-def _prompt(tok, batch=1):
-    text = ("Context:\n" + "\n\n".join(_wikitext()[:40]) + "\n\nQuestion: What is described above?\nAnswer:")
-    ids = tok(text, return_tensors="pt", truncation=True, max_length=cfg.PROMPT_TOKENS)
+# --legacy-prompt (or HPML_LEGACY_PROMPT=1) restores the original prompt: the whole "Context ... Question ... Answer:"
+# string tokenized with truncation=True, which cuts from the right and drops the question and the "Answer:" cue.
+LEGACY_PROMPT = os.environ.get("HPML_LEGACY_PROMPT") == "1"
+
+
+def _budgeted_ids(tok, context, question, max_len):
+    """Prompt token ids with the context truncated first: "Context:\n" (with BOS), then as much of the context as
+    fits, then "\n\nQuestion: {question}\nAnswer:". The question and the answer cue always end the prompt, and the
+    prompt is exactly max_len tokens whenever the context is longer than its budget."""
+    head = tok("Context:\n", add_special_tokens=True)["input_ids"]
+    tail = tok(f"\n\nQuestion: {question}\nAnswer:", add_special_tokens=False)["input_ids"]
+    body = tok(context, add_special_tokens=False)["input_ids"][:max(0, max_len - len(head) - len(tail))]
+    return head + body + tail
+
+
+def _prompt(tok, batch=1, legacy=None):
+    legacy = LEGACY_PROMPT if legacy is None else legacy
+    import torch
+    context, question = "\n\n".join(_wikitext()[:40]), "What is described above?"
+    if legacy:
+        text = "Context:\n" + context + f"\n\nQuestion: {question}\nAnswer:"
+        ids = tok(text, return_tensors="pt", truncation=True, max_length=cfg.PROMPT_TOKENS)
+    else:
+        x = torch.tensor([_budgeted_ids(tok, context, question, cfg.PROMPT_TOKENS)])
+        ids = {"input_ids": x, "attention_mask": torch.ones_like(x)}
     return {k: v.repeat(batch, 1).cuda() for k, v in ids.items()}
 
 
@@ -255,7 +277,12 @@ def exp_decode_batching() -> dict:
     tok, model = _generator()
     params = sum(p.numel() for p in model.parameters())
     wbytes = sum(p.numel() * p.element_size() for p in model.parameters())
-    out = {"params_b": round(params / 1e9, 3), "weight_gb": round(wbytes / 1e9, 3), "rows": []}
+    # Prefill FLOPs count only the non-embedding parameters: the embedding lookup is a gather, so prefill does
+    # not multiply the (tied) embedding matrix. For Gemma-2B this is 1,981,884,416 of 2,506,172,416 parameters.
+    # Decode keeps all parameters, because the LM head reads the tied embedding at every step.
+    prefill_params = params - model.get_input_embeddings().weight.numel()
+    out = {"params_b": round(params / 1e9, 3), "prefill_params_b": round(prefill_params / 1e9, 3),
+           "weight_gb": round(wbytes / 1e9, 3), "rows": []}
     with torch.inference_mode():
         for bs in cfg.DECODE_BATCHES:
             try:
@@ -268,7 +295,7 @@ def exp_decode_batching() -> dict:
                 step = (tn - t1) / (cfg.NEW_TOKENS - 1)
                 plen = int(inputs["input_ids"].shape[1])
                 out["rows"].append({"batch": bs, "prompt_tokens": plen, "prefill_s": round(t1, 4),
-                                    "prefill_tflops": round(2 * params * plen * bs / t1 / 1e12, 2),
+                                    "prefill_tflops": round(2 * prefill_params * plen * bs / t1 / 1e12, 2),
                                     "decode_ms_per_step": round(step * 1000, 2),
                                     "decode_tokens_per_s": round(bs / step, 1),
                                     "weight_read_gbs": round(wbytes / step / 1e9, 1)})
@@ -290,6 +317,9 @@ if __name__ == "__main__":
     # step still leaves the earlier numbers on disk.
     import json
 
+    if "--legacy-prompt" in sys.argv:
+        sys.argv.remove("--legacy-prompt")
+        LEGACY_PROMPT = True
     name, out_path = sys.argv[1], sys.argv[2]
     fn = EXPERIMENTS[name]
     if name in DECODE_EXPERIMENTS:

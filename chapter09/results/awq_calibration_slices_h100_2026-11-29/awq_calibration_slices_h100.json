@@ -1,0 +1,76 @@
+{
+ "date": "2026-11-29",
+ "item": "Chapter 9 AWQ calibration: Llama-3.1-8B-Instruct W4A16 AWQ (quantize.py w4a16_awq_rag recipe) on two different 128-prompt RAG slices",
+ "platform": "GPU cluster, 1 x H100 80GB HBM3",
+ "env": {
+  "gpu": "NVIDIA H100 80GB HBM3 (SXM, 700 W)",
+  "driver": "590.48.01",
+  "driver_cuda": "13.1",
+  "host_cpu": "Intel(R) Xeon(R) Platinum 8468",
+  "vllm": "0.32.0 (as the chapter), torch 2.13.0+cu130, Python 3.11.18, per-job venv",
+  "builder": "llmcompressor 0.14.0.1, torch 2.14.0, transformers 5.17.0, compressed-tensors 0.19.0 (as the 2026-11-25 cluster builds)",
+  "lm_eval": "0.4.13"
+ },
+ "script": "chapter09/awq_calib_slice.py (build, eval); reference: chapter09/llama24_eval.py reference",
+ "reference": {
+  "dtype": "bfloat16",
+  "prompts": 200,
+  "answer_tokens": 25527,
+  "noise_floor_kl": 0.0
+ },
+ "slice_a": {
+  "calibration_rows": [
+   0,
+   127
+  ],
+  "samples": 128,
+  "build_s": 197.0,
+  "kl_mean": 0.04056778765865583,
+  "kl_p99": 0.35099743242920106,
+  "top1_agreement": 0.9354017314999804,
+  "wikitext_word_perplexity": 9.559456599729032,
+  "squad_contains_answer": {
+   "n": 188,
+   "baseline": 0.1276595744680851,
+   "variant": 0.10638297872340426,
+   "diff": -0.02127659574468085,
+   "diff_se": 0.018409642571560702,
+   "flips_to_wrong": 8,
+   "flips_to_right": 4
+  },
+  "identical_answers": 0.015
+ },
+ "slice_b": {
+  "calibration_rows": [
+   512,
+   639
+  ],
+  "samples": 128,
+  "build_s": 165.8,
+  "kl_mean": 0.04057636899034883,
+  "kl_p99": 0.3480872069692029,
+  "top1_agreement": 0.9345790731382457,
+  "wikitext_word_perplexity": 9.552323316264411,
+  "squad_contains_answer": {
+   "n": 188,
+   "baseline": 0.1276595744680851,
+   "variant": 0.11170212765957446,
+   "diff": -0.015957446808510637,
+   "diff_se": 0.01765019552530288,
+   "flips_to_wrong": 7,
+   "flips_to_right": 4
+  },
+  "identical_answers": 0.0
+ },
+ "published_512_prompt_build": {
+  "calibration_rows": [
+   0,
+   511
+  ],
+  "kl_mean": 0.0405,
+  "top1_agreement": 0.936,
+  "wikitext_word_perplexity": 9.549,
+  "platform": "Modal A100-80GB build, vLLM 0.32.0 evaluation"
+ },
+ "bf16_wikitext_word_perplexity_published": 9.01
+}
